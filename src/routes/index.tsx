@@ -168,9 +168,18 @@ function HomePage() {
       {/* 3. Interactive iHerb Product Catalog */}
       <CatalogSection />
 
-      {/* 4. Interactive Sample Supplement Facts Panel */}
-      <section id="facts-explorer" className="border-t border-neutral-200 bg-neutral-50 py-14">
-        <div className="editorial-container">
+      {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
+      <section
+        id="facts-explorer"
+        className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14"
+      >
+        <img
+          src="/images/capsules-botanical.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="editorial-container relative z-10">
           <SupplementFactsExplorer />
         </div>
       </section>
@@ -226,9 +235,15 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 6. The Four-Part Method */}
-      <section className="border-y border-neutral-200 bg-neutral-50 py-14">
-        <div className="editorial-container">
+      {/* 6. The Four-Part Method with Botanical Herbs Accent */}
+      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 py-14">
+        <img
+          src="/images/botanical-herbs.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+        />
+        <div className="editorial-container relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
@@ -325,9 +340,15 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 8. Two-Question Decision Helper */}
-      <section className="border-t border-neutral-200 bg-neutral-50 py-14">
-        <div className="editorial-container">
+      {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
+      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14">
+        <img
+          src="/images/sage-waves-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="editorial-container relative z-10">
           <div className="mb-6 max-w-2xl">
             <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
               Interactive Helper
