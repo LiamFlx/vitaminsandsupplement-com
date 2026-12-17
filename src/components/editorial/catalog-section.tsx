@@ -7,7 +7,7 @@ import {
   type CatalogProduct,
 } from "@/lib/editorial/catalog";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
-import { buildAmazonProductUrl } from "@/lib/site-config";
+import { buildAmazonDpUrl } from "@/lib/site-config";
 
 const ALL_BRANDS = Array.from(new Set(CATALOG_PRODUCTS.map((p) => p.brand))).sort();
 
@@ -217,13 +217,15 @@ export function CatalogSection() {
                   <span className="text-lg font-bold text-neutral-900 num">
                     ₪{p.price.toFixed(2)}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => addToCart(p.id)}
-                    className="rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-700 active:scale-95"
+                  <a
+                    href={buildAmazonDpUrl(p.id)}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-700 active:scale-95"
                   >
-                    Add to Cart
-                  </button>
+                    <span>View on Amazon</span>
+                    <ExternalLink className="size-3" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </article>
@@ -314,25 +316,25 @@ export function CatalogSection() {
               </div>
 
               <div className="flex flex-col gap-2 pt-2">
+                <a
+                  href={buildAmazonDpUrl(quickViewProduct.id)}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-700"
+                >
+                  <span>View on Amazon</span>
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={() => {
                     addToCart(quickViewProduct.id);
                     setQuickViewProduct(null);
                   }}
-                  className="w-full rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800"
+                  className="w-full rounded-xl border border-neutral-200 px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-neutral-50"
                 >
-                  Add to Cart
+                  Save to Cart List
                 </button>
-                <a
-                  href={buildAmazonProductUrl(quickViewProduct.url)}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  <span>View on Amazon</span>
-                  <ExternalLink className="size-3.5" aria-hidden="true" />
-                </a>
               </div>
             </div>
           </div>

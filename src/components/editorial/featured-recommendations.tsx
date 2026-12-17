@@ -1,11 +1,18 @@
+import { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { buildAmazonSearchUrl } from "@/lib/site-config";
+import {
+  buildAmazonAsinImageUrl,
+  buildAmazonDpUrl,
+  buildAmazonSearchUrl,
+} from "@/lib/site-config";
 
 type BadgeVariant = "pick" | "tested" | "popular";
 type FormatKind = "tablet" | "softgel" | "capsule" | "gummy";
 
 interface RecommendedProduct {
   id: string;
+  asin?: string;
+  hasAsinImage?: boolean;
   brand: string;
   title: string;
   shortLabel: string;
@@ -25,6 +32,8 @@ interface RecommendedProduct {
 const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   {
     id: "one-a-day-mens",
+    asin: "B00OA7X63C",
+    hasAsinImage: true,
     brand: "One A Day",
     title: "Multivitamin for Men — 200 Count",
     shortLabel: "Men's Multi",
@@ -45,6 +54,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "centrum-silver-women",
+    asin: "B09KCCVL9V",
+    hasAsinImage: true,
     brand: "Centrum",
     title: "Silver Women’s Multivitamin 50+ — 200 Tablets",
     shortLabel: "Silver 50+",
@@ -61,6 +72,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "preservision-areds-2",
+    asin: "B00DJUK8HS",
+    hasAsinImage: true,
     brand: "PreserVision",
     title: "AREDS 2 Eye Vitamins — 120 Softgels",
     shortLabel: "AREDS 2",
@@ -77,6 +90,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "thorne-basic-2-day",
+    asin: "B00FOTMGTU",
+    hasAsinImage: false,
     brand: "Thorne",
     title: "Basic Nutrients 2/Day — 60 Capsules",
     shortLabel: "Basic 2/Day",
@@ -97,6 +112,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "natures-way-sambucus",
+    asin: "B00MJ7VL1O",
+    hasAsinImage: true,
     brand: "Nature’s Way",
     title: "Sambucus Elderberry Gummies — 60 ct",
     shortLabel: "Sambucus",
@@ -113,6 +130,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "nature-made-d3-k2",
+    asin: "B09SR2KX9D",
+    hasAsinImage: true,
     brand: "Nature Made",
     title: "Vitamin D3 + K2 — 5000 IU, 30 Softgels",
     shortLabel: "D3 + K2",
@@ -129,6 +148,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "garden-of-life-women-40",
+    hasAsinImage: false,
     brand: "Garden of Life",
     title: "Organics Women 40+ Multivitamin — 120 Tablets",
     shortLabel: "Women 40+",
@@ -141,10 +161,12 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.7 · 7.8K reviews",
     why: "Organic whole-food oriented multi positioned specifically for women 40+. Strong brand recognition in the clean category.",
     badges: [{ label: "Organic", variant: "tested" }],
-    searchQuery: "Garden of Life Organics Women 40+ Multivitamin 120",
+    searchQuery: "Garden of Life Organics Women 40+ Multivitamin 120 658010117784",
   },
   {
     id: "nature-made-d3-2000",
+    asin: "B004GJYTF8",
+    hasAsinImage: true,
     brand: "Nature Made",
     title: "Vitamin D3 2000 IU — 250 Softgels",
     shortLabel: "Vitamin D3",
@@ -167,7 +189,21 @@ const BADGE_CLASSES: Record<BadgeVariant, string> = {
   popular: "bg-amber-100 text-amber-900",
 };
 
-function BottleIllustration({ item }: { item: RecommendedProduct }) {
+function ProductVisual({ item }: { item: RecommendedProduct }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (item.asin && item.hasAsinImage && !imgFailed) {
+    return (
+      <img
+        src={buildAmazonAsinImageUrl(item.asin)}
+        alt={item.title}
+        loading="lazy"
+        onError={() => setImgFailed(true)}
+        className="max-h-36 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+      />
+    );
+  }
+
   const isWideJar = item.format === "gummy";
   return (
     <svg
@@ -176,7 +212,6 @@ function BottleIllustration({ item }: { item: RecommendedProduct }) {
       fill="none"
       aria-hidden="true"
     >
-      {/* Cap */}
       <rect
         x={isWideJar ? 32 : 38}
         y="10"
@@ -186,14 +221,7 @@ function BottleIllustration({ item }: { item: RecommendedProduct }) {
         fill="#1c1917"
         opacity="0.82"
       />
-      <rect
-        x={isWideJar ? 36 : 41}
-        y="21"
-        width={isWideJar ? 48 : 38}
-        height="5"
-        fill="#d6d3d1"
-      />
-      {/* Bottle Body */}
+      <rect x={isWideJar ? 36 : 41} y="21" width={isWideJar ? 48 : 38} height="5" fill="#d6d3d1" />
       <rect
         x={isWideJar ? 28 : 33}
         y="26"
@@ -204,7 +232,6 @@ function BottleIllustration({ item }: { item: RecommendedProduct }) {
         stroke="#e7e5e4"
         strokeWidth="2"
       />
-      {/* Label */}
       <rect
         x={isWideJar ? 33 : 38}
         y="37"
@@ -221,22 +248,6 @@ function BottleIllustration({ item }: { item: RecommendedProduct }) {
         rx="3"
         fill={item.accentHex}
       />
-      {/* Format Icon Accent */}
-      {item.format === "softgel" ? (
-        <ellipse cx="60" cy="61" rx="9" ry="5.5" fill={item.accentHex} opacity="0.25" />
-      ) : item.format === "gummy" ? (
-        <circle cx="60" cy="61" r="7" fill={item.accentHex} opacity="0.25" />
-      ) : (
-        <rect
-          x="50"
-          y="57"
-          width="20"
-          height="8"
-          rx="4"
-          fill={item.accentHex}
-          opacity="0.25"
-        />
-      )}
       <text
         x="60"
         y="64"
@@ -272,69 +283,75 @@ export function FeaturedRecommendations() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {RECOMMENDED_PRODUCTS.map((item) => (
-            <article
-              key={item.id}
-              className={`group card-hover flex flex-col overflow-hidden rounded-2xl border bg-white ${
-                item.featured
-                  ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(13,148,136,0.20)]"
-                  : "border-neutral-200 shadow-sm"
-              }`}
-            >
-              <div className="relative flex h-44 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
-                <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                  {item.badges.map((badge) => (
-                    <span
-                      key={badge.label}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${BADGE_CLASSES[badge.variant]}`}
-                    >
-                      {badge.label}
+          {RECOMMENDED_PRODUCTS.map((item) => {
+            const amazonHref = item.asin
+              ? buildAmazonDpUrl(item.asin)
+              : buildAmazonSearchUrl(item.searchQuery);
+
+            return (
+              <article
+                key={item.id}
+                className={`group card-hover flex flex-col overflow-hidden rounded-2xl border bg-white ${
+                  item.featured
+                    ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(13,148,136,0.20)]"
+                    : "border-neutral-200 shadow-sm"
+                }`}
+              >
+                <div className="relative flex h-48 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
+                  <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+                    {item.badges.map((badge) => (
+                      <span
+                        key={badge.label}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${BADGE_CLASSES[badge.variant]}`}
+                      >
+                        {badge.label}
+                      </span>
+                    ))}
+                  </div>
+
+                  <ProductVisual item={item} />
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
+                    {item.brand}
+                  </div>
+                  <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-neutral-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
+
+                  <div className="mt-2.5 flex items-center gap-1.5">
+                    <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
+                      {item.stars}
                     </span>
-                  ))}
+                    <span className="text-xs text-neutral-500 num">{item.reviewsText}</span>
+                  </div>
+
+                  <p className="mt-3 flex-1 text-xs leading-relaxed text-neutral-600">{item.why}</p>
+
+                  <div className="mt-4 pt-2">
+                    <a
+                      href={amazonHref}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700"
+                    >
+                      <span>View on Amazon</span>
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-
-                <BottleIllustration item={item} />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <div className="text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
-                  {item.brand}
-                </div>
-                <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-neutral-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
-
-                <div className="mt-2.5 flex items-center gap-1.5">
-                  <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
-                    {item.stars}
-                  </span>
-                  <span className="text-xs text-neutral-500 num">{item.reviewsText}</span>
-                </div>
-
-                <p className="mt-3 flex-1 text-xs leading-relaxed text-neutral-600">{item.why}</p>
-
-                <div className="mt-4 pt-2">
-                  <a
-                    href={buildAmazonSearchUrl(item.searchQuery)}
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700"
-                  >
-                    <span>View on Amazon</span>
-                    <ExternalLink className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         <div className="mt-8 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 text-xs leading-relaxed text-neutral-700">
           <strong className="text-brand-800">Transparency note:</strong> &ldquo;Overall Pick&rdquo;
           and quality badges reflect label transparency, third-party certification (such as USP or
-          NSF), and consistent buyer feedback—not paid brand placements. Outbound buttons open
-          Amazon Associates search links. Educational information only, not medical advice.
+          NSF), and consistent buyer feedback—not paid brand placements. All links go directly to
+          Amazon with our Associates tag. Educational information only, not medical advice.
         </div>
       </div>
     </section>

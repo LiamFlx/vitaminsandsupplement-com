@@ -29,3 +29,17 @@ export function buildAmazonProductUrl(productUrl: string): string {
   url.searchParams.set("tag", SITE_CONFIG.associatesTag);
   return url.toString();
 }
+
+/**
+ * Builds a direct Amazon /dp/<ASIN> URL with the Associates tag.
+ */
+export function buildAmazonDpUrl(asin: string): string {
+  return `https://www.amazon.com/dp/${encodeURIComponent(asin)}?tag=${encodeURIComponent(SITE_CONFIG.associatesTag)}`;
+}
+
+/**
+ * Builds the official Amazon product image URL for a given ASIN.
+ */
+export function buildAmazonAsinImageUrl(asin: string): string {
+  return `https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(asin)}.01._SCLZZZZZZZ_.jpg`;
+}
