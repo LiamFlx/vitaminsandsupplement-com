@@ -35,7 +35,7 @@ export function DecisionHelper() {
   const outcome = DECISION_OUTCOMES[resolveOutcomeKey(goal, priority)];
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6 shadow-md sm:p-8">
+    <div className="glass-panel rounded-2xl border border-neutral-200/80 p-6 shadow-md sm:p-8">
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           <div>
@@ -53,10 +53,10 @@ export function DecisionHelper() {
                     key={item.id}
                     type="button"
                     onClick={() => setGoal(item.id)}
-                    className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all ${
+                    className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-200 ${
                       selected
-                        ? "border-primary-600 bg-primary-50/70 ring-1 ring-primary-600"
-                        : "border-line bg-surface hover:border-neutral-300"
+                        ? "border-primary-600 bg-primary-50/80 shadow-xs ring-1 ring-primary-600"
+                        : "border-line bg-surface hover:-translate-y-0.5 hover:border-neutral-300"
                     }`}
                   >
                     <div>
@@ -87,10 +87,10 @@ export function DecisionHelper() {
                     key={item.id}
                     type="button"
                     onClick={() => setPriority(item.id)}
-                    className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all ${
+                    className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-200 ${
                       selected
-                        ? "border-primary-600 bg-primary-50/70 ring-1 ring-primary-600"
-                        : "border-line bg-surface hover:border-neutral-300"
+                        ? "border-primary-600 bg-primary-50/80 shadow-xs ring-1 ring-primary-600"
+                        : "border-line bg-surface hover:-translate-y-0.5 hover:border-neutral-300"
                     }`}
                   >
                     <div>
@@ -107,7 +107,10 @@ export function DecisionHelper() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-primary-200 bg-primary-50/50 p-5 lg:col-span-5">
+        <div
+          key={outcome.id}
+          className="animate-panel-enter flex flex-col justify-between rounded-xl border border-primary-200 bg-primary-50/60 p-5 lg:col-span-5"
+        >
           <div>
             <span className="inline-block rounded-full bg-primary-100 px-2.5 py-0.5 text-[11px] font-semibold text-primary-800">
               Suggested Label Pattern

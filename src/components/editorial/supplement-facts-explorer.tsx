@@ -12,7 +12,7 @@ export function SupplementFactsExplorer() {
       : "hover:bg-neutral-50 rounded-md transition-colors";
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 shadow-md sm:p-7">
+    <div className="glass-panel rounded-2xl border border-neutral-200/80 p-5 shadow-md sm:p-7">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
           <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
@@ -126,12 +126,26 @@ export function SupplementFactsExplorer() {
         </div>
 
         {/* Step Explanation Card */}
-        <div className="flex flex-col justify-between rounded-xl border border-line bg-neutral-50/80 p-5 lg:col-span-6">
+        <div
+          key={currentStep.id}
+          className="animate-panel-enter flex flex-col justify-between rounded-xl border border-line bg-neutral-50/80 p-5 lg:col-span-6"
+        >
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-primary-700">
               <span>
                 Step {currentStep.stepNumber} of {FACTS_PANEL_STEPS.length} · {currentStep.label}
               </span>
+              <span className="text-[11px] text-neutral-500 num">
+                {Math.round((currentStep.stepNumber / FACTS_PANEL_STEPS.length) * 100)}%
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+              <div
+                className="h-full rounded-full bg-brand-600 transition-all duration-300"
+                style={{
+                  width: `${(currentStep.stepNumber / FACTS_PANEL_STEPS.length) * 100}%`,
+                }}
+              />
             </div>
             <h4 className="mt-2 font-serif text-xl font-bold text-neutral-900">
               {currentStep.headline}

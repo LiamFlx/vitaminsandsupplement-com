@@ -74,6 +74,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     min-height: 100%;
@@ -128,22 +132,68 @@
 
   .card-hover {
     transition:
-      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.2s ease;
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease;
   }
 
   .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px -12px rgba(15, 61, 46, 0.14);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 38px -14px rgba(15, 61, 46, 0.16), 0 4px 12px -4px rgba(13, 148, 136, 0.08);
+  }
+
+  .btn-kinetic {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .btn-kinetic:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.35);
+  }
+
+  .btn-kinetic:active {
+    transform: scale(0.97);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  @keyframes panel-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-panel-enter {
+    animation: panel-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card-hover {
-      transition: none;
+    html {
+      scroll-behavior: auto;
     }
-    .card-hover:hover {
+    .card-hover,
+    .btn-kinetic,
+    .animate-panel-enter {
+      transition: none;
+      animation: none;
+    }
+    .card-hover:hover,
+    .btn-kinetic:hover,
+    .btn-kinetic:active {
       transform: none;
+      box-shadow: none;
     }
   }
 

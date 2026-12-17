@@ -42,7 +42,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Sticky Header & Navigation */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <header className="glass-panel sticky top-0 z-40 border-b border-neutral-200/80 shadow-[0_1px_12px_-4px_rgba(15,61,46,0.06)]">
         <div className="editorial-container">
           <div className="flex h-16 items-center justify-between gap-4">
             {/* Brand Logo */}
@@ -112,7 +112,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
               <Link
                 to="/guides"
-                className="relative inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-800 sm:text-sm"
+                className="btn-kinetic relative inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-800 sm:text-sm"
               >
                 <span>8 Label Guides</span>
               </Link>
