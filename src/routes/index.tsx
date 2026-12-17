@@ -47,14 +47,17 @@ function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1. Deep Emerald Storefront Hero (synced to iHerb catalog redesign) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-800 text-white">
+      {/* 1. Deep Emerald Storefront Hero with Botanical Background */}
+      <section className="relative overflow-hidden bg-brand-900 text-white">
+        <img
+          src="/images/hero-botanical.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
+        />
         <div
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-800/55"
+          aria-hidden="true"
         />
         <div className="editorial-container relative z-10 py-12 sm:py-16 lg:py-20">
           <div className="grid items-center gap-8 lg:grid-cols-12">
