@@ -21,7 +21,6 @@ export function CatalogSection() {
     setSelectedBrand,
     setSortBy,
     resetFilters,
-    addToCart,
   } = useCatalogStore();
 
   const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
@@ -325,16 +324,6 @@ export function CatalogSection() {
                   <span>View on Amazon</span>
                   <ExternalLink className="size-3.5" aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    addToCart(quickViewProduct.id);
-                    setQuickViewProduct(null);
-                  }}
-                  className="w-full rounded-xl border border-neutral-200 px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-neutral-50"
-                >
-                  Save to Cart List
-                </button>
               </div>
             </div>
           </div>

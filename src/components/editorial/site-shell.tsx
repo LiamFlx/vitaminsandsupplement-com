@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingCart, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { CartDrawer } from "./cart-drawer";
 
 const NAV_LINKS = [
   { to: "/guides", label: "Guides" },
@@ -15,11 +14,9 @@ const NAV_LINKS = [
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { searchQuery, setSearchQuery, cart, setCartOpen } = useCatalogStore();
+  const { searchQuery, setSearchQuery } = useCatalogStore();
   const location = useLocation();
   const navigate = useNavigate();
-
-  const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
 
   function handleSearchChange(value: string) {
     setSearchQuery(value);
@@ -113,23 +110,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 ))}
               </nav>
 
-              <div className="hidden items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 xl:flex">
-                <span>🇮🇱</span>
-                <span>ILS (₪)</span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
-                className="relative inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800"
-                aria-label="Open shopping cart"
+              <Link
+                to="/guides"
+                className="relative inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-800 sm:text-sm"
               >
-                <ShoppingCart className="size-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Cart</span>
-                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-emerald-400 px-1.5 text-xs font-bold text-brand-900 num">
-                  {totalItems}
-                </span>
-              </button>
+                <span>8 Label Guides</span>
+              </Link>
 
               <button
                 type="button"
@@ -181,8 +167,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <main className="flex-1">{children}</main>
-
-      <CartDrawer />
 
       {/* Footer */}
       <footer className="mt-16 border-t border-slate-200 bg-white">

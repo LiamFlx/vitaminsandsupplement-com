@@ -11,8 +11,9 @@ type FormatKind = "tablet" | "softgel" | "capsule" | "gummy";
 
 interface RecommendedProduct {
   id: string;
-  asin?: string;
+  asin: string;
   hasAsinImage?: boolean;
+  customImageUrl?: string;
   brand: string;
   title: string;
   shortLabel: string;
@@ -91,7 +92,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   {
     id: "thorne-basic-2-day",
     asin: "B00FOTMGTU",
-    hasAsinImage: false,
+    customImageUrl: "https://m.media-amazon.com/images/I/61Joko0-svL._AC_SL1500_.jpg",
     brand: "Thorne",
     title: "Basic Nutrients 2/Day — 60 Capsules",
     shortLabel: "Basic 2/Day",
@@ -148,7 +149,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   },
   {
     id: "garden-of-life-women-40",
-    hasAsinImage: false,
+    asin: "B00K5NEPHG",
+    customImageUrl: "https://m.media-amazon.com/images/I/812vwnJbXNL._AC_SL1500_.jpg",
     brand: "Garden of Life",
     title: "Organics Women 40+ Multivitamin — 120 Tablets",
     shortLabel: "Women 40+",
@@ -191,11 +193,12 @@ const BADGE_CLASSES: Record<BadgeVariant, string> = {
 
 function ProductVisual({ item }: { item: RecommendedProduct }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const imageSrc = item.customImageUrl ?? (item.hasAsinImage ? buildAmazonAsinImageUrl(item.asin) : null);
 
-  if (item.asin && item.hasAsinImage && !imgFailed) {
+  if (imageSrc && !imgFailed) {
     return (
       <img
-        src={buildAmazonAsinImageUrl(item.asin)}
+        src={imageSrc}
         alt={item.title}
         loading="lazy"
         onError={() => setImgFailed(true)}
