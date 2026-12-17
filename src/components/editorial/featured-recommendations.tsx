@@ -2,12 +2,16 @@ import { ExternalLink } from "lucide-react";
 import { buildAmazonSearchUrl } from "@/lib/site-config";
 
 type BadgeVariant = "pick" | "tested" | "popular";
+type FormatKind = "tablet" | "softgel" | "capsule" | "gummy";
 
 interface RecommendedProduct {
   id: string;
   brand: string;
   title: string;
   shortLabel: string;
+  format: FormatKind;
+  accentHex: string;
+  tintHex: string;
   meta: string;
   rating: number;
   stars: string;
@@ -23,7 +27,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "one-a-day-mens",
     brand: "One A Day",
     title: "Multivitamin for Men — 200 Count",
-    shortLabel: "One A Day\nMen’s Multi",
+    shortLabel: "Men's Multi",
+    format: "tablet",
+    accentHex: "#0f766e",
+    tintHex: "#ccfbf1",
     meta: "Tablet · Daily formula with Vitamin D, Zinc & B vitamins",
     rating: 4.7,
     stars: "★★★★★",
@@ -40,7 +47,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "centrum-silver-women",
     brand: "Centrum",
     title: "Silver Women’s Multivitamin 50+ — 200 Tablets",
-    shortLabel: "Centrum\nSilver Women",
+    shortLabel: "Silver 50+",
+    format: "tablet",
+    accentHex: "#7c3aed",
+    tintHex: "#ede9fe",
     meta: "Tablet · Designed for women 50 and over",
     rating: 4.8,
     stars: "★★★★★",
@@ -53,7 +63,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "preservision-areds-2",
     brand: "PreserVision",
     title: "AREDS 2 Eye Vitamins — 120 Softgels",
-    shortLabel: "PreserVision\nAREDS 2",
+    shortLabel: "AREDS 2",
+    format: "softgel",
+    accentHex: "#0284c7",
+    tintHex: "#e0f2fe",
     meta: "Softgel · Lutein, Zeaxanthin, Zinc & Antioxidants",
     rating: 4.7,
     stars: "★★★★★",
@@ -66,7 +79,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "thorne-basic-2-day",
     brand: "Thorne",
     title: "Basic Nutrients 2/Day — 60 Capsules",
-    shortLabel: "Thorne\nBasic 2/Day",
+    shortLabel: "Basic 2/Day",
+    format: "capsule",
+    accentHex: "#0f3d2e",
+    tintHex: "#d1fae5",
     meta: "Capsule · High bioavailability · Gluten, dairy & soy free",
     rating: 4.4,
     stars: "★★★★☆",
@@ -83,7 +99,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "natures-way-sambucus",
     brand: "Nature’s Way",
     title: "Sambucus Elderberry Gummies — 60 ct",
-    shortLabel: "Nature’s Way\nSambucus",
+    shortLabel: "Sambucus",
+    format: "gummy",
+    accentHex: "#9333ea",
+    tintHex: "#f3e8ff",
     meta: "Gummy · Elderberry + Vitamin C, D3 & Zinc",
     rating: 4.8,
     stars: "★★★★★",
@@ -96,7 +115,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "nature-made-d3-k2",
     brand: "Nature Made",
     title: "Vitamin D3 + K2 — 5000 IU, 30 Softgels",
-    shortLabel: "Nature Made\nD3 + K2",
+    shortLabel: "D3 + K2",
+    format: "softgel",
+    accentHex: "#d97706",
+    tintHex: "#fef3c7",
     meta: "Softgel · One per day · Immune & bone support focus",
     rating: 4.7,
     stars: "★★★★★",
@@ -109,7 +131,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "garden-of-life-women-40",
     brand: "Garden of Life",
     title: "Organics Women 40+ Multivitamin — 120 Tablets",
-    shortLabel: "Garden of Life\nWomen 40+",
+    shortLabel: "Women 40+",
+    format: "tablet",
+    accentHex: "#15803d",
+    tintHex: "#dcfce7",
     meta: "Tablet · Organic · Hormone & breast health blend",
     rating: 4.7,
     stars: "★★★★★",
@@ -122,7 +147,10 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     id: "nature-made-d3-2000",
     brand: "Nature Made",
     title: "Vitamin D3 2000 IU — 250 Softgels",
-    shortLabel: "Nature Made\nVitamin D3",
+    shortLabel: "Vitamin D3",
+    format: "softgel",
+    accentHex: "#ca8a04",
+    tintHex: "#fef9c3",
     meta: "Softgel · 250-day supply · Immune & bone support",
     rating: 4.8,
     stars: "★★★★★",
@@ -135,25 +163,110 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
   pick: "bg-brand-600 text-white",
-  tested: "bg-brand-100 text-brand-800",
+  tested: "bg-emerald-100 text-emerald-900",
   popular: "bg-amber-100 text-amber-900",
 };
 
+function BottleIllustration({ item }: { item: RecommendedProduct }) {
+  const isWideJar = item.format === "gummy";
+  return (
+    <svg
+      viewBox="0 0 120 100"
+      className="h-28 w-32 drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Cap */}
+      <rect
+        x={isWideJar ? 32 : 38}
+        y="10"
+        width={isWideJar ? 56 : 44}
+        height="11"
+        rx="3.5"
+        fill="#1c1917"
+        opacity="0.82"
+      />
+      <rect
+        x={isWideJar ? 36 : 41}
+        y="21"
+        width={isWideJar ? 48 : 38}
+        height="5"
+        fill="#d6d3d1"
+      />
+      {/* Bottle Body */}
+      <rect
+        x={isWideJar ? 28 : 33}
+        y="26"
+        width={isWideJar ? 64 : 54}
+        height="64"
+        rx="10"
+        fill="#ffffff"
+        stroke="#e7e5e4"
+        strokeWidth="2"
+      />
+      {/* Label */}
+      <rect
+        x={isWideJar ? 33 : 38}
+        y="37"
+        width={isWideJar ? 54 : 44}
+        height="40"
+        rx="5"
+        fill={item.tintHex}
+      />
+      <rect
+        x={isWideJar ? 33 : 38}
+        y="37"
+        width={isWideJar ? 54 : 44}
+        height="9"
+        rx="3"
+        fill={item.accentHex}
+      />
+      {/* Format Icon Accent */}
+      {item.format === "softgel" ? (
+        <ellipse cx="60" cy="61" rx="9" ry="5.5" fill={item.accentHex} opacity="0.25" />
+      ) : item.format === "gummy" ? (
+        <circle cx="60" cy="61" r="7" fill={item.accentHex} opacity="0.25" />
+      ) : (
+        <rect
+          x="50"
+          y="57"
+          width="20"
+          height="8"
+          rx="4"
+          fill={item.accentHex}
+          opacity="0.25"
+        />
+      )}
+      <text
+        x="60"
+        y="64"
+        textAnchor="middle"
+        fontSize="8.5"
+        fontWeight="700"
+        fill="#1c1917"
+        fontFamily="Inter, sans-serif"
+      >
+        {item.shortLabel}
+      </text>
+    </svg>
+  );
+}
+
 export function FeaturedRecommendations() {
   return (
-    <section id="recommendations" className="border-t border-slate-200 bg-white py-12">
+    <section id="recommendations" className="border-t border-neutral-200 bg-white py-14">
       <div className="editorial-container">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
+            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
               Criteria-Driven Selection
             </span>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
               Featured Recommendations
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Curated selection styled for educational clarity—verify Supplement Facts and third-party
-              seals on the bottle before ordering.
+            <p className="mt-1.5 text-sm text-neutral-600">
+              Curated selection styled for educational clarity—verify Supplement Facts and
+              third-party seals on the bottle before ordering.
             </p>
           </div>
         </div>
@@ -162,13 +275,13 @@ export function FeaturedRecommendations() {
           {RECOMMENDED_PRODUCTS.map((item) => (
             <article
               key={item.id}
-              className={`card-hover flex flex-col overflow-hidden rounded-2xl border bg-white ${
+              className={`group card-hover flex flex-col overflow-hidden rounded-2xl border bg-white ${
                 item.featured
-                  ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(5,150,105,0.22)]"
-                  : "border-slate-200 shadow-sm"
+                  ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(13,148,136,0.20)]"
+                  : "border-neutral-200 shadow-sm"
               }`}
             >
-              <div className="relative flex h-44 items-center justify-center border-b border-slate-100 bg-gradient-to-br from-brand-50 to-slate-50 p-4">
+              <div className="relative flex h-44 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
                 <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   {item.badges.map((badge) => (
                     <span
@@ -180,28 +293,26 @@ export function FeaturedRecommendations() {
                   ))}
                 </div>
 
-                <div className="flex h-26 w-24 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 text-center text-xs leading-tight font-bold whitespace-pre-line text-brand-800 shadow-md">
-                  {item.shortLabel}
-                </div>
+                <BottleIllustration item={item} />
               </div>
 
-              <div className="flex flex-1 flex-col p-4.5">
-                <div className="text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
+              <div className="flex flex-1 flex-col p-5">
+                <div className="text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
                   {item.brand}
                 </div>
-                <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-slate-900">
+                <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-neutral-900">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs text-slate-500">{item.meta}</p>
+                <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
 
                 <div className="mt-2.5 flex items-center gap-1.5">
                   <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
                     {item.stars}
                   </span>
-                  <span className="text-xs text-slate-500 num">{item.reviewsText}</span>
+                  <span className="text-xs text-neutral-500 num">{item.reviewsText}</span>
                 </div>
 
-                <p className="mt-3 flex-1 text-xs leading-relaxed text-slate-600">{item.why}</p>
+                <p className="mt-3 flex-1 text-xs leading-relaxed text-neutral-600">{item.why}</p>
 
                 <div className="mt-4 pt-2">
                   <a
@@ -219,8 +330,8 @@ export function FeaturedRecommendations() {
           ))}
         </div>
 
-        <div className="mt-7 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 text-xs leading-relaxed text-slate-700">
-          <strong className="text-brand-900">Transparency note:</strong> &ldquo;Overall Pick&rdquo;
+        <div className="mt-8 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 text-xs leading-relaxed text-neutral-700">
+          <strong className="text-brand-800">Transparency note:</strong> &ldquo;Overall Pick&rdquo;
           and quality badges reflect label transparency, third-party certification (such as USP or
           NSF), and consistent buyer feedback—not paid brand placements. Outbound buttons open
           Amazon Associates search links. Educational information only, not medical advice.

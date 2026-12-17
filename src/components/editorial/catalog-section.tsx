@@ -56,21 +56,22 @@ export function CatalogSection() {
   const hasFilters = Boolean(q || selectedCategory !== "All" || selectedBrand !== "All");
 
   return (
-    <section id="catalog" className="editorial-container pt-8 pb-12">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
-            Curated iHerb Collection
-          </span>
-          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Verified Supplement Catalog
-          </h2>
+    <section id="catalog" className="border-t border-neutral-200 bg-neutral-50 py-14">
+      <div className="editorial-container">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              Curated iHerb Collection
+            </span>
+            <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
+              Verified Supplement Catalog
+            </h2>
+          </div>
+          <p className="text-xs text-neutral-500">
+            Direct Amazon listings with transparent Associates links · Verify Supplement Facts
+            before ordering
+          </p>
         </div>
-        <p className="text-xs text-slate-500">
-          Direct Amazon listings with transparent Associates links · Verify Supplement Facts before
-          ordering
-        </p>
-      </div>
 
       {/* Category Pills */}
       <div
@@ -168,58 +169,58 @@ export function CatalogSection() {
           {sorted.map((p) => (
             <article
               key={p.id}
-              className="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
+              className="card-hover flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
             >
-              <div className="group relative flex h-52 items-center justify-center bg-slate-50 p-5">
+              <div className="group relative flex h-52 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 p-5">
                 <img
                   src={p.image}
                   alt={p.title}
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.src =
-                      "https://placehold.co/300x300/F1F5F9/0F3D2E?text=Supplement";
+                      "https://placehold.co/300x300/F0FDFA/0F3D2E?text=Supplement";
                   }}
-                  className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                 />
                 {p.badge && (
-                  <span className="absolute top-3 left-3 rounded-full bg-brand-100 px-2.5 py-1 text-[11px] font-bold text-brand-800">
+                  <span className="absolute top-3 left-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     {p.badge}
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => setQuickViewProduct(p)}
-                  className="absolute right-3 bottom-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 opacity-100 shadow-sm transition hover:border-brand-300 hover:text-brand-800 sm:opacity-0 sm:group-hover:opacity-100"
+                  className="absolute right-3 bottom-3 rounded-full border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   Quick view
                 </button>
               </div>
 
-              <div className="flex flex-1 flex-col p-4">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
                   <span>{p.brand}</span>
-                  <span className="font-medium text-slate-400 normal-case">{p.bought}</span>
+                  <span className="font-medium text-neutral-400 normal-case">{p.bought}</span>
                 </div>
 
-                <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-slate-900">
+                <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
                   {p.title}
                 </h3>
 
                 <div className="mt-2 flex items-center gap-1.5 text-xs">
-                  <span className="inline-flex items-center gap-0.5 font-bold text-amber-600">
+                  <span className="inline-flex items-center gap-0.5 font-bold text-amber-500">
                     ★ {p.rating.toFixed(1)}
                   </span>
-                  <span className="text-slate-400 num">({p.reviews.toLocaleString()})</span>
+                  <span className="text-neutral-500 num">({p.reviews.toLocaleString()})</span>
                 </div>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  <span className="text-lg font-extrabold text-slate-900 num">
+                  <span className="text-lg font-bold text-neutral-900 num">
                     ₪{p.price.toFixed(2)}
                   </span>
                   <button
                     type="button"
                     onClick={() => addToCart(p.id)}
-                    className="rounded-xl bg-brand-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-800 active:scale-95"
+                    className="rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-700 active:scale-95"
                   >
                     Add to Cart
                   </button>
@@ -337,6 +338,7 @@ export function CatalogSection() {
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }
