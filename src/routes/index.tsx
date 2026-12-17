@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
+import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
 import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts-explorer";
 import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { getFeaturedGuides } from "@/lib/editorial/guides";
@@ -123,6 +124,9 @@ function HomePage() {
 
       {/* 2. Interactive iHerb Product Catalog */}
       <CatalogSection />
+
+      {/* 3. Featured Recommendations (8 curated cards) */}
+      <FeaturedRecommendations />
 
       {/* 3. Interactive Sample Supplement Facts Panel */}
       <section id="facts-explorer" className="border-t border-slate-200 bg-white py-12">
