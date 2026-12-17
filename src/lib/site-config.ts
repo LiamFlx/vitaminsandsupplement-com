@@ -21,3 +21,12 @@ export function buildAmazonSearchUrl(searchQuery: string): string {
   });
   return `https://www.amazon.com/s?${params.toString()}`;
 }
+
+/**
+ * Appends the single Associates tag setting to a direct Amazon product URL.
+ */
+export function buildAmazonProductUrl(productUrl: string): string {
+  const url = new URL(productUrl);
+  url.searchParams.set("tag", SITE_CONFIG.associatesTag);
+  return url.toString();
+}

@@ -1,0 +1,342 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
+import {
+  CATALOG_CATEGORIES,
+  CATALOG_PRODUCTS,
+  type CatalogProduct,
+} from "@/lib/editorial/catalog";
+import { useCatalogStore } from "@/lib/editorial/cart-store";
+import { buildAmazonProductUrl } from "@/lib/site-config";
+
+const ALL_BRANDS = Array.from(new Set(CATALOG_PRODUCTS.map((p) => p.brand))).sort();
+
+export function CatalogSection() {
+  const {
+    searchQuery,
+    selectedCategory,
+    selectedBrand,
+    sortBy,
+    setSelectedCategory,
+    setSelectedBrand,
+    setSortBy,
+    resetFilters,
+    addToCart,
+  } = useCatalogStore();
+
+  const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = CATALOG_PRODUCTS.filter((p) => {
+    const matchSearch =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q);
+    const matchCategory = selectedCategory === "All" || p.category === selectedCategory;
+    const matchBrand = selectedBrand === "All" || p.brand === selectedBrand;
+    return matchSearch && matchCategory && matchBrand;
+  });
+
+  const sorted = [...filtered].sort((a, b) => {
+    switch (sortBy) {
+      case "price-asc":
+        return a.price - b.price;
+      case "price-desc":
+        return b.price - a.price;
+      case "rating-desc":
+        return b.rating - a.rating || b.reviews - a.reviews;
+      case "reviews-desc":
+        return b.reviews - a.reviews;
+      default:
+        return 0;
+    }
+  });
+
+  const hasFilters = Boolean(q || selectedCategory !== "All" || selectedBrand !== "All");
+
+  return (
+    <section id="catalog" className="editorial-container pt-8 pb-12">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
+            Curated iHerb Collection
+          </span>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Verified Supplement Catalog
+          </h2>
+        </div>
+        <p className="text-xs text-slate-500">
+          Direct Amazon listings with transparent Associates links · Verify Supplement Facts before
+          ordering
+        </p>
+      </div>
+
+      {/* Category Pills */}
+      <div
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-3"
+        role="tablist"
+        aria-label="Product categories"
+      >
+        {CATALOG_CATEGORIES.map((cat) => {
+          const active = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedCategory(cat)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                active
+                  ? "border-brand-900 bg-brand-900 text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-brand-500 hover:text-brand-800"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Toolbar: Results Count + Brand Filter + Sort */}
+      <div className="mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center">
+        <div className="flex items-center gap-2 text-sm text-slate-600">
+          <span className="font-semibold text-slate-900 num">{sorted.length}</span>
+          <span>products found</span>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="ml-2 text-xs font-semibold text-brand-700 hover:underline"
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={selectedBrand}
+            onChange={(e) => setSelectedBrand(e.target.value)}
+            aria-label="Filter by brand"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+          >
+            <option value="All">All Brands</option>
+            {ALL_BRANDS.map((brand) => (
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+            aria-label="Sort products"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="reviews-desc">Most Reviewed</option>
+          </select>
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      {sorted.length === 0 ? (
+        <div className="mt-4 rounded-3xl border border-slate-200 bg-white py-16 text-center">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+            <Search className="size-6" />
+          </div>
+          <h3 className="text-base font-bold text-slate-900">No matching supplements found</h3>
+          <p className="mt-1 text-sm text-slate-500">
+            Try adjusting your search or clearing your active filters.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 rounded-full bg-brand-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-800"
+          >
+            View all products
+          </button>
+        </div>
+      ) : (
+        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {sorted.map((p) => (
+            <article
+              key={p.id}
+              className="card-hover flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
+            >
+              <div className="group relative flex h-52 items-center justify-center bg-slate-50 p-5">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      "https://placehold.co/300x300/F1F5F9/0F3D2E?text=Supplement";
+                  }}
+                  className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+                {p.badge && (
+                  <span className="absolute top-3 left-3 rounded-full bg-brand-100 px-2.5 py-1 text-[11px] font-bold text-brand-800">
+                    {p.badge}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setQuickViewProduct(p)}
+                  className="absolute right-3 bottom-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 opacity-100 shadow-sm transition hover:border-brand-300 hover:text-brand-800 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                  Quick view
+                </button>
+              </div>
+
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
+                  <span>{p.brand}</span>
+                  <span className="font-medium text-slate-400 normal-case">{p.bought}</span>
+                </div>
+
+                <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-slate-900">
+                  {p.title}
+                </h3>
+
+                <div className="mt-2 flex items-center gap-1.5 text-xs">
+                  <span className="inline-flex items-center gap-0.5 font-bold text-amber-600">
+                    ★ {p.rating.toFixed(1)}
+                  </span>
+                  <span className="text-slate-400 num">({p.reviews.toLocaleString()})</span>
+                </div>
+
+                <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                  <span className="text-lg font-extrabold text-slate-900 num">
+                    ₪{p.price.toFixed(2)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => addToCart(p.id)}
+                    className="rounded-xl bg-brand-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-800 active:scale-95"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {/* Quick View Modal */}
+      {quickViewProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={quickViewProduct.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setQuickViewProduct(null);
+          }}
+        >
+          <div className="relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setQuickViewProduct(null)}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+            >
+              <X className="size-4.5" />
+            </button>
+
+            <div className="flex items-center justify-center bg-slate-50 p-8">
+              <img
+                src={quickViewProduct.image}
+                alt={quickViewProduct.title}
+                className="max-h-64 w-auto object-contain"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-4 p-6">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
+                    {quickViewProduct.brand}
+                  </span>
+                  {quickViewProduct.badge && (
+                    <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
+                      {quickViewProduct.badge}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-2 text-lg leading-snug font-bold text-slate-900">
+                  {quickViewProduct.title}
+                </h3>
+
+                <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
+                  <span className="font-bold text-amber-600">
+                    ★ {quickViewProduct.rating.toFixed(1)}
+                  </span>
+                  <span className="num">
+                    ({quickViewProduct.reviews.toLocaleString()} reviews)
+                  </span>
+                  <span className="font-medium text-emerald-700">
+                    · {quickViewProduct.bought}
+                  </span>
+                </div>
+
+                <p className="mt-4 text-2xl font-extrabold text-slate-900 num">
+                  ₪{quickViewProduct.price.toFixed(2)}
+                </p>
+
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                  Category:{" "}
+                  <span className="font-medium text-slate-700">{quickViewProduct.category}</span>.
+                  Authentic iHerb catalog item. Verify dosage and serving details on the product
+                  label before use.
+                </p>
+
+                {quickViewProduct.guideSlug && (
+                  <Link
+                    to="/guides/$slug"
+                    params={{ slug: quickViewProduct.guideSlug }}
+                    onClick={() => setQuickViewProduct(null)}
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800"
+                  >
+                    Read our label guide for this form
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(quickViewProduct.id);
+                    setQuickViewProduct(null);
+                  }}
+                  className="w-full rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800"
+                >
+                  Add to Cart
+                </button>
+                <a
+                  href={buildAmazonProductUrl(quickViewProduct.url)}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                  <span>View on Amazon</span>
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

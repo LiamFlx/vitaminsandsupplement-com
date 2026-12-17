@@ -1,34 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  /* iHerb-inspired Botanical Green Primary */
-  --color-primary-50: #f3f8ec;
-  --color-primary-100: #e3f0d3;
-  --color-primary-200: #c7e1a8;
-  --color-primary-300: #a3cc74;
-  --color-primary-400: #7eb544;
-  --color-primary-500: #5b991f;
-  --color-primary-600: #458500;
-  --color-primary-700: #376b00;
-  --color-primary-800: #2b5400;
-  --color-primary-900: #214200;
-  --color-primary-950: #112600;
+  /* Deep Botanical Emerald Brand Palette (from iHerb catalog redesign) */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #0f3d2e;
 
-  /* Crisp Storefront Neutrals */
+  /* Map primary-* to brand-* so all editorial subpages stay cohesive */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-300: #6ee7b7;
+  --color-primary-400: #34d399;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #0f3d2e;
+  --color-primary-950: #06251b;
+
+  /* Crisp Slate Neutrals */
   --color-neutral-0: #ffffff;
-  --color-neutral-50: #f7f8f9;
-  --color-neutral-100: #f1f3f5;
-  --color-neutral-200: #e5e7eb;
-  --color-neutral-300: #d1d5db;
-  --color-neutral-400: #9ca3af;
-  --color-neutral-500: #6b7280;
-  --color-neutral-600: #4b5563;
-  --color-neutral-700: #374151;
-  --color-neutral-800: #1f2937;
-  --color-neutral-900: #111827;
-  --color-neutral-950: #030712;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
 
-  /* Warm Vitamin Amber & Semantic Colors */
   --color-amber-50: #fffbeb;
   --color-amber-100: #fef3c7;
   --color-amber-200: #fde68a;
@@ -38,33 +48,30 @@
   --color-amber-900: #78350f;
   --color-amber-950: #451a03;
 
-  --color-success-500: #16a34a;
-  --color-success-600: #15803d;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
   --color-warning-500: #f59e0b;
   --color-warning-600: #d97706;
   --color-error-500: #ef4444;
   --color-error-600: #dc2626;
-  --color-info-500: #0284c7;
+  --color-info-500: #0ea5e9;
 
-  --color-bg: #f7f8f9;
+  --color-bg: #f8fafc;
   --color-surface: #ffffff;
-  --color-elevated: #f1f3f5;
-  --color-fg: #111827;
-  --color-muted: #4b5563;
-  --color-subtle: #6b7280;
-  --color-line: #e5e7eb;
-  --color-accent: #458500;
+  --color-elevated: #f1f5f9;
+  --color-fg: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+  --color-line: #e2e8f0;
+  --color-accent: #0f3d2e;
   --color-accent-ink: #ffffff;
 
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
-  --shadow-lg: 0 10px 20px -4px rgb(0 0 0 / 0.08), 0 4px 8px -4px rgb(0 0 0 / 0.04);
 }
 
 @layer base {
@@ -89,7 +96,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-primary-500) 20%, transparent);
+    background: color-mix(in oklab, var(--color-brand-500) 20%, transparent);
   }
 }
 
@@ -99,7 +106,7 @@
   }
 
   .editorial-container {
-    max-width: 78rem;
+    max-width: 80rem;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1rem;
@@ -111,5 +118,32 @@
       padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
+  }
+
+  @media (min-width: 1024px) {
+    .editorial-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .card-hover {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -10px rgba(15, 61, 46, 0.12);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
