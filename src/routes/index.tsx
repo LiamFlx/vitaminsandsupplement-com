@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, FileSearch, FlaskConical, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, FileSearch, FlaskConical, ShieldCheck } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
@@ -47,81 +47,107 @@ function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1. Luminous Sunlit Botanical Hero */}
-      <section className="relative overflow-hidden border-b border-neutral-200 bg-[#d7e8e5]">
-        <img
-          src="/images/hero-botanical.jpg"
-          alt="Sunlit botanical leaves and natural stone surface"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
-        />
-        {/* Gentle light mist gradient so typography stays crisp while the botanical photo shines */}
+      {/* 1. Modern Editorial Split Hero (Asymmetric Gallery Layout) */}
+      <section className="relative overflow-hidden border-b border-neutral-200/80 bg-[#fafbf9]">
+        {/* Subtle ambient radial glow */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/10 lg:via-white/70"
+          className="pointer-events-none absolute -top-24 -right-24 size-[520px] rounded-full bg-brand-100/50 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 -left-24 size-[420px] rounded-full bg-emerald-100/35 blur-3xl"
           aria-hidden="true"
         />
 
         <div className="editorial-container relative z-10 py-12 sm:py-16 lg:py-20">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="rounded-3xl border border-white/80 bg-white/75 p-6 shadow-xl backdrop-blur-md sm:p-9 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-700">
-                <Sparkles className="size-3.5 text-brand-600" aria-hidden="true" />
-                Forms &amp; Labels First · Curated iHerb Collection
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Editorial Column */}
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-brand-50/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand-800">
+                <span className="size-1.5 rounded-full bg-brand-600" />
+                Independent Supplement Literacy
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl leading-tight font-bold tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
-                Science-backed daily nutrition,{" "}
-                <span className="text-brand-600">calmly explained.</span>
+              <h1 className="mt-5 font-serif text-4xl leading-[1.08] font-bold tracking-[-0.025em] text-neutral-900 sm:text-5xl lg:text-[3.4rem]">
+                Read the label{" "}
+                <span className="font-semibold text-brand-600 italic">before you trust</span>{" "}
+                the bottle.
               </h1>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-700">
-                Understand chemical forms, elemental doses, and Supplement Facts labels first—then
-                browse curated iHerb &amp; Amazon supplement patterns with zero hype or fake brand
-                rankings.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
+                We decode chemical forms, elemental dosing, and third-party testing seals first—then
+                connect you to curated iHerb &amp; Amazon listings with zero fake brand rankings.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#catalog"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-800"
+                  href="#recommendations"
+                  className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800"
                 >
-                  Browse Supplement Catalog
+                  Explore Curated Picks
                   <ArrowRight className="size-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={jumpToMagnesium}
-                  className="inline-flex items-center rounded-full border border-neutral-300 bg-white/90 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:border-brand-500 hover:text-brand-700"
+                <a
+                  href="#facts-explorer"
+                  className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-3.5 text-sm font-semibold text-neutral-800 transition hover:border-brand-500 hover:text-brand-700"
                 >
-                  Explore Magnesium
-                </button>
+                  Step Through a Label
+                </a>
+              </div>
+
+              {/* Clean Editorial Metrics Row */}
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-neutral-200/80 pt-6">
+                <div>
+                  <div className="font-serif text-2xl font-bold text-neutral-900 num">28+</div>
+                  <div className="mt-0.5 text-xs text-neutral-500">Verified Amazon picks</div>
+                </div>
+                <div>
+                  <div className="font-serif text-2xl font-bold text-neutral-900 num">8</div>
+                  <div className="mt-0.5 text-xs text-neutral-500">Form &amp; label guides</div>
+                </div>
+                <div>
+                  <div className="font-serif text-2xl font-bold text-neutral-900">0</div>
+                  <div className="mt-0.5 text-xs text-neutral-500">Paid brand rankings</div>
+                </div>
               </div>
             </div>
 
-            {/* Frosted Trust Stats Floating Over Sunlit Photo */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-5">
-              <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-lg backdrop-blur-md">
-                <p className="font-serif text-2xl font-bold text-brand-900 sm:text-3xl num">4.7★</p>
-                <p className="mt-1 text-xs font-medium text-neutral-600">
-                  Average rating across curated picks
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-lg backdrop-blur-md">
-                <p className="font-serif text-2xl font-bold text-brand-900 sm:text-3xl num">20+</p>
-                <p className="mt-1 text-xs font-medium text-neutral-600">
-                  iHerb catalog products in stock
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-lg backdrop-blur-md">
-                <p className="font-serif text-2xl font-bold text-brand-900 sm:text-3xl">8 Guides</p>
-                <p className="mt-1 text-xs font-medium text-neutral-600">
-                  Deep-dive form &amp; label explainers
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-lg backdrop-blur-md">
-                <p className="font-serif text-2xl font-bold text-brand-900 sm:text-3xl num">100%</p>
-                <p className="mt-1 text-xs font-medium text-neutral-600">
-                  Independent, no paid rankings
-                </p>
+            {/* Right Framed Botanical Gallery Visual */}
+            <div className="relative lg:col-span-6">
+              <div className="relative overflow-hidden rounded-[28px] border border-neutral-200/80 bg-neutral-100 shadow-[0_24px_60px_-15px_rgba(15,61,46,0.18)]">
+                <img
+                  src="/images/capsules-botanical.jpg"
+                  alt="Supplements on natural stone surrounded by sunlit botanical leaves"
+                  className="h-[320px] w-full object-cover object-center sm:h-[420px] lg:h-[460px]"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900/35 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+
+                {/* Floating Glass Label Verification Pill */}
+                <div className="glass-panel absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-2xl border border-white/80 p-3.5 shadow-lg sm:right-6 sm:bottom-6 sm:left-6 sm:p-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-xs">
+                      <ShieldCheck className="size-4.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-bold text-neutral-900 sm:text-sm">
+                        Magnesium Bisglycinate · 200 mg Elemental
+                      </div>
+                      <div className="text-[11px] text-neutral-600">
+                        Unbuffered chelate · Third-party tested · Direct Amazon ASINs
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={jumpToMagnesium}
+                    className="hidden shrink-0 rounded-full bg-brand-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800 sm:inline-flex"
+                  >
+                    Filter
+                  </button>
+                </div>
               </div>
             </div>
           </div>
