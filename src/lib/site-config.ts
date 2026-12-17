@@ -3,9 +3,8 @@ export const SITE_CONFIG = {
   tagline: "Forms and labels first. Product patterns second.",
   /**
    * Single setting for the Amazon Associates tracking tag.
-   * Swap this placeholder for your live Associates tag before relying on commissions.
    */
-  associatesTag: "vitaminsandsupplement-20",
+  associatesTag: "thebest07bf-20",
   contactEmail: "editorial@vitaminsandsupplement.com",
   lastReviewed: "December 2026",
 } as const;
