@@ -142,7 +142,7 @@ function HomePage() {
                         Magnesium Bisglycinate · 200 mg Elemental
                       </div>
                       <div className="text-[11px] text-neutral-600">
-                        Unbuffered chelate · Third-party tested · Direct Amazon ASINs
+                        Unbuffered chelate · Third-party tested · Direct Amazon links
                       </div>
                     </div>
                   </div>
