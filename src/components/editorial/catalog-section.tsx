@@ -67,9 +67,6 @@ export function CatalogSection() {
       <div className="editorial-container">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
-              Curated Amazon Collection
-            </span>
             <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
               Verified Supplement Catalog
             </h2>
