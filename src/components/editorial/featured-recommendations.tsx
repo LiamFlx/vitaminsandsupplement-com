@@ -22,6 +22,10 @@ interface RecommendedProduct {
   accentHex: string;
   tintHex: string;
   meta: string;
+  /** Live Amazon price, e.g. "$12.99". Left unset until verified, never guessed. */
+  price?: string;
+  /** Per-unit value, e.g. "$0.21 / serving". Shown only alongside price. */
+  unitValue?: string;
   rating: number;
   stars: string;
   reviewsText: string;
@@ -324,6 +328,19 @@ export function FeaturedRecommendations() {
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
+
+                  <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    {item.price ? (
+                      <>
+                        <span className="text-base font-bold text-neutral-900 num">{item.price}</span>
+                        {item.unitValue && (
+                          <span className="text-xs text-neutral-500">{item.unitValue}</span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-xs font-semibold text-brand-700">Check price on Amazon</span>
+                    )}
+                  </div>
 
                   <div className="mt-2.5 flex items-center gap-1.5">
                     <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, FileSearch, FlaskConical, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
@@ -9,6 +9,8 @@ import { getFeaturedGuides } from "@/lib/editorial/guides";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
+import { buildAmazonDpUrl } from "@/lib/site-config";
+import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -77,15 +79,17 @@ function HomePage() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                 We decode chemical forms, elemental dosing, and third-party testing seals first—then
-                connect you to curated iHerb &amp; Amazon listings with zero fake brand rankings.
+                connect you to curated Amazon listings with zero fake brand rankings.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <MagneticAnchor
-                  href="#recommendations"
+                  href={buildAmazonDpUrl("B00OA7X63C")}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
                   className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800"
                 >
-                  Explore Curated Picks
+                  Shop the Overall Pick on Amazon
                   <ArrowRight className="size-4" />
                 </MagneticAnchor>
                 <a
@@ -99,8 +103,8 @@ function HomePage() {
               {/* Clean Editorial Metrics Row */}
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-neutral-200/80 pt-6">
                 <div>
-                  <div className="font-serif text-2xl font-bold text-neutral-900 num">28+</div>
-                  <div className="mt-0.5 text-xs text-neutral-500">Verified Amazon picks</div>
+                  <div className="font-serif text-2xl font-bold text-neutral-900 num">{CATALOG_PRODUCTS.length}</div>
+                  <div className="mt-0.5 text-xs text-neutral-500">Catalog products</div>
                 </div>
                 <div>
                   <div className="font-serif text-2xl font-bold text-neutral-900 num">8</div>
@@ -155,44 +159,34 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Quick Navigation & Trust Strip */}
-      <section className="border-b border-neutral-200 bg-white">
-        <div className="editorial-container grid grid-cols-2 gap-3 py-4 sm:grid-cols-4">
-          <a
-            href="#catalog"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-brand-50 hover:text-brand-700"
-          >
-            <FlaskConical className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
-            <span>iHerb Product Catalog</span>
-          </a>
-          <a
-            href="#recommendations"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-brand-50 hover:text-brand-700"
-          >
-            <ShieldCheck className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
-            <span>8 Top Recommendations</span>
-          </a>
-          <a
-            href="#facts-explorer"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-brand-50 hover:text-brand-700"
-          >
-            <FileSearch className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
-            <span>Step Through a Label</span>
-          </a>
-          <Link
-            to="/guides"
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-brand-50 hover:text-brand-700"
-          >
-            <BookOpen className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
-            <span>Read All 8 Guides</span>
-          </Link>
-        </div>
-      </section>
-
       {/* 2. Featured Recommendations (8 curated cards) */}
       <FeaturedRecommendations />
 
-      {/* 3. Interactive iHerb Product Catalog */}
+      {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
+      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14">
+        <img
+          src="/images/sage-waves-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="editorial-container relative z-10">
+          <div className="mb-6 max-w-2xl">
+            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              Interactive Helper
+            </span>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+              Two-Question Pattern Helper
+            </h2>
+            <p className="mt-1.5 text-sm text-neutral-600">
+              Pick your focus and label priority to see which form to look for first.
+            </p>
+          </div>
+          <DecisionHelper />
+        </div>
+      </section>
+
+      {/* 3. Interactive Amazon Product Catalog */}
       <CatalogSection />
 
       {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
@@ -367,29 +361,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
-      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14">
-        <img
-          src="/images/sage-waves-bg.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
-        />
-        <div className="editorial-container relative z-10">
-          <div className="mb-6 max-w-2xl">
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
-              Interactive Helper
-            </span>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
-              Two-Question Pattern Helper
-            </h2>
-            <p className="mt-1.5 text-sm text-neutral-600">
-              Pick your focus and label priority to see which form to look for first.
-            </p>
-          </div>
-          <DecisionHelper />
-        </div>
-      </section>
     </SiteShell>
   );
 }
