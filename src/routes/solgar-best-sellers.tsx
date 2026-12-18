@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { PageHero } from "@/components/editorial/page-hero";
 import { BestSellerExplorer } from "@/components/editorial/best-seller-explorer";
 import { SOLGAR_BEST_SELLERS } from "@/lib/editorial/best-sellers";
-import { AMAZON_SNAPSHOT, AMAZON_SYNCED_AT } from "@/lib/editorial/amazon-snapshot.generated";
+import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const Route = createFileRoute("/solgar-best-sellers")({
@@ -51,18 +51,6 @@ function SolgarBestSellersPage() {
 
       <BestSellerExplorer products={SOLGAR_BEST_SELLERS} sourceLabel="Solgar favorites on Amazon" />
 
-      <section className="border-t border-neutral-200 bg-white py-10">
-        <div className="editorial-container">
-          <div className="rounded-2xl border border-l-4 border-neutral-200 border-l-amber-500 bg-amber-50/50 p-5 text-sm leading-relaxed text-neutral-700 sm:p-6">
-            <strong className="text-neutral-900">Transparency note:</strong> Order reflects Amazon’s
-            “bought in past month” volume and review counts, not paid placement. Prices are USD from
-            Amazon.com, synced {AMAZON_SYNCED_AT}, and change often. Product links go directly to each
-            Amazon listing through our Associates tag; where a listing is not a single verified
-            product, the link opens an Amazon search instead. Verify Supplement Facts and third-party
-            seals before ordering. Educational information only, not medical advice.
-          </div>
-        </div>
-      </section>
     </SiteShell>
   );
 }
