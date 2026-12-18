@@ -8,6 +8,7 @@ import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { getFeaturedGuides } from "@/lib/editorial/guides";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
+import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -48,14 +49,14 @@ function HomePage() {
   return (
     <SiteShell>
       {/* 1. Modern Editorial Split Hero (Asymmetric Gallery Layout) */}
-      <section className="relative overflow-hidden border-b border-neutral-200/80 bg-[#fafbf9]">
+      <section className="ambient-mesh relative overflow-hidden border-b border-neutral-200/80 bg-[#fafbf9]">
         {/* Subtle ambient radial glow */}
         <div
-          className="pointer-events-none absolute -top-24 -right-24 size-[520px] rounded-full bg-brand-100/50 blur-3xl"
+          className="animate-drift pointer-events-none absolute -top-24 -right-24 size-[520px] rounded-full bg-brand-100/50 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -left-24 size-[420px] rounded-full bg-emerald-100/35 blur-3xl"
+          className="animate-drift pointer-events-none absolute -bottom-24 -left-24 size-[420px] rounded-full bg-emerald-100/35 blur-3xl"
           aria-hidden="true"
         />
 
@@ -80,13 +81,13 @@ function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <a
+                <MagneticAnchor
                   href="#recommendations"
                   className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800"
                 >
                   Explore Curated Picks
                   <ArrowRight className="size-4" />
-                </a>
+                </MagneticAnchor>
                 <a
                   href="#facts-explorer"
                   className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-3.5 text-sm font-semibold text-neutral-800 transition hover:border-brand-500 hover:text-brand-700"
@@ -339,7 +340,7 @@ function HomePage() {
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider text-brand-900 uppercase">
-                  <th className="px-5 py-3.5">Form</th>
+                  <th className="sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Form</th>
                   <th className="px-4 py-3.5">Elemental %</th>
                   <th className="px-4 py-3.5">Absorption</th>
                   <th className="px-4 py-3.5">GI Tolerance</th>
@@ -350,7 +351,7 @@ function HomePage() {
               <tbody className="divide-y divide-neutral-200">
                 {MAGNESIUM_COMPARISON.map((row) => (
                   <tr key={row.form} className="hover:bg-brand-50/40">
-                    <td className="px-5 py-3.5 font-bold text-neutral-900">{row.form}</td>
+                    <td className="sticky left-0 z-10 bg-surface px-5 py-3.5 font-bold text-neutral-900">{row.form}</td>
                     <td className="px-4 py-3.5 text-neutral-700 num">{row.elementalPct}</td>
                     <td className="px-4 py-3.5 text-neutral-700">{row.absorption}</td>
                     <td className="px-4 py-3.5 text-neutral-700">{row.giTolerance}</td>

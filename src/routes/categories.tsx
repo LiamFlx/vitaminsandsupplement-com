@@ -17,7 +17,7 @@ function CategoriesPage() {
           <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
             Browse by Topic
           </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-neutral-900 sm:text-4xl">
+          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
             Supplement Categories
           </h1>
           <p className="mt-3 max-w-2xl text-base text-neutral-600">

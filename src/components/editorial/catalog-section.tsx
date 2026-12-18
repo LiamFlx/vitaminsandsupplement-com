@@ -8,6 +8,7 @@ import {
 } from "@/lib/editorial/catalog";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { buildAmazonDpUrl } from "@/lib/site-config";
+import { RevealImage } from "./reveal-image";
 
 const ALL_BRANDS = Array.from(new Set(CATALOG_PRODUCTS.map((p) => p.brand))).sort();
 
@@ -90,7 +91,7 @@ export function CatalogSection() {
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                 active
                   ? "scale-[1.02] border-brand-900 bg-brand-900 text-white shadow-sm"
-                  : "border-slate-200 bg-white text-slate-600 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-800"
+                  : "border-neutral-200 bg-white text-neutral-600 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-800"
               }`}
             >
               {cat}
@@ -101,8 +102,8 @@ export function CatalogSection() {
 
       {/* Toolbar: Results Count + Brand Filter + Sort */}
       <div className="glass-panel mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-neutral-200/80 p-3.5 shadow-sm sm:flex-row sm:items-center">
-        <div className="flex items-center gap-2 text-sm text-slate-600">
-          <span className="font-semibold text-slate-900 num">{sorted.length}</span>
+        <div className="flex items-center gap-2 text-sm text-neutral-600">
+          <span className="font-semibold text-neutral-900 num">{sorted.length}</span>
           <span>products found</span>
           {hasFilters && (
             <button
@@ -120,7 +121,7 @@ export function CatalogSection() {
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
             aria-label="Filter by brand"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
           >
             <option value="All">All Brands</option>
             {ALL_BRANDS.map((brand) => (
@@ -134,7 +135,7 @@ export function CatalogSection() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             aria-label="Sort products"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -147,12 +148,12 @@ export function CatalogSection() {
 
       {/* Product Grid */}
       {sorted.length === 0 ? (
-        <div className="mt-4 rounded-3xl border border-slate-200 bg-white py-16 text-center">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <div className="mt-4 rounded-3xl border border-neutral-200 bg-white py-16 text-center">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
             <Search className="size-6" />
           </div>
-          <h3 className="text-base font-bold text-slate-900">No matching supplements found</h3>
-          <p className="mt-1 text-sm text-slate-500">
+          <h3 className="text-base font-bold text-neutral-900">No matching supplements found</h3>
+          <p className="mt-1 text-sm text-neutral-500">
             Try adjusting your search or clearing your active filters.
           </p>
           <button
@@ -165,13 +166,14 @@ export function CatalogSection() {
         </div>
       ) : (
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {sorted.map((p) => (
+          {sorted.map((p, idx) => (
             <article
               key={p.id}
-              className="card-hover flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+              style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
+              className="animate-stagger card-hover flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
             >
-              <div className="group relative flex h-52 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 p-5">
-                <img
+              <div className="group relative flex aspect-[5/4] items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 p-5">
+                <RevealImage
                   src={p.image}
                   alt={p.title}
                   loading="lazy"
@@ -179,7 +181,7 @@ export function CatalogSection() {
                     e.currentTarget.src =
                       "https://placehold.co/300x300/F0FDFA/0F3D2E?text=Supplement";
                   }}
-                  className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-full w-auto object-contain mix-blend-multiply group-hover:scale-105"
                 />
                 {p.badge && (
                   <span className="absolute top-3 left-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
@@ -189,7 +191,7 @@ export function CatalogSection() {
                 <button
                   type="button"
                   onClick={() => setQuickViewProduct(p)}
-                  className="absolute right-3 bottom-3 rounded-full border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 sm:opacity-0 sm:group-hover:opacity-100"
+                  className="absolute right-3 bottom-3 rounded-full border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                 >
                   Quick view
                 </button>
@@ -235,7 +237,7 @@ export function CatalogSection() {
       {/* Quick View Modal */}
       {quickViewProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/50 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={quickViewProduct.title}
@@ -248,12 +250,12 @@ export function CatalogSection() {
               type="button"
               onClick={() => setQuickViewProduct(null)}
               aria-label="Close modal"
-              className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+              className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 transition hover:bg-neutral-200 hover:text-neutral-900"
             >
               <X className="size-4.5" />
             </button>
 
-            <div className="flex items-center justify-center bg-slate-50 p-8">
+            <div className="flex items-center justify-center bg-neutral-50 p-8">
               <img
                 src={quickViewProduct.image}
                 alt={quickViewProduct.title}
@@ -274,11 +276,11 @@ export function CatalogSection() {
                   )}
                 </div>
 
-                <h3 className="mt-2 text-lg leading-snug font-bold text-slate-900">
+                <h3 className="mt-2 text-lg leading-snug font-bold text-neutral-900">
                   {quickViewProduct.title}
                 </h3>
 
-                <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
+                <div className="mt-2 flex items-center gap-2 text-xs text-neutral-500">
                   <span className="font-bold text-amber-600">
                     ★ {quickViewProduct.rating.toFixed(1)}
                   </span>
@@ -290,13 +292,13 @@ export function CatalogSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-2xl font-extrabold text-slate-900 num">
+                <p className="mt-4 text-2xl font-extrabold text-neutral-900 num">
                   ₪{quickViewProduct.price.toFixed(2)}
                 </p>
 
-                <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                <p className="mt-2 text-xs leading-relaxed text-neutral-500">
                   Category:{" "}
-                  <span className="font-medium text-slate-700">{quickViewProduct.category}</span>.
+                  <span className="font-medium text-neutral-700">{quickViewProduct.category}</span>.
                   Authentic iHerb catalog item. Verify dosage and serving details on the product
                   label before use.
                 </p>

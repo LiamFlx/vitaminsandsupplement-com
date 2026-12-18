@@ -28,6 +28,7 @@ export function SupplementFactsExplorer() {
               key={step.id}
               type="button"
               onClick={() => setStepIndex(idx)}
+              aria-pressed={idx === stepIndex}
               className={`h-8 rounded-full px-3 text-xs font-semibold transition-colors ${
                 idx === stepIndex
                   ? "bg-primary-600 text-white"
