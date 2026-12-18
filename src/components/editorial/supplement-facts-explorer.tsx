@@ -93,14 +93,14 @@ export function SupplementFactsExplorer() {
           <button
             type="button"
             onClick={() => setStepIndex(1)}
-            className={`flex w-full items-start justify-between gap-3 rounded-md p-2.5 text-left transition-colors ${rowClass("form")}`}
+            className={`flex w-full flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md p-2.5 text-left transition-colors ${rowClass("form")}`}
           >
             <span>
               <span className="font-bold">Magnesium</span>{" "}
               <span className="text-neutral-700">(as magnesium bisglycinate)</span>
               {stepTag("form")}
             </span>
-            <span className="shrink-0 text-right font-semibold num">
+            <span className="ml-auto shrink-0 text-right font-semibold whitespace-nowrap num">
               <span className="mr-3">200 mg</span>
               <span>48%</span>
             </span>
@@ -109,14 +109,14 @@ export function SupplementFactsExplorer() {
           <button
             type="button"
             onClick={() => setStepIndex(2)}
-            className={`flex w-full items-start justify-between gap-3 rounded-md p-2.5 text-left transition-colors ${rowClass("dose")}`}
+            className={`flex w-full flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md p-2.5 text-left transition-colors ${rowClass("dose")}`}
           >
             <span>
               <span className="font-bold">Vitamin D3</span>{" "}
               <span className="text-neutral-700">(as cholecalciferol)</span>
               {stepTag("dose")}
             </span>
-            <span className="shrink-0 text-right font-semibold num">
+            <span className="ml-auto shrink-0 text-right font-semibold whitespace-nowrap num">
               <span className="mr-3">50 mcg (2,000 IU)</span>
               <span>250%</span>
             </span>
