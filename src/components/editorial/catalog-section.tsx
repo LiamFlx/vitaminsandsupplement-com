@@ -178,7 +178,7 @@ export function CatalogSection() {
               style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
               className="animate-stagger card-hover flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
             >
-              <div className="group relative flex aspect-[5/4] items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 p-5">
+              <div className="group relative aspect-[4/3] overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 sm:aspect-square">
                 <RevealImage
                   src={p.image}
                   alt={p.title}
@@ -187,7 +187,7 @@ export function CatalogSection() {
                     e.currentTarget.src =
                       "https://placehold.co/300x300/F0FDFA/0F3D2E?text=Supplement";
                   }}
-                  className="max-h-full w-auto object-contain mix-blend-multiply group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
                 />
                 {p.badge && (
                   <span className="absolute top-3 left-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
