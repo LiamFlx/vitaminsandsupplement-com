@@ -197,7 +197,7 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
       style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
       className="animate-stagger card-hover group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
     >
-      <div className="relative aspect-square overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
         {p.badge && (
           <span
             className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${

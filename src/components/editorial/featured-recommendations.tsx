@@ -298,7 +298,7 @@ export function FeaturedRecommendations() {
                     : "border-neutral-200 shadow-sm"
                 }`}
               >
-                <div className="relative aspect-square overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50">
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/90 to-neutral-50">
                   <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
                     {item.badges.map((badge) => (
                       <span
