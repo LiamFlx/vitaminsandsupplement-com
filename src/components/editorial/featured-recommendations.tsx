@@ -198,7 +198,7 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
         alt={item.title}
         loading="lazy"
         onError={() => setImgFailed(true)}
-        className="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105"
+        className="absolute inset-0 h-full w-full object-contain p-8 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
       />
     );
   }
@@ -207,7 +207,7 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
   return (
     <svg
       viewBox="0 0 120 100"
-      className="h-28 w-32 drop-shadow-sm group-hover:scale-105"
+      className="absolute inset-0 m-auto h-28 w-32 drop-shadow-sm group-hover:scale-105"
       fill="none"
       aria-hidden="true"
     >
@@ -275,8 +275,8 @@ export function FeaturedRecommendations() {
               Featured Recommendations
             </h2>
             <p className="mt-1.5 text-sm text-neutral-600">
-              Curated selection styled for educational clarity—verify Supplement Facts and
-              third-party seals on the bottle before ordering.
+              Picked for label transparency. Check the Supplement Facts and third-party seals on
+              the bottle before you buy.
             </p>
           </div>
         </div>
@@ -298,7 +298,7 @@ export function FeaturedRecommendations() {
                     : "border-neutral-200 shadow-sm"
                 }`}
               >
-                <div className="relative flex aspect-[5/4] items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
+                <div className="relative aspect-square overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50">
                   <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
                     {item.badges.map((badge) => (
                       <span
@@ -359,8 +359,8 @@ export function FeaturedRecommendations() {
         <div className="mt-8 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 text-xs leading-relaxed text-neutral-700">
           <strong className="text-brand-800">Transparency note:</strong> &ldquo;Overall Pick&rdquo;
           and quality badges reflect label transparency, third-party certification (such as USP or
-          NSF), and consistent buyer feedback—not paid brand placements. All links go directly to
-          Amazon with our Associates tag. Educational information only, not medical advice.
+          NSF), and consistent buyer feedback—not paid brand placements. Links open the product on
+          Amazon; some are affiliate links. Educational information only, not medical advice.
         </div>
       </div>
     </section>
