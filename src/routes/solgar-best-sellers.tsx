@@ -46,7 +46,7 @@ function SolgarBestSellersPage() {
         primaryHref="#products"
         primaryLabel="Browse Solgar best sellers"
         cardTitle="Live Amazon prices · USD"
-        cardSubtitle="Synced from Amazon · Associates links · Label-first"
+        cardSubtitle="Prices from Amazon.com · Read the label first"
       />
 
       <BestSellerExplorer products={SOLGAR_BEST_SELLERS} sourceLabel="Solgar favorites on Amazon" />

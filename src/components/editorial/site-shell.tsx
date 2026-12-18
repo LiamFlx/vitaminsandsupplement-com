@@ -181,13 +181,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 Vitamins<span className="text-brand-600">&amp;</span>Supplements
               </Link>
               <p className="mt-2 max-w-md text-xs leading-relaxed text-neutral-500">
-                A clean storefront and label-first editorial guide built around a curated Amazon
-                supplements catalog. Product links direct to their Amazon listings with transparent
-                Associates disclosure (tag:{" "}
-                <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] text-neutral-700">
-                  {SITE_CONFIG.associatesTag}
-                </code>
-                ).
+                An independent, label-first guide to choosing supplements. Some product links are
+                affiliate links, so we may earn a commission at no extra cost to you. See our
+                Affiliate Disclosure.
               </p>
             </div>
 
