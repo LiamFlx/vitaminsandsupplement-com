@@ -112,7 +112,7 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
               Browse the list
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-neutral-600">
-              Filter by category, then sort by what matters to you. Prices are USD, synced from Amazon.
+              Filter by category, then sort by what matters to you. Prices are in USD from Amazon.com.
             </p>
           </div>
 
