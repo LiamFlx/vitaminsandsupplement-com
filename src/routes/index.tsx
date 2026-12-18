@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Atom, Check, Droplet, Leaf, ListChecks, ShieldCheck, Star } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
@@ -43,11 +43,6 @@ function HomePage() {
   const featuredGuides = getFeaturedGuides();
   const { setSelectedCategory } = useCatalogStore();
 
-  const heroProduct =
-    CATALOG_PRODUCTS.find((p) => /glycinate/i.test(p.title) && p.image) ??
-    CATALOG_PRODUCTS.find((p) => p.category === "Magnesium" && p.image) ??
-    null;
-
   function jumpToMagnesium() {
     setSelectedCategory("Magnesium");
     document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
@@ -55,20 +50,20 @@ function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1. Hero: sage hero with headline, pedestal product and educational label cards */}
-      <section className="relative overflow-hidden bg-[#d7e5cf]">
+      {/* 1. Hero: sage hero, pedestal bottle and educational label cards */}
+      <section className="relative overflow-hidden bg-[#d5e3cc]">
         <div
-          className="pointer-events-none absolute -top-40 right-[-8%] size-[620px] rounded-full bg-[#e6efe0]"
+          className="pointer-events-none absolute -top-48 right-[-10%] size-[760px] rounded-full bg-[#e4eedd]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute top-[-120px] left-[-120px] size-[320px] rounded-full bg-[#c9dcc1]/70"
+          className="pointer-events-none absolute -top-32 -left-32 size-[380px] rounded-full bg-[#c8dabd]/60"
           aria-hidden="true"
         />
 
-        <div className="editorial-container relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:py-14">
+        <div className="editorial-container relative grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:py-24">
           <div className="relative z-10">
-            <h1 className="font-serif text-[2.9rem] leading-[1.02] font-normal tracking-[-0.02em] text-[#1f2d24] sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="font-serif text-[3.1rem] leading-[1.0] font-normal tracking-[-0.025em] text-[#1d2a21] sm:text-[4.4rem] lg:text-[5.4rem]">
               Know what&rsquo;s
               <br />
               inside the
@@ -76,16 +71,16 @@ function HomePage() {
               bottle
               <span className="text-[#3f6b47]">.</span>
             </h1>
-            <div className="mt-6 h-px w-20 bg-[#3f6b47]" aria-hidden="true" />
-            <p className="mt-6 max-w-md text-base leading-relaxed text-[#3c4a40] sm:text-lg">
+            <div className="mt-7 h-px w-24 bg-[#3f6b47]" aria-hidden="true" />
+            <p className="mt-7 max-w-lg text-lg leading-relaxed text-[#36453b] sm:text-xl">
               We make supplement labels easier to understand. Compare ingredient forms, active doses
               and independent quality seals before you choose.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#facts-explorer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2f4d36] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#263f2c]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2c4a33] px-7 py-4 text-base font-semibold text-white shadow-lg shadow-[#2c4a33]/20 transition hover:bg-[#213a27]"
               >
                 Learn to read a label
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -93,13 +88,13 @@ function HomePage() {
               <button
                 type="button"
                 onClick={jumpToMagnesium}
-                className="inline-flex items-center rounded-xl border border-[#2f4d36]/30 bg-white/70 px-6 py-3.5 text-sm font-semibold text-[#1f2d24] transition hover:bg-white"
+                className="inline-flex items-center rounded-xl border border-[#2c4a33]/25 bg-[#f4f7f1] px-7 py-4 text-base font-semibold text-[#1d2a21] transition hover:bg-white"
               >
                 Browse supplements
               </button>
             </div>
 
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#3c4a40]">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-base text-[#36453b]">
               <li className="flex items-center gap-2">
                 <Check className="size-4 text-[#3f6b47]" aria-hidden="true" strokeWidth={2} />
                 Clear label explanations
@@ -111,48 +106,53 @@ function HomePage() {
             </ul>
           </div>
 
-          <div className="relative h-[430px] sm:h-[500px] lg:h-[560px]">
-            {/* Stone pedestal */}
-            <div
-              className="absolute bottom-6 left-1/2 h-[120px] w-[86%] -translate-x-1/2 rounded-[50%] bg-[#efe9dc] shadow-[0_18px_30px_-12px_rgba(31,45,36,0.35)] sm:h-[150px]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute bottom-[-6px] left-1/2 h-[130px] w-[96%] -translate-x-1/2 rounded-[50%] bg-[#e6dfcd] sm:h-[160px]"
-              aria-hidden="true"
-            />
+          <div className="relative mx-auto h-[500px] w-full max-w-[620px] sm:h-[580px]">
+            {/* Pedestal */}
+            <div className="absolute bottom-[38px] left-1/2 h-[120px] w-[96%] -translate-x-1/2 rounded-[50%] bg-[#f1ebdd] shadow-[0_10px_20px_-8px_rgba(29,42,33,0.25)]" aria-hidden="true" />
+            <div className="absolute bottom-[-6px] left-1/2 h-[90px] w-[94%] -translate-x-1/2 rounded-b-[60px] bg-gradient-to-b from-[#e7dfcb] to-[#d8cfb8]" aria-hidden="true" />
 
-            {/* Product photo */}
-            {heroProduct?.image ? (
-              <img
-                src={heroProduct.image}
-                alt={heroProduct.title}
-                className="absolute bottom-16 left-1/2 h-[70%] w-auto -translate-x-1/2 object-contain mix-blend-multiply sm:bottom-20"
-              />
-            ) : null}
+            {/* Amber bottle (generic illustration, no product claims) */}
+            <div className="absolute bottom-[120px] left-1/2 w-[250px] -translate-x-1/2" aria-hidden="true">
+              <div className="mx-auto h-[62px] w-[160px] rounded-t-[10px] bg-[repeating-linear-gradient(90deg,#2b2b2a_0px,#2b2b2a_4px,#3d3d3b_4px,#3d3d3b_6px)] shadow-inner" />
+              <div className="relative h-[330px] overflow-hidden rounded-t-[12px] rounded-b-[44px] bg-gradient-to-r from-[#4e2611] via-[#8d4e1f] to-[#4e2611] shadow-[inset_0_0_30px_rgba(0,0,0,0.35)]">
+                <div className="absolute top-0 bottom-0 left-5 w-5 bg-white/15 blur-[1px]" />
+                <div className="absolute inset-x-4 top-[30%] flex h-[46%] flex-col items-center justify-center rounded-md bg-[#f2ecdc] px-3 text-center shadow-sm">
+                  <span className="font-serif text-[26px] leading-none text-[#1d2a21]">Magnesium</span>
+                  <span className="mt-1 text-[11px] tracking-[0.22em] text-[#3f5a45] uppercase">Bisglycinate</span>
+                  <span className="mt-3 h-px w-10 bg-[#3f6b47]" />
+                  <span className="mt-2 text-[9px] tracking-[0.2em] text-[#5a665d] uppercase">Dietary supplement</span>
+                </div>
+              </div>
+            </div>
 
             {/* Floating educational cards */}
-            <div className="absolute top-2 left-0 w-[31%] rounded-2xl bg-white/95 p-4 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
-              <p className="text-sm font-semibold text-[#1f2d24]">Form check</p>
-              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
-                Read the chemical form in brackets, next to each nutrient.
-              </p>
+            <div className="absolute top-4 left-0 w-[29%] rounded-2xl bg-white p-3.5 shadow-[0_14px_34px_-14px_rgba(29,42,33,0.28)] sm:p-4">
+              <span className="flex size-9 items-center justify-center rounded-full border border-[#3f6b47]/40 text-[#3f6b47]">
+                <Atom className="size-4" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-sm font-semibold text-[#1d2a21]">Form check</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">Read the chemical form in brackets, next to each nutrient.</p>
             </div>
-            <div className="absolute top-2 right-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
-              <p className="text-sm font-semibold text-[#1f2d24]">Elemental dose</p>
-              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
-                Check the true milligrams of the mineral, not the compound.
-              </p>
+            <div className="absolute top-4 right-0 w-[29%] rounded-2xl bg-white p-3.5 shadow-[0_14px_34px_-14px_rgba(29,42,33,0.28)] sm:p-4">
+              <span className="flex size-9 items-center justify-center rounded-full border border-[#3f6b47]/40 text-[#3f6b47]">
+                <Droplet className="size-4" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-sm font-semibold text-[#1d2a21]">Elemental dose</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">Check the true milligrams of the mineral, not the compound.</p>
             </div>
-            <div className="absolute top-[42%] left-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
-              <p className="text-sm font-semibold text-[#1f2d24]">Third-party seals</p>
-              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
-                Look for independent USP or NSF marks, not generic claims.
-              </p>
+            <div className="absolute top-[44%] left-0 w-[29%] rounded-2xl bg-white p-3.5 shadow-[0_14px_34px_-14px_rgba(29,42,33,0.28)] sm:p-4">
+              <span className="flex size-9 items-center justify-center rounded-full border border-[#3f6b47]/40 text-[#3f6b47]">
+                <ShieldCheck className="size-4" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-sm font-semibold text-[#1d2a21]">Third-party seals</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">Look for independent USP or NSF marks, not generic claims.</p>
             </div>
-            <div className="absolute top-[42%] right-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
-              <p className="font-serif text-base font-semibold text-[#1f2d24]">How to read a panel</p>
-              <ol className="mt-2 space-y-1 text-xs text-[#5a665d]">
+            <div className="absolute top-[44%] right-0 w-[29%] rounded-2xl bg-white p-3.5 shadow-[0_14px_34px_-14px_rgba(29,42,33,0.28)] sm:p-4">
+              <span className="flex size-9 items-center justify-center rounded-full border border-[#3f6b47]/40 text-[#3f6b47]">
+                <ListChecks className="size-4" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-sm font-semibold text-[#1d2a21]">How to read a panel</p>
+              <ol className="mt-1 space-y-0.5 text-xs text-[#5a665d]">
                 <li>1. Serving size</li>
                 <li>2. Amount per serving</li>
                 <li>3. % Daily Value</li>
@@ -160,20 +160,14 @@ function HomePage() {
             </div>
 
             {/* Badges */}
-            <div className="absolute bottom-0 left-[8%] flex size-24 flex-col items-center justify-center rounded-[22px] bg-[#2f4d36] px-2 text-center text-[10px] font-bold tracking-wider text-white uppercase shadow-lg sm:size-28">
-              <span className="mb-1 text-base" aria-hidden="true">
-                ❦
-              </span>
-              Label first
-              <span className="mt-0.5 text-[9px] font-medium tracking-normal normal-case">
-                Know before you choose
-              </span>
+            <div className="absolute bottom-0 left-[6%] flex h-[120px] w-[120px] flex-col items-center justify-center bg-[#2c4a33] px-3 text-center text-white shadow-xl [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]">
+              <Leaf className="size-5" aria-hidden="true" />
+              <span className="mt-1 text-[11px] font-bold tracking-[0.14em] uppercase">Label first</span>
+              <span className="mt-0.5 text-[9px] leading-tight text-emerald-100">Know before you choose</span>
             </div>
-            <div className="absolute right-[6%] bottom-0 flex size-24 flex-col items-center justify-center rounded-b-[18px] bg-[#3f6b47] px-2 text-center text-[11px] font-semibold text-white shadow-lg sm:size-28">
-              <span className="text-xs" aria-hidden="true">
-                ★ ★ ★
-              </span>
-              Our overall pick
+            <div className="absolute right-[4%] bottom-0 flex h-[132px] w-[104px] flex-col items-center justify-center bg-[#3f6b47] px-2 text-center text-white shadow-xl [clip-path:polygon(0%_0%,100%_0%,100%_100%,50%_86%,0%_100%)]">
+              <Star className="size-3.5 fill-current" aria-hidden="true" />
+              <span className="mt-1 font-serif text-sm leading-tight">Our overall pick</span>
             </div>
           </div>
         </div>
