@@ -9,8 +9,7 @@ import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { getFeaturedGuides } from "@/lib/editorial/guides";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
-import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
-import { buildAmazonDpUrl } from "@/lib/site-config";
+
 import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
 
 export const Route = createFileRoute("/")({
@@ -56,107 +55,125 @@ function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1. Hero: headline, one clear next step, and a framed product card */}
-      <section className="relative overflow-hidden border-b border-neutral-200 bg-gradient-to-b from-brand-50/70 via-[#fbfaf6] to-[#fbfaf6]">
-        <div className="editorial-container relative py-14 sm:py-18 lg:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-brand-700 uppercase">
-                <span className="h-px w-6 bg-brand-600" aria-hidden="true" />
-                Independent supplement literacy
-              </p>
+      {/* 1. Hero: sage hero with headline, pedestal product and educational label cards */}
+      <section className="relative overflow-hidden bg-[#d7e5cf]">
+        <div
+          className="pointer-events-none absolute -top-40 right-[-8%] size-[620px] rounded-full bg-[#e6efe0]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute top-[-120px] left-[-120px] size-[320px] rounded-full bg-[#c9dcc1]/70"
+          aria-hidden="true"
+        />
 
-              <h1 className="mt-5 font-serif text-[2.6rem] leading-[1.04] font-bold tracking-[-0.03em] text-neutral-950 sm:text-6xl">
-                Read the label
-                <span className="block font-semibold text-brand-700 italic">before you trust</span>
-                the bottle.
-              </h1>
+        <div className="editorial-container relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:py-14">
+          <div className="relative z-10">
+            <h1 className="font-serif text-[2.9rem] leading-[1.02] font-normal tracking-[-0.02em] text-[#1f2d24] sm:text-6xl lg:text-[4.1rem]">
+              Know what&rsquo;s
+              <br />
+              inside the
+              <br />
+              bottle
+              <span className="text-[#3f6b47]">.</span>
+            </h1>
+            <div className="mt-6 h-px w-20 bg-[#3f6b47]" aria-hidden="true" />
+            <p className="mt-6 max-w-md text-base leading-relaxed text-[#3c4a40] sm:text-lg">
+              We make supplement labels easier to understand. Compare ingredient forms, active doses
+              and independent quality seals before you choose.
+            </p>
 
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg">
-                We decode chemical forms, elemental dosing and third-party seals first, then point
-                you to the matching Amazon listing. No paid brand rankings.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <MagneticAnchor
-                  href={buildAmazonDpUrl("B001F71XAI")}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-brand-900 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-brand-900/15 hover:bg-brand-800"
-                >
-                  Shop the overall pick on Amazon
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </MagneticAnchor>
-                <a
-                  href="#facts-explorer"
-                  className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-4 text-sm font-semibold text-neutral-900 transition hover:border-brand-600 hover:text-brand-700"
-                >
-                  Step through a label
-                </a>
-              </div>
-
-              <ul className="mt-10 grid gap-3 border-t border-neutral-200 pt-7 text-sm text-neutral-700 sm:grid-cols-3">
-                {["Forms explained", "Direct Amazon links", "No paid rankings"].map((item) => (
-                  <li key={item} className="flex items-center gap-2 font-medium">
-                    <Check className="size-4 text-brand-600" aria-hidden="true" strokeWidth={2.5} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#facts-explorer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2f4d36] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#263f2c]"
+              >
+                Learn to read a label
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={jumpToMagnesium}
+                className="inline-flex items-center rounded-xl border border-[#2f4d36]/30 bg-white/70 px-6 py-3.5 text-sm font-semibold text-[#1f2d24] transition hover:bg-white"
+              >
+                Browse supplements
+              </button>
             </div>
 
-            <div className="relative lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[32px] bg-brand-900 p-5 shadow-[0_30px_80px_-30px_rgba(15,61,46,0.55)] sm:p-7">
-                <div
-                  className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full bg-emerald-400/20 blur-3xl"
-                  aria-hidden="true"
-                />
-                <div className="relative flex items-center justify-between text-xs font-semibold tracking-wider text-emerald-200 uppercase">
-                  <span>Example label</span>
-                  <span>Magnesium glycinate</span>
-                </div>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#3c4a40]">
+              <li className="flex items-center gap-2">
+                <Check className="size-4 text-[#3f6b47]" aria-hidden="true" strokeWidth={2} />
+                Clear label explanations
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="size-4 text-[#3f6b47]" aria-hidden="true" strokeWidth={2} />
+                No paid rankings
+              </li>
+            </ul>
+          </div>
 
-                <div className="relative mt-4 flex h-[320px] items-center justify-center rounded-2xl bg-white sm:h-[380px]">
-                  {heroProduct?.image ? (
-                    <img
-                      src={heroProduct.image}
-                      alt={heroProduct.title}
-                      className="h-[84%] w-auto object-contain mix-blend-multiply"
-                    />
-                  ) : null}
-                </div>
+          <div className="relative h-[430px] sm:h-[500px] lg:h-[560px]">
+            {/* Stone pedestal */}
+            <div
+              className="absolute bottom-6 left-1/2 h-[120px] w-[86%] -translate-x-1/2 rounded-[50%] bg-[#efe9dc] shadow-[0_18px_30px_-12px_rgba(31,45,36,0.35)] sm:h-[150px]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute bottom-[-6px] left-1/2 h-[130px] w-[96%] -translate-x-1/2 rounded-[50%] bg-[#e6dfcd] sm:h-[160px]"
+              aria-hidden="true"
+            />
 
-                <div className="relative mt-4 flex flex-wrap gap-2">
-                  {["Glycinate form", "100% chelated", "200 mg per serving"].map((chip) => (
-                    <span
-                      key={chip}
-                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white"
-                    >
-                      {chip}
-                    </span>
-                  ))}
-                </div>
+            {/* Product photo */}
+            {heroProduct?.image ? (
+              <img
+                src={heroProduct.image}
+                alt={heroProduct.title}
+                className="absolute bottom-16 left-1/2 h-[70%] w-auto -translate-x-1/2 object-contain mix-blend-multiply sm:bottom-20"
+              />
+            ) : null}
 
-                <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-                  <div>
-                    <p className="font-serif text-lg font-bold text-white">Read the label, then shop</p>
-                    <button
-                      type="button"
-                      onClick={jumpToMagnesium}
-                      className="mt-0.5 text-xs font-semibold text-emerald-200 underline-offset-4 hover:underline"
-                    >
-                      Browse magnesium products
-                    </button>
-                  </div>
-                  <a
-                    href="#facts-explorer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 transition hover:bg-emerald-50"
-                  >
-                    Step through
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
+            {/* Floating educational cards */}
+            <div className="absolute top-2 left-0 w-[31%] rounded-2xl bg-white/95 p-4 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
+              <p className="text-sm font-semibold text-[#1f2d24]">Form check</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
+                Read the chemical form in brackets, next to each nutrient.
+              </p>
+            </div>
+            <div className="absolute top-2 right-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
+              <p className="text-sm font-semibold text-[#1f2d24]">Elemental dose</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
+                Check the true milligrams of the mineral, not the compound.
+              </p>
+            </div>
+            <div className="absolute top-[42%] left-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
+              <p className="text-sm font-semibold text-[#1f2d24]">Third-party seals</p>
+              <p className="mt-1 text-xs leading-snug text-[#5a665d]">
+                Look for independent USP or NSF marks, not generic claims.
+              </p>
+            </div>
+            <div className="absolute top-[42%] right-0 w-[31%] rounded-2xl bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(31,45,36,0.25)] sm:p-4">
+              <p className="font-serif text-base font-semibold text-[#1f2d24]">How to read a panel</p>
+              <ol className="mt-2 space-y-1 text-xs text-[#5a665d]">
+                <li>1. Serving size</li>
+                <li>2. Amount per serving</li>
+                <li>3. % Daily Value</li>
+              </ol>
+            </div>
+
+            {/* Badges */}
+            <div className="absolute bottom-0 left-[8%] flex size-24 flex-col items-center justify-center rounded-[22px] bg-[#2f4d36] px-2 text-center text-[10px] font-bold tracking-wider text-white uppercase shadow-lg sm:size-28">
+              <span className="mb-1 text-base" aria-hidden="true">
+                ❦
+              </span>
+              Label first
+              <span className="mt-0.5 text-[9px] font-medium tracking-normal normal-case">
+                Know before you choose
+              </span>
+            </div>
+            <div className="absolute right-[6%] bottom-0 flex size-24 flex-col items-center justify-center rounded-b-[18px] bg-[#3f6b47] px-2 text-center text-[11px] font-semibold text-white shadow-lg sm:size-28">
+              <span className="text-xs" aria-hidden="true">
+                ★ ★ ★
+              </span>
+              Our overall pick
             </div>
           </div>
         </div>
