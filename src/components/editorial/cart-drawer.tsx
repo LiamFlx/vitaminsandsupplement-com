@@ -98,7 +98,7 @@ export function CartDrawer() {
                               Amazon <ExternalLink className="inline size-3" />
                             </a>
                             <span className="text-sm font-bold text-neutral-900 num">
-                              ₪{lineTotal.toFixed(2)}
+                              ${lineTotal.toFixed(2)}
                             </span>
                           </div>
                         </div>
@@ -113,7 +113,7 @@ export function CartDrawer() {
               <div className="flex items-center justify-between text-sm">
                 <span className="text-neutral-600">Subtotal</span>
                 <span className="text-lg font-extrabold text-neutral-900 num">
-                  ₪{subtotal.toFixed(2)}
+                  ${subtotal.toFixed(2)}
                 </span>
               </div>
               <button
