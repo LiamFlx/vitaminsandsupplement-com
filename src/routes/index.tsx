@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
+import { BestSellerSpotlights } from "@/components/editorial/best-seller-spotlights";
 import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts-explorer";
 import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { getFeaturedGuides } from "@/lib/editorial/guides";
@@ -84,7 +85,7 @@ function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <MagneticAnchor
-                  href={buildAmazonDpUrl("B00OA7X63C")}
+                  href={buildAmazonDpUrl("B001F71XAI")}
                   target="_blank"
                   rel="sponsored noopener noreferrer"
                   className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800"
@@ -161,6 +162,9 @@ function HomePage() {
 
       {/* 2. Featured Recommendations (8 curated cards) */}
       <FeaturedRecommendations />
+
+      {/* 2b. Best-seller spotlights: links to the iHerb and Solgar best-seller pages */}
+      <BestSellerSpotlights />
 
       {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
       <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14">

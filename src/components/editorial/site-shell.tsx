@@ -220,6 +220,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/iherb-best-sellers" className="hover:text-brand-700">
+                    iHerb Best Sellers
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/solgar-best-sellers" className="hover:text-brand-700">
+                    Solgar Best Sellers
+                  </Link>
+                </li>
+                <li>
                   <Link to="/about" className="hover:text-brand-700">
                     About
                   </Link>
