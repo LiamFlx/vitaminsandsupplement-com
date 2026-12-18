@@ -10,6 +10,13 @@ import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { buildAmazonDpUrl } from "@/lib/site-config";
 import { RevealImage } from "./reveal-image";
 
+/** Ascending price order; unpriced items sort last in either direction. */
+function comparePrice(x: CatalogProduct, y: CatalogProduct): number {
+  const px = x.price ?? Number.POSITIVE_INFINITY;
+  const py = y.price ?? Number.POSITIVE_INFINITY;
+  return px === py ? 0 : px < py ? -1 : 1;
+}
+
 const ALL_BRANDS = Array.from(new Set(CATALOG_PRODUCTS.map((p) => p.brand))).sort();
 
 export function CatalogSection() {
@@ -41,9 +48,9 @@ export function CatalogSection() {
   const sorted = [...filtered].sort((a, b) => {
     switch (sortBy) {
       case "price-asc":
-        return a.price - b.price;
+        return comparePrice(a, b);
       case "price-desc":
-        return b.price - a.price;
+        return comparePrice(b, a);
       case "rating-desc":
         return b.rating - a.rating || b.reviews - a.reviews;
       case "reviews-desc":
@@ -215,8 +222,10 @@ export function CatalogSection() {
                 </div>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  <span className="text-sm font-semibold text-neutral-700">
-                    Check price on Amazon
+                  <span
+                    className={`text-lg font-bold num ${p.available ? "text-neutral-900" : "text-neutral-500"}`}
+                  >
+                    {p.price !== null ? `$${p.price.toFixed(2)}` : "Unavailable"}
                   </span>
                   <a
                     href={buildAmazonDpUrl(p.id)}
@@ -292,8 +301,12 @@ export function CatalogSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm font-semibold text-neutral-700">
-                  Check current price on Amazon
+                <p
+                  className={`mt-4 text-2xl font-extrabold num ${quickViewProduct.available ? "text-neutral-900" : "text-neutral-500"}`}
+                >
+                  {quickViewProduct.price !== null
+                    ? `$${quickViewProduct.price.toFixed(2)}`
+                    : "Currently unavailable"}
                 </p>
 
                 <p className="mt-2 text-xs leading-relaxed text-neutral-500">

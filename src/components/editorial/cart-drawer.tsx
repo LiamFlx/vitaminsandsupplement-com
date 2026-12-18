@@ -8,7 +8,7 @@ export function CartDrawer() {
 
   const subtotal = cart.reduce((sum, entry) => {
     const product = CATALOG_PRODUCTS.find((p) => p.id === entry.id);
-    return sum + (product ? product.price * entry.qty : 0);
+    return sum + (product?.price ?? 0) * entry.qty;
   }, 0);
 
   return (
@@ -49,7 +49,7 @@ export function CartDrawer() {
                 cart.map((entry) => {
                   const p = CATALOG_PRODUCTS.find((item) => item.id === entry.id);
                   if (!p) return null;
-                  const lineTotal = p.price * entry.qty;
+                  const lineTotal = (p.price ?? 0) * entry.qty;
                   return (
                     <div
                       key={p.id}

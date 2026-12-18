@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { RevealImage } from "./reveal-image";
-import {
-  buildAmazonAsinImageUrl,
-  buildAmazonDpUrl,
-  buildAmazonSearchUrl,
-} from "@/lib/site-config";
+import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
+import { buildAmazonDpUrl, buildAmazonSearchUrl } from "@/lib/site-config";
 
 type BadgeVariant = "pick" | "tested" | "popular";
 type FormatKind = "tablet" | "softgel" | "capsule" | "gummy";
@@ -38,7 +35,7 @@ interface RecommendedProduct {
 const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   {
     id: "one-a-day-mens",
-    asin: "B00OA7X63C",
+    asin: "B001F71XAI",
     hasAsinImage: true,
     brand: "One A Day",
     title: "Multivitamin for Men — 200 Count",
@@ -97,7 +94,6 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   {
     id: "thorne-basic-2-day",
     asin: "B00FOTMGTU",
-    customImageUrl: "https://m.media-amazon.com/images/I/61Joko0-svL._AC_SL1500_.jpg",
     brand: "Thorne",
     title: "Basic Nutrients 2/Day — 60 Capsules",
     shortLabel: "Basic 2/Day",
@@ -155,7 +151,6 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
   {
     id: "garden-of-life-women-40",
     asin: "B00K5NEPHG",
-    customImageUrl: "https://m.media-amazon.com/images/I/812vwnJbXNL._AC_SL1500_.jpg",
     brand: "Garden of Life",
     title: "Organics Women 40+ Multivitamin — 120 Tablets",
     shortLabel: "Women 40+",
@@ -198,7 +193,7 @@ const BADGE_CLASSES: Record<BadgeVariant, string> = {
 
 function ProductVisual({ item }: { item: RecommendedProduct }) {
   const [imgFailed, setImgFailed] = useState(false);
-  const imageSrc = item.customImageUrl ?? (item.hasAsinImage ? buildAmazonAsinImageUrl(item.asin) : null);
+  const imageSrc = AMAZON_SNAPSHOT[item.asin]?.image || item.customImageUrl || null;
 
   if (imageSrc && !imgFailed) {
     return (
@@ -292,6 +287,8 @@ export function FeaturedRecommendations() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {RECOMMENDED_PRODUCTS.map((item) => {
+            const live = AMAZON_SNAPSHOT[item.asin];
+            const priceText = live?.price != null ? `$${live.price.toFixed(2)}` : null;
             const amazonHref = item.asin
               ? buildAmazonDpUrl(item.asin)
               : buildAmazonSearchUrl(item.searchQuery);
@@ -330,15 +327,10 @@ export function FeaturedRecommendations() {
                   <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
 
                   <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                    {item.price ? (
-                      <>
-                        <span className="text-base font-bold text-neutral-900 num">{item.price}</span>
-                        {item.unitValue && (
-                          <span className="text-xs text-neutral-500">{item.unitValue}</span>
-                        )}
-                      </>
+                    {priceText ? (
+                      <span className="text-base font-bold text-neutral-900 num">{priceText}</span>
                     ) : (
-                      <span className="text-xs font-semibold text-brand-700">Check price on Amazon</span>
+                      <span className="text-xs font-semibold text-neutral-500">Currently unavailable</span>
                     )}
                   </div>
 
