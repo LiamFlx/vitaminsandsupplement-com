@@ -19,10 +19,6 @@ interface RecommendedProduct {
   accentHex: string;
   tintHex: string;
   meta: string;
-  /** Live Amazon price, e.g. "$12.99". Left unset until verified, never guessed. */
-  price?: string;
-  /** Per-unit value, e.g. "$0.21 / serving". Shown only alongside price. */
-  unitValue?: string;
   rating: number;
   stars: string;
   reviewsText: string;

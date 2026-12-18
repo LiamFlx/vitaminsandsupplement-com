@@ -72,9 +72,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <span className="block text-sm font-bold tracking-tight text-neutral-900 sm:text-base">
                   Vitamins<span className="text-brand-600">&amp;</span>Supplements
                 </span>
-                <span className="block text-[10px] font-semibold tracking-wider text-neutral-500 uppercase">
-                  Amazon Collection
-                </span>
               </div>
             </Link>
 
