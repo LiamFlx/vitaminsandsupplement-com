@@ -197,7 +197,7 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
       style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
       className="animate-stagger card-hover group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
     >
-      <div className="relative flex aspect-[5/4] items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 p-5">
+      <div className="relative aspect-square overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50">
         {p.badge && (
           <span
             className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
@@ -214,10 +214,10 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
             src={image}
             alt={p.title}
             loading="lazy"
-            className="max-h-full w-auto object-contain mix-blend-multiply group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-contain p-8 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
-          <span className="text-5xl" aria-hidden="true">
+          <span className="absolute inset-0 flex items-center justify-center text-5xl" aria-hidden="true">
             {icon}
           </span>
         )}
@@ -229,16 +229,18 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
           <span className="shrink-0 text-neutral-500 normal-case">{p.category}</span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
+        <h3 className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-snug font-semibold text-neutral-900">
           {p.title}
         </h3>
-        {p.size && <p className="mt-0.5 text-xs text-neutral-500">{p.size}</p>}
+        <p className="mt-0.5 min-h-[1rem] text-xs text-neutral-500">{p.size || "\u00a0"}</p>
 
-        {p.volume && (
-          <span className="mt-2.5 inline-flex w-fit rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
-            {p.volume} bought last month
-          </span>
-        )}
+        <div className="mt-2.5 flex min-h-[1.5rem] items-start">
+          {p.volume && (
+            <span className="inline-flex w-fit rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
+              {p.volume} bought last month
+            </span>
+          )}
+        </div>
 
         <div className="mt-2.5 flex items-center gap-1.5 text-xs">
           <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
