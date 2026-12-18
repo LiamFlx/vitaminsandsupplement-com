@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
@@ -43,6 +43,11 @@ const FOUR_PART_METHOD = [
 function HomePage() {
   const featuredGuides = getFeaturedGuides();
   const { setSelectedCategory } = useCatalogStore();
+
+  const heroProduct =
+    CATALOG_PRODUCTS.find((p) => /glycinate/i.test(p.title) && p.image) ??
+    CATALOG_PRODUCTS.find((p) => p.category === "Magnesium" && p.image) ??
+    null;
 
   function jumpToMagnesium() {
     setSelectedCategory("Magnesium");
@@ -118,41 +123,49 @@ function HomePage() {
               </div>
             </div>
 
-            {/* Right Framed Botanical Gallery Visual */}
+            {/* Right visual: clean product panel with a real catalog photo and a clear next step */}
             <div className="relative lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[28px] border border-neutral-200/80 bg-neutral-100 shadow-[0_24px_60px_-15px_rgba(15,61,46,0.18)]">
-                <img
-                  src="/images/capsules-botanical.jpg"
-                  alt="Supplements on natural stone surrounded by sunlit botanical leaves"
-                  className="h-[320px] w-full object-cover object-center sm:h-[420px] lg:h-[460px]"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900/35 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
+              <div className="overflow-hidden rounded-[28px] border border-neutral-200 bg-white shadow-[0_24px_60px_-20px_rgba(15,61,46,0.25)]">
+                <div className="relative flex h-[340px] items-center justify-center bg-white sm:h-[400px] lg:h-[440px]">
+                  <span className="absolute top-5 left-5 rounded-full bg-brand-900 px-3 py-1 text-[11px] font-semibold tracking-wider text-white uppercase">
+                    Example pick
+                  </span>
+                  {heroProduct?.image ? (
+                    <img
+                      src={heroProduct.image}
+                      alt={heroProduct.title}
+                      className="h-[78%] w-auto object-contain mix-blend-multiply"
+                    />
+                  ) : null}
+                </div>
 
-                {/* Floating Glass Label Verification Pill */}
-                <div className="glass-panel absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-2xl border border-white/80 p-3.5 shadow-lg sm:right-6 sm:bottom-6 sm:left-6 sm:p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-xs">
-                      <ShieldCheck className="size-4.5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <div className="text-xs font-bold text-neutral-900 sm:text-sm">
-                        Magnesium Bisglycinate · 200 mg Elemental
-                      </div>
-                      <div className="text-[11px] text-neutral-600">
-                        Unbuffered chelate · Third-party tested · Direct Amazon links
-                      </div>
-                    </div>
+                <div className="border-t border-neutral-200 p-5 sm:p-6">
+                  <p className="text-xs font-bold tracking-wider text-brand-700 uppercase">
+                    Magnesium glycinate
+                  </p>
+                  <p className="mt-1 font-serif text-xl font-bold text-neutral-900">
+                    Read the label, then shop
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                    Form, elemental dose and third-party seals, explained on one page.
+                  </p>
+
+                  <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <a
+                      href="#facts-explorer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+                    >
+                      Step through the label
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={jumpToMagnesium}
+                      className="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50"
+                    >
+                      Browse magnesium
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={jumpToMagnesium}
-                    className="hidden shrink-0 rounded-full bg-brand-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800 sm:inline-flex"
-                  >
-                    Filter
-                  </button>
                 </div>
               </div>
             </div>
