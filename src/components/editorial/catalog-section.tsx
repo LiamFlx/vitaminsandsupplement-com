@@ -75,8 +75,7 @@ export function CatalogSection() {
             </h2>
           </div>
           <p className="text-xs text-neutral-500">
-            Direct Amazon listings with transparent Associates links · Verify Supplement Facts
-            before ordering
+            Direct links to each Amazon listing · Check Supplement Facts before ordering
           </p>
         </div>
 
@@ -231,7 +230,7 @@ export function CatalogSection() {
                     href={buildAmazonDpUrl(p.id)}
                     target="_blank"
                     rel="sponsored noopener noreferrer"
-                    className="btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+                    className="btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
                   >
                     <span>View on Amazon</span>
                     <ExternalLink className="size-3" aria-hidden="true" />
