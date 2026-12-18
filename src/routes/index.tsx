@@ -194,17 +194,20 @@ function HomePage() {
       <CatalogSection />
 
       {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
-      <section
-        id="facts-explorer"
-        className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14"
-      >
-        <img
-          src="/images/capsules-botanical.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
-        />
-        <div className="editorial-container relative z-10">
+      <section id="facts-explorer" className="border-t border-neutral-200 bg-white py-14 sm:py-16">
+        <div className="editorial-container">
+          <div className="mb-8 max-w-2xl">
+            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              Label walkthrough
+            </span>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900 sm:text-4xl">
+              How to read a Supplement Facts label
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
+              Five checks, in the order that matters. Pick a step or click any line on the sample
+              label to see what it tells you.
+            </p>
+          </div>
           <SupplementFactsExplorer />
         </div>
       </section>
