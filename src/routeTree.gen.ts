@@ -14,9 +14,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ComparisonsRouteImport } from './routes/comparisons'
+import { Route as IherbBestSellersRouteImport } from './routes/iherb-best-sellers'
 import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SolgarBestSellersRouteImport } from './routes/solgar-best-sellers'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
@@ -46,6 +48,11 @@ const ComparisonsRoute = ComparisonsRouteImport.update({
   path: '/comparisons',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IherbBestSellersRoute = IherbBestSellersRouteImport.update({
+  id: '/iherb-best-sellers',
+  path: '/iherb-best-sellers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MedicalDisclaimerRoute = MedicalDisclaimerRouteImport.update({
   id: '/medical-disclaimer',
   path: '/medical-disclaimer',
@@ -59,6 +66,11 @@ const MethodologyRoute = MethodologyRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolgarBestSellersRoute = SolgarBestSellersRouteImport.update({
+  id: '/solgar-best-sellers',
+  path: '/solgar-best-sellers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -83,9 +95,11 @@ export interface FileRoutesByFullPath {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
+  '/iherb-best-sellers': typeof IherbBestSellersRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
@@ -96,9 +110,11 @@ export interface FileRoutesByTo {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
+  '/iherb-best-sellers': typeof IherbBestSellersRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides': typeof GuidesIndexRoute
@@ -110,9 +126,11 @@ export interface FileRoutesById {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
+  '/iherb-best-sellers': typeof IherbBestSellersRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
@@ -125,9 +143,11 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/categories'
     | '/comparisons'
+    | '/iherb-best-sellers'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/solgar-best-sellers'
     | '/terms'
     | '/guides/$slug'
     | '/guides/'
@@ -138,9 +158,11 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/categories'
     | '/comparisons'
+    | '/iherb-best-sellers'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/solgar-best-sellers'
     | '/terms'
     | '/guides/$slug'
     | '/guides'
@@ -151,9 +173,11 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/categories'
     | '/comparisons'
+    | '/iherb-best-sellers'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/solgar-best-sellers'
     | '/terms'
     | '/guides/$slug'
     | '/guides/'
@@ -165,9 +189,11 @@ export interface RootRouteChildren {
   AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
   CategoriesRoute: typeof CategoriesRoute
   ComparisonsRoute: typeof ComparisonsRoute
+  IherbBestSellersRoute: typeof IherbBestSellersRoute
   MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
+  SolgarBestSellersRoute: typeof SolgarBestSellersRoute
   TermsRoute: typeof TermsRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
@@ -210,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComparisonsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/iherb-best-sellers': {
+      id: '/iherb-best-sellers'
+      path: '/iherb-best-sellers'
+      fullPath: '/iherb-best-sellers'
+      preLoaderRoute: typeof IherbBestSellersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/medical-disclaimer': {
       id: '/medical-disclaimer'
       path: '/medical-disclaimer'
@@ -229,6 +262,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solgar-best-sellers': {
+      id: '/solgar-best-sellers'
+      path: '/solgar-best-sellers'
+      fullPath: '/solgar-best-sellers'
+      preLoaderRoute: typeof SolgarBestSellersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -261,9 +301,11 @@ const rootRouteChildren: RootRouteChildren = {
   AffiliateDisclosureRoute: AffiliateDisclosureRoute,
   CategoriesRoute: CategoriesRoute,
   ComparisonsRoute: ComparisonsRoute,
+  IherbBestSellersRoute: IherbBestSellersRoute,
   MedicalDisclaimerRoute: MedicalDisclaimerRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
+  SolgarBestSellersRoute: SolgarBestSellersRoute,
   TermsRoute: TermsRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesIndexRoute: GuidesIndexRoute,
