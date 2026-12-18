@@ -24,7 +24,7 @@ function GuidesIndexPage() {
           <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
             Editorial Library
           </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-neutral-900 sm:text-4xl">
+          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
             Supplement & Label Guides
           </h1>
           <p className="mt-3 max-w-2xl text-base text-neutral-600">
@@ -36,6 +36,7 @@ function GuidesIndexPage() {
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
+              aria-pressed={selectedCategory === "all"}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === "all"
                   ? "bg-primary-600 text-white"
@@ -49,6 +50,7 @@ function GuidesIndexPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
+                aria-pressed={selectedCategory === cat.id}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   selectedCategory === cat.id
                     ? "bg-primary-600 text-white"

@@ -53,6 +53,7 @@ export function DecisionHelper() {
                     key={item.id}
                     type="button"
                     onClick={() => setGoal(item.id)}
+                    aria-pressed={selected}
                     className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-200 ${
                       selected
                         ? "border-primary-600 bg-primary-50/80 shadow-xs ring-1 ring-primary-600"
@@ -87,6 +88,7 @@ export function DecisionHelper() {
                     key={item.id}
                     type="button"
                     onClick={() => setPriority(item.id)}
+                    aria-pressed={selected}
                     className={`flex items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-200 ${
                       selected
                         ? "border-primary-600 bg-primary-50/80 shadow-xs ring-1 ring-primary-600"

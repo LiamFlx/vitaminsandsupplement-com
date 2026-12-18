@@ -15,7 +15,7 @@ function MedicalDisclaimerPage() {
             <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
               Health & Safety Notice
             </span>
-            <h1 className="mt-2 font-serif text-3xl font-bold text-neutral-900 sm:text-4xl">
+            <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
               Medical Disclaimer
             </h1>
             <p className="mt-2 text-xs text-neutral-500">

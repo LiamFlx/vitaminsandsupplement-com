@@ -55,7 +55,7 @@ function GuideDetailPage() {
               <span>·</span>
               <span>Reviewed {guide.updatedAt}</span>
             </div>
-            <h1 className="mt-4 font-serif text-3xl leading-tight font-bold text-neutral-900 sm:text-4xl">
+            <h1 className="mt-4 font-serif text-[length:var(--text-fluid-h1)] leading-tight font-bold text-neutral-900">
               {guide.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-neutral-600">{guide.summary}</p>
@@ -86,7 +86,7 @@ function GuideDetailPage() {
                 <h2 className="font-serif text-2xl font-bold text-neutral-900">
                   {section.heading}
                 </h2>
-                <div className="mt-3 space-y-4 text-base leading-relaxed text-neutral-700">
+                <div className="measure mt-3 space-y-4 text-base leading-relaxed text-neutral-700">
                   {section.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}

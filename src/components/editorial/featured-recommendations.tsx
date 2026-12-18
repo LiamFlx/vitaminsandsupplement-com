@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
+import { RevealImage } from "./reveal-image";
 import {
   buildAmazonAsinImageUrl,
   buildAmazonDpUrl,
@@ -197,12 +198,12 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
 
   if (imageSrc && !imgFailed) {
     return (
-      <img
+      <RevealImage
         src={imageSrc}
         alt={item.title}
         loading="lazy"
         onError={() => setImgFailed(true)}
-        className="max-h-36 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+        className="max-h-36 w-auto object-contain mix-blend-multiply group-hover:scale-105"
       />
     );
   }
@@ -211,7 +212,7 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
   return (
     <svg
       viewBox="0 0 120 100"
-      className="h-28 w-32 drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+      className="h-28 w-32 drop-shadow-sm group-hover:scale-105"
       fill="none"
       aria-hidden="true"
     >
@@ -300,7 +301,7 @@ export function FeaturedRecommendations() {
                     : "border-neutral-200 shadow-sm"
                 }`}
               >
-                <div className="relative flex h-48 items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
+                <div className="relative flex aspect-[5/4] items-center justify-center border-b border-neutral-100 bg-gradient-to-br from-brand-50/90 to-neutral-50 p-4">
                   <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
                     {item.badges.map((badge) => (
                       <span
