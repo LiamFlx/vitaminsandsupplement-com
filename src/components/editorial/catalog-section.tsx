@@ -61,7 +61,7 @@ export function CatalogSection() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
-              Curated iHerb Collection
+              Curated Amazon Collection
             </span>
             <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
               Verified Supplement Catalog
@@ -215,8 +215,8 @@ export function CatalogSection() {
                 </div>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  <span className="text-lg font-bold text-neutral-900 num">
-                    ₪{p.price.toFixed(2)}
+                  <span className="text-sm font-semibold text-neutral-700">
+                    Check price on Amazon
                   </span>
                   <a
                     href={buildAmazonDpUrl(p.id)}
@@ -292,14 +292,14 @@ export function CatalogSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-2xl font-extrabold text-neutral-900 num">
-                  ₪{quickViewProduct.price.toFixed(2)}
+                <p className="mt-4 text-sm font-semibold text-neutral-700">
+                  Check current price on Amazon
                 </p>
 
                 <p className="mt-2 text-xs leading-relaxed text-neutral-500">
                   Category:{" "}
                   <span className="font-medium text-neutral-700">{quickViewProduct.category}</span>.
-                  Authentic iHerb catalog item. Verify dosage and serving details on the product
+                  Catalog item linked to its Amazon listing. Verify dosage and serving details on the product
                   label before use.
                 </p>
 

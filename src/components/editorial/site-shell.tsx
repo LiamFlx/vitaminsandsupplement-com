@@ -31,10 +31,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="bg-brand-900 text-xs font-medium text-emerald-50">
         <div className="editorial-container flex items-center justify-between gap-2 py-2">
           <p className="truncate">
-            🌿 Authentic iHerb-curated vitamins &amp; supplements — Forms &amp; labels first
+            🌿 Label-first vitamin &amp; supplement guide — Forms &amp; labels first
           </p>
           <div className="hidden shrink-0 items-center gap-4 text-emerald-200 sm:flex">
-            <span>Free shipping over ₪250</span>
+            <span>Direct Amazon links</span>
             <span>•</span>
             <span>100% Verified Brands</span>
           </div>
@@ -73,7 +73,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   Vitamins<span className="text-brand-600">&amp;</span>Supplements
                 </span>
                 <span className="block text-[10px] font-semibold tracking-wider text-neutral-500 uppercase">
-                  iHerb Collection
+                  Amazon Collection
                 </span>
               </div>
             </Link>
@@ -184,7 +184,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 Vitamins<span className="text-brand-600">&amp;</span>Supplements
               </Link>
               <p className="mt-2 max-w-md text-xs leading-relaxed text-neutral-500">
-                A clean storefront and label-first editorial guide built around the iHerb
+                A clean storefront and label-first editorial guide built around a curated Amazon
                 supplements catalog. Product links direct to their Amazon listings with transparent
                 Associates disclosure (tag:{" "}
                 <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] text-neutral-700">
