@@ -37,7 +37,7 @@ export function AmazonPatternButton({
         <ExternalLink className="size-3.5 shrink-0 opacity-80" aria-hidden="true" />
       </a>
       <span className="text-[11px] text-neutral-500">
-        Paid Amazon search link · No brand sponsorships
+        Amazon search link · No brand sponsorships
       </span>
     </div>
   );
