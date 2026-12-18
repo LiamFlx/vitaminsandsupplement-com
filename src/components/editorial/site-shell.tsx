@@ -29,10 +29,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-neutral-50 text-neutral-900">
       {/* Top Announcement Bar */}
       <div className="bg-brand-900 text-xs font-medium text-emerald-50">
-        <div className="editorial-container flex items-center justify-between gap-2 py-2">
-          <p className="truncate">
-            🌿 Label-first vitamin &amp; supplement guide — Forms &amp; labels first
-          </p>
+        <div className="editorial-container flex items-center justify-end gap-2 py-2">
           <div className="hidden shrink-0 items-center gap-4 text-emerald-200 sm:flex">
             <span>Direct Amazon links</span>
             <span>•</span>
