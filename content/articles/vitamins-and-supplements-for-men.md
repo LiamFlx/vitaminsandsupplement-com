@@ -10,7 +10,6 @@ category: "Daily Foundations"
 featured_image_alt: "A row of adult men's supplement bottles with Supplement Facts panels on a neutral background"
 reading_time: "7 min read"
 ---
-
 # Vitamins and Supplements for Men: What Adult Men Need to Know
 
 Most healthy adult men who eat a varied diet need few or no supplements, and the nutrients most often worth checking are vitamin D, magnesium, vitamin B12 and omega-3 fatty acids, depending on diet and age. This guide is for adult men deciding which vitamins or supplements to consider and which to skip.
@@ -91,9 +90,9 @@ Most adult men need to check their diet and bloodwork before choosing supplement
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://vitaminsandsupplement.com/articles/vitamins-and-supplements-for-men/#article",
+      "@id": "https://vitaminsandsupplement.com/guides/vitamins-and-supplements-for-men/#article",
       "headline": "Vitamins and Supplements for Men: What Adult Men Need to Know",
-      "description": "Which vitamins and supplements adult men may need, the daily amounts for vitamin D, magnesium, B12 and iron, and when to skip them. Evidence-based and label-first.",
+      "description": "Which vitamins and supplements adult men may need, daily amounts for vitamin D, magnesium, B12 and iron, and when to skip them. Evidence-based.",
       "author": {
         "@type": "Organization",
         "name": "VitaminsandSupplement.com Editorial Team"
@@ -106,12 +105,12 @@ Most adult men need to check their diet and bloodwork before choosing supplement
       "dateModified": "2026-12-19",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://vitaminsandsupplement.com/articles/vitamins-and-supplements-for-men/"
+        "@id": "https://vitaminsandsupplement.com/guides/vitamins-and-supplements-for-men/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://vitaminsandsupplement.com/articles/vitamins-and-supplements-for-men/#faq",
+      "@id": "https://vitaminsandsupplement.com/guides/vitamins-and-supplements-for-men/#faq",
       "mainEntity": [
         {
           "@type": "Question",

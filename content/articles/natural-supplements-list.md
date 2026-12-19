@@ -10,7 +10,6 @@ category: "Daily Foundations"
 featured_image_alt: "Dried herbs, a fish oil capsule and a turmeric root arranged on a wooden surface"
 reading_time: "8 min read"
 ---
-
 # Natural Supplements List: Common Options and What the Evidence Shows
 
 Natural supplements are products made from plants, herbs, algae, fish or other natural sources, and their evidence ranges from strong to weak. This list covers common options, what research shows for each, and the main cautions, for adults comparing natural products with conventional ones.
@@ -90,9 +89,9 @@ Natural supplements can have useful evidence for some goals, but "natural" does 
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://vitaminsandsupplement.com/articles/natural-supplements-list/#article",
+      "@id": "https://vitaminsandsupplement.com/guides/natural-supplements-list/#article",
       "headline": "Natural Supplements List: Common Options and What the Evidence Shows",
-      "description": "A natural supplements list covering omega-3s, probiotics, ashwagandha, turmeric, St. John's wort and ginkgo, with evidence strength and interaction cautions.",
+      "description": "Natural supplements list covering omega-3s, probiotics, ashwagandha, turmeric, St. John's wort and ginkgo, with evidence ratings and cautions.",
       "author": {
         "@type": "Organization",
         "name": "VitaminsandSupplement.com Editorial Team"
@@ -105,12 +104,12 @@ Natural supplements can have useful evidence for some goals, but "natural" does 
       "dateModified": "2026-12-19",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://vitaminsandsupplement.com/articles/natural-supplements-list/"
+        "@id": "https://vitaminsandsupplement.com/guides/natural-supplements-list/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://vitaminsandsupplement.com/articles/natural-supplements-list/#faq",
+      "@id": "https://vitaminsandsupplement.com/guides/natural-supplements-list/#faq",
       "mainEntity": [
         {
           "@type": "Question",

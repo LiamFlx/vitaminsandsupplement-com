@@ -10,7 +10,6 @@ category: "Daily Foundations"
 featured_image_alt: "A vitamin tablet beside a supplement capsule bottle with its Supplement Facts panel visible"
 reading_time: "6 min read"
 ---
-
 # Vitamins vs. Supplements: What Is the Difference?
 
 A vitamin is one of 13 organic nutrients your body needs in small amounts, while a supplement is any product taken by mouth to add nutrients or other substances to your diet. This guide is for adults who are deciding whether they need a vitamin, a supplement, or neither, and it explains how to tell the two apart on a label.
@@ -97,7 +96,7 @@ The difference comes down to scope: a vitamin is one essential nutrient, and a s
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://vitaminsandsupplement.com/articles/vitamins-vs-supplements-difference/#article",
+      "@id": "https://vitaminsandsupplement.com/guides/vitamins-vs-supplements-difference/#article",
       "headline": "Vitamins vs. Supplements: What Is the Difference?",
       "description": "A vitamin is one essential nutrient; a supplement is a product that can contain vitamins, minerals or herbs. Learn the difference and how to read labels.",
       "author": {
@@ -112,12 +111,12 @@ The difference comes down to scope: a vitamin is one essential nutrient, and a s
       "dateModified": "2026-12-19",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://vitaminsandsupplement.com/articles/vitamins-vs-supplements-difference/"
+        "@id": "https://vitaminsandsupplement.com/guides/vitamins-vs-supplements-difference/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://vitaminsandsupplement.com/articles/vitamins-vs-supplements-difference/#faq",
+      "@id": "https://vitaminsandsupplement.com/guides/vitamins-vs-supplements-difference/#faq",
       "mainEntity": [
         {
           "@type": "Question",

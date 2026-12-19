@@ -2,7 +2,7 @@
 title: "Vitamins and Minerals: Functions, Food Sources and Deficiency Risks"
 slug: "vitamins-and-minerals-functions-food-sources"
 meta_title: "Vitamins and Minerals: Functions and Food Sources"
-meta_description: "What vitamins and minerals do, their main food sources and deficiency risks, plus when supplements help. Adapted from Australian guidance with US values."
+meta_description: "What vitamins and minerals do, their main food sources and deficiency risks, plus when supplements help, with US reference values."
 author: "Editorial Team, VitaminsandSupplement.com"
 date: "2026-12-19"
 lastUpdated: "2026-12-19"
@@ -12,7 +12,7 @@ reading_time: "8 min read"
 ---
 # Vitamins and Minerals: Functions, Food Sources and Deficiency Risks
 
-Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It adapts Australian public health guidance and adds US reference values where they differ.
+Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It uses US reference values throughout.
 
 ## Key Takeaways
 
@@ -42,7 +42,7 @@ Two points matter most for the B vitamins. Vitamin B12 and folate are stored in 
 
 ## What happens if vitamin C is low?
 
-A severe lack of vitamin C causes scurvy, which is uncommon but still occurs. Adults need about 45 mg per day according to Australian guidance, and US adults need 75 mg for women and 90 mg for men. Heat destroys some vitamin C, so raw fruit and vegetables are the best sources.
+A severe lack of vitamin C causes scurvy, which is uncommon but still occurs. US adults need 75 mg per day for women and 90 mg per day for men. Heat destroys some vitamin C, so raw fruit and vegetables are the best sources.
 
 Risk factors include:
 
@@ -55,7 +55,7 @@ Early symptoms include fatigue, loss of appetite, nausea, diarrhea, joint and mu
 
 ## Why does vitamin D depend on sunlight?
 
-Your skin makes vitamin D when ultraviolet light from the sun hits it, and this is the main natural source. Only about 5 to 10% of vitamin D comes from food, according to the Australian guidance on which this article is based. Sun exposure carries a risk of skin cancer, so use daily sun protection when the UV index is 3 or higher.
+Your skin makes vitamin D when ultraviolet light from the sun hits it, and this is the main natural source. Only a small share of vitamin D, roughly 10%, comes from food. Sun exposure carries a risk of skin cancer, so use daily sun protection when the UV index is 3 or higher.
 
 Vitamin D deficiency in childhood can cause rickets, and low vitamin D in adults can reduce bone density and raise the risk of fractures. If you are concerned about your vitamin D level, ask your doctor for a blood test rather than guessing a dose.
 
@@ -75,7 +75,7 @@ Minerals are grouped into major minerals, which the body needs in larger amounts
 
 ## How much sodium is too much?
 
-Your body needs only a small amount of sodium. Australian guidance notes that many people eat almost twice the amount they need, and high sodium intake is linked to high blood pressure. Most sodium comes from salt added to processed foods rather than from the salt shaker, so check the Nutrition Facts panel on packaged foods.
+Your body needs only a small amount of sodium. US adults average about 3,400 mg of sodium per day, well above the 2,300 mg daily limit, and high intake is linked to high blood pressure. Most sodium comes from salt added to processed foods rather than from the salt shaker, so check the Nutrition Facts panel on packaged foods.
 
 ## Who is most at risk of a deficiency?
 
@@ -111,7 +111,7 @@ Most healthy adults with a varied diet do not need a daily supplement. Supplemen
 
 ### How much vitamin C do adults need?
 
-Australian guidance gives about 45 mg per day for adults. US reference values are 75 mg per day for women and 90 mg per day for men, so use the US figures for US labels.
+US reference values are 75 mg per day for women and 90 mg per day for men.
 
 ## Conclusion and next steps
 
@@ -179,7 +179,7 @@ Vitamins and minerals keep your body's metabolism, bones, blood and immune syste
           "name": "How much vitamin C do adults need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Australian guidance gives about 45 mg per day for adults. US reference values are 75 mg per day for women and 90 mg per day for men, so use the US figures for US labels."
+            "text": "US reference values are 75 mg per day for women and 90 mg per day for men."
           }
         }
       ]

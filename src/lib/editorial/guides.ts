@@ -402,6 +402,30 @@ export const GUIDES: Guide[] = [
           "Finally, scan 'Other Ingredients' below the thick bottom bar for allergens, unnecessary artificial dyes, or titanium dioxide.",
         ],
       },
+      {
+        heading: "What do DFE and RAE mean on a Supplement Facts label?",
+        paragraphs: [
+          "DFE stands for dietary folate equivalents. It accounts for the higher absorption of synthetic folic acid compared with food folate.",
+          "RAE stands for retinol activity equivalents and is the unit for vitamin A, because carotenoids convert to vitamin A at different rates.",
+          "Check the unit on each label before comparing products, because mcg DFE and mcg folic acid are not the same measurement.",
+        ],
+      },
+      {
+        heading: "Does a Supplement Facts label mean the FDA approved the product?",
+        paragraphs: [
+          "No. The FDA does not approve dietary supplements for safety or effectiveness before they are sold.",
+          "The FDA does regulate what must appear on the label and prohibits false disease-cure claims. Independent testing is the main way to confirm the contents.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        bullets: [
+          "Does a Supplement Facts label mean the FDA approved the supplement? No. The FDA does not approve supplements before sale, but it regulates the label and bans false disease-cure claims.",
+          "Why does a label show 500% or 1,000% DV? Some brands add far more than the daily amount, and for some nutrients high percentages can increase risk, so check the upper limit.",
+          "Should I rely on the label alone? No. Look for an independent testing seal, because the label is not verified before sale.",
+        ],
+      },
     ],
     labelChecklist: [
       "Divide price by number of servings, not number of capsules.",
@@ -1776,6 +1800,14 @@ export const GUIDES: Guide[] = [
           ],
         },
         {
+          heading: "What are the daily limits for sodium, trans fat and added sugars?",
+          paragraphs: [
+            "The U.S. Dietary Guidelines recommend less than 2,300 mg of sodium per day for adults.",
+            "Aim for zero grams of trans fat per serving, and check the trans fat line on the label.",
+            "Keep added sugars below 10% of daily calories, which is why the label lists added sugars on their own line.",
+          ],
+        },
+        {
           heading: "Frequently asked questions",
           paragraphs: [],
           bullets: [
@@ -1783,6 +1815,7 @@ export const GUIDES: Guide[] = [
             "Is the Nutrition Facts label required on all foods? Most packaged foods sold in the United States must carry the Nutrition Facts label, with some exemptions, such as for certain small businesses. Check the FDA's labeling guidance for the rules that apply to a specific product.",
             "What %DV is considered high on a food label? A %DV of 20% or more is considered high on the Nutrition Facts label, and 5% or less is considered low. High %DV is good for fiber and vitamin D, and low %DV is good for sodium and added sugars.",
             "How do I tell added sugars from natural sugars on the label? The Nutrition Facts label lists added sugars on their own line under total sugars, with their own %DV. Check the ingredient list too, because added sugars can appear under several names.",
+            "Why are calories bold on the label? The FDA's 2016 redesign made calories and serving sizes larger and bolder so people can see energy intake at a glance.",
           ],
         },
         {
@@ -2935,7 +2968,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Daily Foundations",
       readTime: "8 min read",
       updatedAt: "December 2026",
-      summary: "Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It adapts Australian public health guidance and adds US reference values where they differ.",
+      summary: "Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It uses US reference values throughout.",
       featured: false,
       keyTakeaways: [
         "There are 13 vitamins, and 8 of them are B vitamins.",
@@ -2999,7 +3032,7 @@ export const GUIDES: Guide[] = [
         {
           heading: "What happens if vitamin C is low?",
           paragraphs: [
-            "A severe lack of vitamin C causes scurvy, which is uncommon but still occurs. Adults need about 45 mg per day according to Australian guidance, and US adults need 75 mg for women and 90 mg for men. Heat destroys some vitamin C, so raw fruit and vegetables are the best sources.",
+            "A severe lack of vitamin C causes scurvy, which is uncommon but still occurs. US adults need 75 mg per day for women and 90 mg per day for men. Heat destroys some vitamin C, so raw fruit and vegetables are the best sources.",
             "Risk factors include:",
             "Early symptoms include fatigue, loss of appetite, nausea, diarrhea, joint and muscle pain and small pinpoint bleeds around hair follicles. Anyone with these symptoms, or who is at risk, should see a doctor.",
           ],
@@ -3013,7 +3046,7 @@ export const GUIDES: Guide[] = [
         {
           heading: "Why does vitamin D depend on sunlight?",
           paragraphs: [
-            "Your skin makes vitamin D when ultraviolet light from the sun hits it, and this is the main natural source. Only about 5 to 10% of vitamin D comes from food, according to the Australian guidance on which this article is based. Sun exposure carries a risk of skin cancer, so use daily sun protection when the UV index is 3 or higher.",
+            "Your skin makes vitamin D when ultraviolet light from the sun hits it, and this is the main natural source. Only a small share of vitamin D, roughly 10%, comes from food. Sun exposure carries a risk of skin cancer, so use daily sun protection when the UV index is 3 or higher.",
             "Vitamin D deficiency in childhood can cause rickets, and low vitamin D in adults can reduce bone density and raise the risk of fractures. If you are concerned about your vitamin D level, ask your doctor for a blood test rather than guessing a dose.",
           ],
         },
@@ -3070,7 +3103,7 @@ export const GUIDES: Guide[] = [
         {
           heading: "How much sodium is too much?",
           paragraphs: [
-            "Your body needs only a small amount of sodium. Australian guidance notes that many people eat almost twice the amount they need, and high sodium intake is linked to high blood pressure. Most sodium comes from salt added to processed foods rather than from the salt shaker, so check the Nutrition Facts panel on packaged foods.",
+            "Your body needs only a small amount of sodium. US adults average about 3,400 mg of sodium per day, well above the 2,300 mg daily limit, and high intake is linked to high blood pressure. Most sodium comes from salt added to processed foods rather than from the salt shaker, so check the Nutrition Facts panel on packaged foods.",
           ],
         },
         {
@@ -3102,7 +3135,7 @@ export const GUIDES: Guide[] = [
             "Are vitamins and minerals the same thing? No. Vitamins are organic compounds, such as vitamin C and the B vitamins, while minerals are elements, such as calcium, iron and zinc. Both are micronutrients that the body needs in small amounts.",
             "Which vitamins can cause toxicity? Vitamins A, D, E and K are fat-soluble, so they are stored in the liver and body fat and can reach toxic levels at high doses. Vitamin C and the B vitamins are water-soluble and are stored only briefly, so excess is usually excreted.",
             "Do I need supplements if I eat well? Most healthy adults with a varied diet do not need a daily supplement. Supplements are most useful for a confirmed deficiency, pregnancy planning or a condition that affects absorption.",
-            "How much vitamin C do adults need? Australian guidance gives about 45 mg per day for adults. US reference values are 75 mg per day for women and 90 mg per day for men, so use the US figures for US labels.",
+            "How much vitamin C do adults need? US reference values are 75 mg per day for women and 90 mg per day for men.",
           ],
         },
         {
@@ -3114,7 +3147,7 @@ export const GUIDES: Guide[] = [
       ],
       labelChecklist: [
         "Match each nutrient to its food sources before buying a supplement.",
-        "Use US reference values, not Australian ones, on US labels.",
+        "Use US Daily Values when reading US labels.",
         "Check upper limits for fat-soluble vitamins.",
         "Look for an independent testing seal.",
         "Ask a clinician before taking a supplement for a specific gap.",
@@ -3124,6 +3157,479 @@ export const GUIDES: Guide[] = [
         description: "Compare each nutrient's amount per serving against the US Daily Value.",
         searchQuery: "vitamin D3 magnesium third party tested",
         buttonLabel: "Search Vitamin Supplements on Amazon",
+      },
+    },
+  {
+      slug: "vitamins-vs-supplements-difference",
+      title: "Vitamins vs. Supplements: What Is the Difference?",
+      shortTitle: "Vitamins vs. Supplements",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "A vitamin is one of 13 organic nutrients your body needs in small amounts, while a supplement is any product taken by mouth to add nutrients or other substances to your diet. This guide is for adults who are deciding whether they need a vitamin, a supplement, or neither, and it explains how to tell the two apart on a label. Key Takeaways - Every vitamin is a nutrient, but a supplement can contain vitamins, minerals, herbs, amino acids or other substances. - The 13 vitamins are A, C, D, E and K, plus eight B vitamins. - The FDA does not approve dietary supplements for effectiveness before they are sold. - The Supplement Facts panel lists the amount per serving, and the % Daily Value shows how much one serving contributes to a full day. ---",
+      featured: false,
+      keyTakeaways: [],
+      sections: [
+        {
+          heading: "What is a vitamin?",
+          paragraphs: [
+            "A vitamin is an organic compound your body needs in small amounts for growth, metabolism and cell function. Most vitamins must come from food or supplements, although the body makes vitamin D in the skin when exposed to sunlight.",
+            "The 13 vitamins are vitamin A, vitamin C, vitamin D, vitamin E, vitamin K, and eight B vitamins: thiamine (B1), riboflavin (B2), niacin (B3), pantothenic acid (B5), vitamin B6, biotin (B7), folate (B9) and cobalamin (B12).",
+          ],
+        },
+        {
+          heading: "What is a dietary supplement?",
+          paragraphs: [
+            "A dietary supplement is a product taken by mouth that adds to the diet and contains at least one dietary ingredient, such as a vitamin, mineral, herb, botanical, amino acid or other substance. Supplements come as capsules, tablets, powders, liquids and gummies.",
+            "The Dietary Supplement Health and Education Act of 1994 (DSHEA) defines this category in U.S. law. A multivitamin is a supplement that contains several vitamins and minerals in one product.",
+          ],
+        },
+        {
+          heading: "How do vitamins and supplements differ?",
+          paragraphs: [
+            "A vitamin is a single essential nutrient, while a supplement is a product that can contain vitamins, minerals, herbs or other substances. Every vitamin product is a supplement, but a supplement is not always a vitamin.",
+          ],
+          table: {
+            headers: [
+              "Feature",
+              "Vitamin",
+              "Dietary supplement",
+            ],
+            rows: [
+              [
+                "What it is",
+                "One essential nutrient",
+                "A product that adds to the diet",
+              ],
+              [
+                "What it contains",
+                "One or more vitamins",
+                "Vitamins, minerals, herbs, amino acids or other substances",
+              ],
+              [
+                "Common forms",
+                "Food, tablet, capsule",
+                "Capsule, tablet, powder, liquid, gummy",
+              ],
+              [
+                "Regulation in the U.S.",
+                "Regulated as a nutrient in food and supplements",
+                "Regulated by the FDA under DSHEA",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Are supplements approved by the FDA before sale?",
+          paragraphs: [
+            "No. The FDA does not approve dietary supplements for safety or effectiveness before they reach the market. Manufacturers are responsible for making sure their products are safe and accurately labeled, and the FDA can take action against unsafe products after they are sold. Independent testing is therefore the main way to confirm what a bottle contains. See third-party testing explained.",
+          ],
+        },
+        {
+          heading: "Do you need vitamins or supplements?",
+          paragraphs: [
+            "Most healthy adults on a varied diet get the vitamins they need from food, though some groups have higher needs.",
+          ],
+          bullets: [
+            "Start with a varied diet that includes vegetables, fruit, whole grains, legumes, and protein foods.",
+            "Check for known gaps. Pregnancy raises folate needs, a vegan diet often needs a B12 source, and limited sun exposure can lower vitamin D.",
+            "Ask a clinician to order blood tests where a gap is suspected.",
+            "Choose a supplement only to fill a specific, identified gap.",
+          ],
+        },
+        {
+          heading: "How do you read the difference on a label?",
+          paragraphs: [
+            "The Supplement Facts panel lists each dietary ingredient and the amount in one serving. The % Daily Value column shows how much one serving contributes to the daily reference amount. A product with several vitamins is a multivitamin supplement, and a product with one vitamin is a single-nutrient supplement. See how to read a Supplement Facts label.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Is a vitamin the same as a supplement? No. A vitamin is a single essential nutrient, while a supplement is a product that can contain vitamins, minerals, herbs or other substances. Vitamins sold as pills are supplements, but not every supplement contains vitamins.",
+            "How many vitamins does the human body need? The human body needs 13 vitamins: vitamins A, C, D, E and K, plus eight B vitamins. Each one has a separate role in metabolism, growth or cell function.",
+            "Are supplements regulated the same way as medicines? No. The FDA regulates dietary supplements under DSHEA, which does not require pre-market approval for effectiveness. Prescription and many over-the-counter drugs go through a formal approval process before they are sold.",
+            "Can vitamins be harmful? Yes. Vitamins A, D, E and K are fat-soluble and can build up to harmful levels, and high doses of any vitamin can cause side effects. Check the tolerable upper intake level for each nutrient before taking more than the Daily Value.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "The difference comes down to scope: a vitamin is one essential nutrient, and a supplement is any product that adds nutrients or other substances to the diet. Start with food, use blood tests and clinician advice to find real gaps, and check the label before you buy. Next, read the essential minerals guide or the multivitamin buying guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check whether the product is a vitamin, a mineral or another supplement.",
+        "Read the Supplement Facts panel for the amount per serving.",
+        "Compare the % Daily Value with the upper limit.",
+        "Look for an independent testing seal.",
+        "Ask a clinician before taking more than one supplement.",
+      ],
+      amazonPattern: {
+        title: "Multivitamins on Amazon",
+        description: "Compare the Supplement Facts panel before comparing prices.",
+        searchQuery: "multivitamin third party tested",
+        buttonLabel: "Search Multivitamins on Amazon",
+      },
+    },
+  {
+      slug: "vitamins-and-supplements-for-men",
+      title: "Vitamins and Supplements for Men: What Adult Men Need to Know",
+      shortTitle: "Vitamins for Men",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "Most healthy adult men who eat a varied diet need few or no supplements, and the nutrients most often worth checking are vitamin D, magnesium, vitamin B12 and omega-3 fatty acids, depending on diet and age. This guide is for adult men deciding which vitamins or supplements to consider and which to skip. Key Takeaways - The adult male RDA for iron is 8 mg per day, so men usually do not need iron supplements unless bloodwork shows a deficiency. - Adults ages 19 to 70 need 15 mcg (600 IU) of vitamin D per day, with a tolerable upper intake level of 100 mcg (4,000 IU). - Adult men need 11 mg of zinc per day, and supplemental zinc above 40 mg per day can cause copper deficiency. - No supplement has been shown to reliably prevent prostate cancer or heart disease. ---",
+      featured: false,
+      keyTakeaways: [],
+      sections: [
+        {
+          heading: "Do men need a daily multivitamin?",
+          paragraphs: [
+            "Not necessarily. A multivitamin can fill small gaps, but it does not replace a varied diet. Decide whether you need one based on your diet and bloodwork, rather than on marketing for men's formulas.",
+          ],
+        },
+        {
+          heading: "Which vitamins and minerals do men most often consider?",
+          paragraphs: [
+            "The table below lists the nutrients most often discussed for adult men, with amounts for ages 19 to 50 where the NIH publishes them.",
+          ],
+          table: {
+            headers: [
+              "Nutrient",
+              "Adult men's amount",
+              "When men consider it",
+              "Caution",
+            ],
+            rows: [
+              [
+                "Vitamin D",
+                "15 mcg (600 IU), ages 19–70",
+                "Limited sun exposure or a low blood level",
+                "Upper limit 100 mcg (4,000 IU) per day",
+              ],
+              [
+                "Magnesium",
+                "400–420 mg",
+                "Diet low in leafy greens, nuts, seeds and whole grains",
+                "Supplemental upper limit 350 mg per day; check medications",
+              ],
+              [
+                "Vitamin B12",
+                "2.4 mcg",
+                "Vegan or vegetarian diet, or age over 50",
+                "Generally low risk at typical doses",
+              ],
+              [
+                "Omega-3 (EPA and DHA)",
+                "No RDA; intake from fish or supplements",
+                "Little or no fish in the diet",
+                "High doses can increase bleeding risk with blood thinners",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Is iron needed for men?",
+          paragraphs: [
+            "Usually not. The adult male RDA is 8 mg per day, and men do not lose iron through menstruation. Iron overload can harm the liver, so take iron only when a clinician has confirmed a deficiency.",
+          ],
+        },
+        {
+          heading: "Does zinc help men's health?",
+          paragraphs: [
+            "Zinc supports immune function and protein synthesis. Adult men need 11 mg per day, and the upper limit is 40 mg per day from all sources. Supplemental zinc above that level can cause copper deficiency, so avoid high-dose zinc without a clear reason.",
+          ],
+        },
+        {
+          heading: "What about prostate and heart supplements?",
+          paragraphs: [
+            "No supplement has been shown to reliably prevent prostate cancer or heart disease. Large trials of selenium and vitamin E did not prevent prostate cancer, and high-dose vitamin E was linked to a higher risk in one trial. Discuss prostate screening and heart risk with a clinician rather than relying on supplements.",
+          ],
+        },
+        {
+          heading: "How should men choose a supplement?",
+          paragraphs: [],
+          bullets: [
+            "Get bloodwork to check for suspected gaps, such as vitamin D or B12.",
+            "Choose one product to address one identified gap.",
+            "Check the elemental amount per serving against the upper limit.",
+            "Review all medications and other supplements with a pharmacist or clinician.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Do men need vitamin D supplements? Some adult men benefit from a vitamin D supplement, particularly when a blood test shows low levels or sun exposure is limited. Adults up to age 70 need 600 IU per day, and the upper limit is 4,000 IU per day from all sources.",
+            "Should men take iron? Men usually should not take iron unless a clinician has confirmed a deficiency. The adult male RDA is 8 mg per day, and excess iron can harm the liver.",
+            "Is a men's multivitamin better than a standard multivitamin? Men's formulas are usually designed without iron and with amounts set for adult men. Check the Supplement Facts panel rather than the marketing, because the label shows what the product contains.",
+            "Are testosterone-boosting supplements effective? Most over-the-counter testosterone-boosting products lack strong evidence, and the FDA has warned that some contain hidden drug ingredients. Talk to a clinician if you have symptoms you think may relate to testosterone.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Most adult men need to check their diet and bloodwork before choosing supplements, and the most common candidates are vitamin D, magnesium and vitamin B12. Avoid iron and high-dose zinc unless a clinician identifies a need. Next, read the essential minerals guide, the vitamin D3 guide and the multivitamin buying guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Compare the % Daily Value with the upper limit for each nutrient.",
+        "Check iron content before adding an iron supplement.",
+        "Avoid megadoses of fat-soluble vitamins.",
+        "Look for an independent testing seal.",
+        "Tell your clinician about every product you take.",
+      ],
+      amazonPattern: {
+        title: "Men's multivitamins on Amazon",
+        description: "Check the % Daily Value for each nutrient before comparing prices.",
+        searchQuery: "men multivitamin third party tested",
+        buttonLabel: "Search Men's Multivitamins on Amazon",
+      },
+    },
+  {
+      slug: "natural-supplements-list",
+      title: "Natural Supplements List: Common Options and What the Evidence Shows",
+      shortTitle: "Natural Supplements",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "8 min read",
+      updatedAt: "December 2026",
+      summary: "Natural supplements are products made from plants, herbs, algae, fish or other natural sources, and their evidence ranges from strong to weak. This list covers common options, what research shows for each, and the main cautions, for adults comparing natural products with conventional ones. Key Takeaways - \"Natural\" describes the source of an ingredient, not whether it is safe or effective. - Evidence varies by ingredient. Omega-3s, vitamin D and magnesium have the most data, while many herbs have small or mixed trials. - Herbs such as St. John's wort, garlic, ginkgo and high-dose omega-3s can interact with blood thinners, antidepressants and other prescriptions. - Choose products with independent testing, because herbal products can vary in strength and contamination. ---",
+      featured: false,
+      keyTakeaways: [],
+      sections: [
+        {
+          heading: "What counts as a natural supplement?",
+          paragraphs: [
+            "A natural supplement is a product made from plant, herbal, algal, fish or other natural sources. Examples include botanicals, omega-3 oils and probiotic cultures. The word \"natural\" describes where the ingredient comes from, and it does not guarantee safety or effectiveness.",
+          ],
+        },
+        {
+          heading: "Which natural supplements have the most evidence?",
+          paragraphs: [
+            "The table compares six widely sold options. Evidence ratings are general summaries, and results depend on the dose, the form and the person.",
+          ],
+          table: {
+            headers: [
+              "Supplement",
+              "Common use",
+              "Evidence strength",
+              "Main caution",
+            ],
+            rows: [
+              [
+                "Omega-3 (fish oil)",
+                "Triglyceride lowering and general heart health",
+                "Strong for prescription-strength triglyceride lowering; mixed for general heart protection from supplements",
+                "Bleeding risk with blood thinners",
+              ],
+              [
+                "Probiotics",
+                "Digestive support",
+                "Strain-specific; results are mixed overall",
+                "People with weakened immune systems should consult a clinician",
+              ],
+              [
+                "Ashwagandha",
+                "Stress and sleep",
+                "Small trials with varying quality",
+                "Rare liver injury reported; interacts with thyroid medicines and sedatives",
+              ],
+              [
+                "Turmeric (curcumin)",
+                "Joint discomfort",
+                "Some support for osteoarthritis symptoms in small trials",
+                "May interact with blood thinners; gallbladder issues",
+              ],
+              [
+                "St. John's wort",
+                "Mild to moderate low mood",
+                "Some evidence for mild to moderate depression",
+                "Interacts with many prescriptions, including birth control pills and blood thinners",
+              ],
+              [
+                "Ginkgo",
+                "Memory and cognition",
+                "Large trials in older adults did not show a memory benefit",
+                "Bleeding risk; interactions with blood thinners",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Which natural supplements carry the most interaction risk?",
+          paragraphs: [
+            "St. John's wort, ginkgo, garlic and high-dose omega-3 products can interact with blood thinners, antidepressants, birth control and other prescriptions. Tell your clinician or pharmacist about every product you take, including herbal teas and topical products.",
+          ],
+        },
+        {
+          heading: "How should you choose a natural supplement?",
+          paragraphs: [],
+          bullets: [
+            "Name the specific goal, and check whether better-studied options exist for it.",
+            "Check the plant part, the dose and whether the label states a standardized amount.",
+            "Look for third-party testing that confirms identity, strength and contaminant levels.",
+            "Start one product at a time so you can track any effects.",
+            "Stop the product and contact a clinician if you have side effects.",
+          ],
+        },
+        {
+          heading: "Are herbal supplements regulated?",
+          paragraphs: [
+            "Herbal supplements are regulated as dietary supplements under DSHEA. The FDA does not approve them for safety or effectiveness before they are sold, so quality varies between brands. Independent testing is the main way to check that the label matches the contents.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Are natural supplements safer than synthetic vitamins? Not necessarily. Natural herbs can cause side effects and drug interactions, and synthetic vitamins can be safe at recommended doses. Safety depends on the ingredient, the dose and your health status.",
+            "Which natural supplement has the strongest evidence? Omega-3 fatty acids have some of the strongest evidence, especially prescription-strength products for lowering triglycerides. Evidence for general heart protection from over-the-counter omega-3 products is mixed.",
+            "Can natural supplements interact with medications? Yes. St. John's wort, garlic, ginkgo and omega-3s can interact with blood thinners, antidepressants and other drugs. Ask a pharmacist before combining any natural supplement with a prescription.",
+            "Should I take a natural supplement every day? Take a natural supplement daily only if you have a specific goal and the evidence supports it for that goal. Many natural products lack long-term safety data, so review your use with a clinician.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Natural supplements can have useful evidence for some goals, but \"natural\" does not mean risk-free, and many herbs interact with common medicines. Start with the evidence table, check interactions, and buy only tested products. Next, read the omega-3 labels guide and the third-party testing guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check whether the product lists the botanical name and the part used.",
+        "Compare the amount per serving with the doses studied.",
+        "Check for interactions with your medicines.",
+        "Look for an independent testing seal.",
+        "Ask a clinician before starting any herbal product.",
+      ],
+      amazonPattern: {
+        title: "Herbal supplements on Amazon",
+        description: "Check the botanical name and amount per serving before comparing prices.",
+        searchQuery: "herbal supplement third party tested",
+        buttonLabel: "Search Herbal Supplements on Amazon",
+      },
+    },
+  {
+      slug: "how-to-choose-an-online-vitamin-store",
+      title: "Best Online Vitamin Store: How to Choose One in 2026",
+      shortTitle: "Choose an Online Store",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "The best online vitamin store is the one that shows complete labels, names the manufacturers, publishes testing information and states its shipping and return policies before checkout. This guide gives the criteria and a comparison method for choosing a store, and it is for shoppers who buy vitamins online regularly. Key Takeaways - Judge a store by its listings: full Supplement Facts panels, named manufacturers and testing evidence. - Compare cost per serving and elemental amounts, not bottle prices. - Check shipping time, the return policy and the order-tracking details before you check out. - Avoid stores that make disease-cure claims or hide their contact details. ---",
+      featured: false,
+      keyTakeaways: [],
+      sections: [
+        {
+          heading: "What makes an online vitamin store trustworthy?",
+          paragraphs: [
+            "A trustworthy store shows complete Supplement Facts panels, identifies each manufacturer, provides real contact details and publishes testing or certificate information for its products. Clear policies on returns, shipping and expiration dates matter as much as the product range.",
+          ],
+        },
+        {
+          heading: "How do you compare stores fairly?",
+          paragraphs: [],
+          bullets: [
+            "Pick three products you already use or plan to buy.",
+            "Compare the same product across stores, using the same serving size.",
+            "Calculate the cost per serving and the cost per gram of the active ingredient.",
+            "Score each store on label completeness, testing evidence, policies and delivery time.",
+            "Choose the store that scores best on these criteria, rather than the lowest price alone.",
+          ],
+        },
+        {
+          heading: "Which features should you compare?",
+          paragraphs: [],
+          table: {
+            headers: [
+              "Feature",
+              "What to look for",
+              "Red flag",
+            ],
+            rows: [
+              [
+                "Label detail",
+                "Full Supplement Facts panel for each product",
+                "Only a claim on the front of the bottle",
+              ],
+              [
+                "Manufacturer",
+                "Named company and location",
+                "Anonymous or missing brand name",
+              ],
+              [
+                "Testing",
+                "Seal or certificate of analysis for each product",
+                "\"Tested\" with no supporting evidence",
+              ],
+              [
+                "Returns",
+                "Written policy visible before checkout",
+                "Policy hidden or unclear",
+              ],
+              [
+                "Shipping",
+                "Delivery times and costs shown before checkout",
+                "Costs appear only at payment",
+              ],
+              [
+                "Expiration",
+                "Expiration date or lot information shown",
+                "No date information available",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Does a store need to carry every brand?",
+          paragraphs: [
+            "No. A focused store with complete labels and clear testing evidence can serve you better than a large catalog with thin information. Choose the store that makes label checking easy for every product it sells.",
+          ],
+        },
+        {
+          heading: "How do online stores compare with buying direct from brands?",
+          paragraphs: [
+            "Brand websites show their own labels and usually their own testing records. Multi-brand stores let you compare formulas side by side, but you need to confirm each product's testing separately. Use both to check the same product where possible.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What is the best online vitamin store? No single store is best for every shopper. The best online vitamin store is the one with complete Supplement Facts panels, named manufacturers, testing evidence and clear return policies for the products you buy.",
+            "How do I compare prices between online vitamin stores? Compare cost per serving using the same product, the same serving size and the same elemental amount. Bottle price alone can mislead, because serving sizes and servings per container differ.",
+            "Should I buy vitamins from a store that ships internationally? Check import rules, shipping time, duties and whether the product label meets your country's requirements before you order. Confirm the return options for international orders as well.",
+            "Do online vitamin stores need FDA approval? The FDA does not approve online vitamin stores or supplement products for effectiveness before sale. Buyers need to check labels, testing evidence and policies themselves.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Choosing an online vitamin store comes down to label detail, testing evidence, cost per serving and clear policies. Use the comparison table and the five-step method on at least three stores before you buy. Next, read the how to read a Supplement Facts label guide and the third-party testing guide, and see how this site evaluates products on the methodology page.",
+            "Some product links on this site may be affiliate links. See our affiliate disclosure. This article is for general education and is not medical advice.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the seller's return policy and contact details.",
+        "Read the Supplement Facts panel on the product page.",
+        "Confirm the seller is an authorized retailer of the brand.",
+        "Look for an independent testing seal.",
+        "Compare the amount per serving, not only the bottle price.",
+      ],
+      amazonPattern: {
+        title: "Vitamins on Amazon",
+        description: "Compare the label and the testing seal before comparing prices.",
+        searchQuery: "vitamin D3 third party tested",
+        buttonLabel: "Search Vitamins on Amazon",
       },
     },
 ];
