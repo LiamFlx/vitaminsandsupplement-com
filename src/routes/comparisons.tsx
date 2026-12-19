@@ -16,7 +16,24 @@ function ComparisonsPage() {
         eyebrow="Side-by-Side Reference"
         title={<>Form & label <em>comparisons.</em></>}
         lead="Compare chemical forms, absorption profiles, and label math across the supplements where form choice matters most."
-        background={{ src: "/images/sage-waves-bg.jpg", alt: "Soft sage waves", caption: "Forms, doses and labels side by side" }}
+        background={{ src: "/images/sage-waves-bg.jpg", alt: "Soft sage waves" }}
+        aside={
+          <ul className="glass-panel divide-y divide-neutral-200/80 rounded-3xl border border-white/70 text-neutral-900 shadow-2xl">
+            {[
+              ["Elemental %", "The mineral's own weight, not the compound's. This is the number that matters."],
+              ["Absorption & tolerance", "Chelates and citrates dose differently, so compare the forms first."],
+              ["Label traps", "Check the parentheses and Other Ingredients before you compare prices."],
+            ].map(([title, body]) => (
+              <li key={title} className="flex gap-4 p-6">
+                <span className="mt-1 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                <div>
+                  <p className="font-serif text-xl font-bold">{title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        }
       />
 
       <div className="editorial-container space-y-14 py-12">

@@ -15,6 +15,23 @@ function AboutPage() {
         title={<>About {SITE_CONFIG.name}, <em>read what’s inside.</em></>}
         lead="A quiet, label-first reference for people who want to understand what is actually inside a supplement bottle before they buy it."
         background={{ src: "/images/hero-botanical.jpg", alt: "Sunlit botanical leaves in soft focus", caption: "Independent. Evidence-first. No paid rankings." }}
+        aside={
+          <ul className="glass-panel divide-y divide-neutral-200/80 rounded-3xl border border-white/70 text-neutral-900 shadow-2xl">
+            {[
+              ["Independent", "We take no paid rankings and no brand placement."],
+              ["Evidence-first", "Every claim points back to the label or a named seal."],
+              ["Label-first", "Read the bottle before you compare the price."],
+            ].map(([title, body]) => (
+              <li key={title} className="flex gap-4 p-6">
+                <span className="mt-1 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                <div>
+                  <p className="font-serif text-xl font-bold">{title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        }
       />
 
       <section className="py-12">

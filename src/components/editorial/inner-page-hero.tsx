@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export interface InnerHeroBackground {
   src: string;
   alt: string;
-  /** Short line on the glass caption card in the lower right. */
+  /** Short line on the glass caption card in the lower right (shown when there is no aside). */
   caption?: string;
   /** CSS object-position for the cover crop, e.g. "center 30%". */
   position?: string;
@@ -11,55 +11,114 @@ export interface InnerHeroBackground {
 
 interface InnerPageHeroProps {
   eyebrow: string;
-  /** Headline. Wrap the accent phrase in <em> to render it in the light brand accent. */
+  /** Headline. Wrap the accent phrase in <em> to render it in the accent color. */
   title: ReactNode;
   lead?: ReactNode;
-  /** Optional controls rendered under the lead (for example, category filters). */
+  /** Optional content under the lead: buttons, filters, metadata. */
   children?: ReactNode;
-  /** Full-screen cover photo behind the hero copy. */
-  background: InnerHeroBackground;
+  /** Full-screen cover photo. Omit it for the light, text-only hero. */
+  background?: InnerHeroBackground;
+  /** Panel beside the copy on large screens. */
+  aside?: ReactNode;
+  /** Show the aside on phones and tablets too, stacked under the copy. */
+  asideOnMobile?: boolean;
+  /** Width of the copy column, for example "max-w-3xl" on legal text. */
+  maxWidth?: string;
 }
 
 /**
- * Shared full-screen hero for editorial inner pages. The photo covers the
- * whole hero area, with a dark gradient so the white copy stays readable.
+ * The one hero used on every inner page. With a `background` it is a full-screen
+ * photo cover; without one it is a light, text-only band. Both share the same
+ * eyebrow, headline scale, accent phrase and spacing.
  */
-export function InnerPageHero({ eyebrow, title, lead, children, background }: InnerPageHeroProps) {
-  return (
-    <section className="relative isolate flex min-h-[calc(100svh-97px)] items-center overflow-hidden bg-[#0b1a13] text-white">
-      <img
-        src={background.src}
-        alt={background.alt}
-        className="absolute inset-0 -z-10 size-full object-cover"
-        style={{ objectPosition: background.position ?? "center" }}
-      />
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1a13]/85 via-[#0b1a13]/50 to-[#0b1a13]/10"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-[#0b1a13]/75 to-transparent"
-        aria-hidden="true"
-      />
+export function InnerPageHero({
+  eyebrow,
+  title,
+  lead,
+  children,
+  background,
+  aside,
+  asideOnMobile = false,
+  maxWidth,
+}: InnerPageHeroProps) {
+  const photo = Boolean(background);
 
-      <div className="editorial-container relative py-16 sm:py-20 lg:py-24">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur-sm">
-            <span className="size-1.5 rounded-full bg-brand-200" />
-            {eyebrow}
+  const tone = photo
+    ? {
+        section:
+          "relative isolate flex min-h-[420px] items-center overflow-hidden bg-[#0b1a13] text-white sm:min-h-[480px]",
+        pill: "border-white/25 bg-white/10 text-white backdrop-blur-sm",
+        dot: "bg-brand-200",
+        title: "text-white [&_em]:text-brand-200",
+        lead: "text-white/85",
+        padding: "py-14 sm:py-16 lg:py-20",
+      }
+    : {
+        section:
+          "ambient-mesh relative overflow-hidden border-b border-neutral-200/80 bg-[#fafbf9] text-neutral-900",
+        pill: "border-brand-200/80 bg-brand-50/90 text-brand-800",
+        dot: "bg-brand-600",
+        title: "text-neutral-900 [&_em]:text-brand-600",
+        lead: "text-neutral-600",
+        padding: "py-12 sm:py-16 lg:py-20",
+      };
+
+  const grid = aside ? "grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12" : "";
+  const asideClass = asideOnMobile ? "min-w-0 lg:col-span-5" : "hidden min-w-0 lg:col-span-5 lg:block";
+
+  return (
+    <section className={tone.section}>
+      {background && (
+        <>
+          <img
+            src={background.src}
+            alt={background.alt}
+            className="absolute inset-0 -z-10 size-full object-cover"
+            style={{ objectPosition: background.position ?? "center" }}
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1a13]/85 via-[#0b1a13]/50 to-[#0b1a13]/10"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-[#0b1a13]/75 to-transparent"
+            aria-hidden="true"
+          />
+        </>
+      )}
+      {!photo && (
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 size-[460px] rounded-full bg-brand-100/50 blur-3xl"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className={`editorial-container relative w-full ${tone.padding} ${maxWidth ?? ""}`}>
+        <div className={grid}>
+          <div className={aside ? "min-w-0 lg:col-span-7" : "max-w-2xl"}>
+            <div
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold tracking-wide ${tone.pill}`}
+            >
+              <span className={`size-1.5 rounded-full ${tone.dot}`} />
+              {eyebrow}
+            </div>
+
+            <h1
+              className={`mt-5 font-serif text-[length:var(--text-fluid-h1)] leading-[1.08] font-bold tracking-[-0.025em] [&_em]:font-semibold [&_em]:italic ${tone.title}`}
+            >
+              {title}
+            </h1>
+
+            {lead && <p className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${tone.lead}`}>{lead}</p>}
+
+            {children && <div className="mt-7">{children}</div>}
           </div>
 
-          <h1 className="mt-5 font-serif text-[length:var(--text-fluid-h1)] leading-[1.06] font-bold tracking-[-0.025em] text-white [&_em]:font-semibold [&_em]:text-brand-200 [&_em]:italic">
-            {title}
-          </h1>
-
-          {lead && <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{lead}</p>}
-
-          {children && <div className="mt-7">{children}</div>}
+          {aside && <div className={asideClass}>{aside}</div>}
         </div>
       </div>
 
-      {background.caption && (
+      {background?.caption && !aside && (
         <div className="glass-panel absolute right-4 bottom-4 max-w-xs rounded-2xl border border-white/60 px-4 py-3 text-xs font-semibold text-neutral-900 shadow-lg sm:right-8 sm:bottom-8">
           {background.caption}
         </div>
