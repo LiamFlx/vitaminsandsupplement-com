@@ -1,3 +1,4 @@
+import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { RevealImage } from "./reveal-image";
@@ -263,6 +264,7 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
 }
 
 export function FeaturedRecommendations() {
+  const spot = useSpotlight();
   return (
     <section id="recommendations" className="border-t border-neutral-200 bg-white py-14">
       <div className="editorial-container">
@@ -292,7 +294,8 @@ export function FeaturedRecommendations() {
             return (
               <article
                 key={item.id}
-                className={`group card-hover flex flex-col overflow-hidden rounded-2xl border bg-white ${
+                {...spot}
+                className={`group card-hover spotlight flex flex-col overflow-hidden rounded-2xl border bg-white ${
                   item.featured
                     ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(13,148,136,0.20)]"
                     : "border-neutral-200 shadow-sm"

@@ -1,3 +1,4 @@
+import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
@@ -186,6 +187,7 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
 }
 
 function BestSellerCard({ product: p, index }: { product: BestSeller; index: number }) {
+  const spot = useSpotlight();
   const live = p.asin ? AMAZON_SNAPSHOT[p.asin] : undefined;
   const price = live?.price ?? null;
   const image = live?.image ?? "";
@@ -195,7 +197,8 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
   return (
     <article
       style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
-      className="animate-stagger card-hover group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      {...spot}
+      className="animate-stagger card-hover spotlight group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
     >
       <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
         {p.badge && (

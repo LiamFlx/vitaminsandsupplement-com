@@ -1,3 +1,4 @@
+import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
@@ -20,6 +21,7 @@ function comparePrice(x: CatalogProduct, y: CatalogProduct): number {
 const ALL_BRANDS = Array.from(new Set(CATALOG_PRODUCTS.map((p) => p.brand))).sort();
 
 export function CatalogSection() {
+  const spot = useSpotlight();
   const {
     searchQuery,
     selectedCategory,
@@ -151,8 +153,8 @@ export function CatalogSection() {
 
       {/* Product Grid */}
       {sorted.length === 0 ? (
-        <div className="mt-4 rounded-3xl border border-neutral-200 bg-white py-16 text-center">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
+        <div className="animate-fade-up mt-4 rounded-3xl border border-neutral-200 bg-white py-16 text-center">
+          <div className="animate-pop-in mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
             <Search className="size-6" />
           </div>
           <h3 className="text-base font-bold text-neutral-900">No matching supplements found</h3>
@@ -173,7 +175,8 @@ export function CatalogSection() {
             <article
               key={p.id}
               style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
-              className="animate-stagger card-hover flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+              {...spot}
+              className="animate-stagger card-hover spotlight flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
             >
               <div className="group relative aspect-[4/3] overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 sm:aspect-square">
                 <RevealImage
@@ -250,7 +253,7 @@ export function CatalogSection() {
             if (e.target === e.currentTarget) setQuickViewProduct(null);
           }}
         >
-          <div className="animate-panel-enter relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+          <div className="animate-modal-in relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
             <button
               type="button"
               onClick={() => setQuickViewProduct(null)}

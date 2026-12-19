@@ -1,3 +1,4 @@
+import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 import type { ReactNode } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
@@ -97,13 +98,13 @@ export function PageHero({
       }
     >
       <div className="flex flex-wrap items-center gap-3.5">
-        <a
+        <MagneticAnchor
           href={primaryHref}
-          className="btn-kinetic inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-brand-900 shadow-sm hover:bg-brand-50"
+          className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-brand-900 shadow-sm hover:bg-brand-50"
         >
           {primaryLabel}
           <ArrowRight className="size-4" />
-        </a>
+        </MagneticAnchor>
         <a
           href="/guides"
           className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"

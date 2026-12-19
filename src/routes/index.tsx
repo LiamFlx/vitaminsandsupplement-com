@@ -1,3 +1,4 @@
+import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { ArrowRight } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
@@ -39,6 +40,7 @@ const FOUR_PART_METHOD = [
 ];
 
 function HomePage() {
+  const spot = useSpotlight();
   const featuredGuides = getFeaturedGuides();
 
   return (
@@ -125,7 +127,8 @@ function HomePage() {
                 key={guide.slug}
                 to="/guides/$slug"
                 params={{ slug: guide.slug }}
-                className="group card-hover flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white"
+                {...spot}
+                className="group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs">

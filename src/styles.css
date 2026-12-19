@@ -171,7 +171,7 @@
 
   .btn-kinetic {
     transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s var(--ease-spring),
       background-color 0.2s ease,
       box-shadow 0.22s ease;
   }
@@ -262,9 +262,100 @@
     animation: panel-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  /* Frosted material: layered glass with a hairline edge and inner highlight */
+  .glass-surface {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 30px 70px -28px rgba(15, 61, 46, 0.35);
+  }
+
+  /* Pointer-following light for editorial cards (hover devices only; see useSpotlight) */
+  @media (hover: hover) {
+    .spotlight {
+      --spot-a: 0;
+      background-image: radial-gradient(
+        260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(45, 212, 191, calc(var(--spot-a) * 0.18)),
+        transparent 70%
+      );
+      background-repeat: no-repeat;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease;
+    }
+    .spotlight:hover {
+      --spot-a: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.55s var(--ease-out-expo) both;
+  }
+
+  .animate-pop-in {
+    animation: pop-in 0.5s var(--ease-spring) both;
+  }
+
+  .animate-modal-in {
+    animation: modal-in 0.5s var(--ease-spring) both;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+    .spotlight,
+    .animate-fade-up,
+    .animate-pop-in,
+    .animate-modal-in {
+      transition: none;
+      animation: none;
+    }
+    .spotlight:hover {
+      --spot-a: 0;
     }
     .card-hover,
     .btn-kinetic,

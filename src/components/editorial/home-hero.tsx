@@ -1,3 +1,4 @@
+import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Atom, FlaskConical, Leaf, ShieldCheck } from "lucide-react";
 
@@ -211,14 +212,14 @@ export function HomeHero() {
             No paid rankings.
           </p>
 
-          <a
+          <MagneticAnchor
             href="#facts-explorer"
-            className="absolute inline-flex items-center justify-center gap-[0.55em] rounded-xl bg-[#2e4b38] font-medium text-white shadow-lg shadow-[#2e4b38]/20 transition hover:bg-[#223a2b]"
+            className="absolute inline-flex items-center justify-center gap-[0.55em] rounded-xl bg-[#2e4b38] font-medium text-white shadow-lg shadow-[#2e4b38]/20 hover:bg-[#223a2b]"
             style={{ ...at(48, 497, 201, 63), fontSize: cq(17) }}
           >
             Explore Labels
             <ArrowRight className="size-5" aria-hidden="true" />
-          </a>
+          </MagneticAnchor>
           <Link
             to="/about"
             className="absolute inline-flex items-center justify-center gap-[0.55em] rounded-xl border border-[#d6d3c9] bg-white font-medium text-[#1d2a21] shadow-sm transition hover:bg-[#fbfaf7]"
