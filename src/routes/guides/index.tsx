@@ -1,3 +1,4 @@
+import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/guides/")({
 });
 
 function GuidesIndexPage() {
+  const spot = useSpotlight();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
 
   const filteredGuides =
@@ -65,7 +67,8 @@ function GuidesIndexPage() {
               key={guide.slug}
               to="/guides/$slug"
               params={{ slug: guide.slug }}
-              className="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-sm transition-all hover:border-primary-300 hover:shadow-md"
+              {...spot}
+              className="group spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary-300 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between text-xs text-neutral-500">
