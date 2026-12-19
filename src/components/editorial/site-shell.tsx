@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
+import { GUIDES } from "@/lib/editorial/guides";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const NAV_LINKS = [
@@ -108,7 +109,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 to="/guides"
                 className="btn-kinetic relative hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-800 sm:inline-flex sm:text-sm"
               >
-                <span>8 Label Guides</span>
+                <span>{GUIDES.length} Label Guides</span>
               </Link>
 
               <button
@@ -150,7 +151,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mb-1 rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-semibold text-white sm:hidden"
               >
-                8 Label Guides
+                {GUIDES.length} Label Guides
               </Link>
               {NAV_LINKS.map((item) => (
                 <Link
@@ -190,38 +191,43 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-neutral-600">
                 <li>
-                  <Link to="/guides" className="hover:text-brand-700">
-                    All 8 Guides
+                  <Link to="/guides" className="inline-flex min-h-8 items-center hover:text-brand-700">
+                    All {GUIDES.length} Guides
                   </Link>
                 </li>
                 <li>
-                  <Link to="/categories" className="hover:text-brand-700">
+                  <Link to="/categories" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Categories
                   </Link>
                 </li>
                 <li>
-                  <Link to="/comparisons" className="hover:text-brand-700">
+                  <Link to="/comparisons" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Form Comparisons
                   </Link>
                 </li>
                 <li>
-                  <Link to="/methodology" className="hover:text-brand-700">
+                  <Link to="/methodology" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Four-Part Method
                   </Link>
                 </li>
                 <li>
-                  <Link to="/iherb-best-sellers" className="hover:text-brand-700">
+                  <Link to="/iherb-best-sellers" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     iHerb Best Sellers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solgar-best-sellers" className="hover:text-brand-700">
+                  <Link to="/solgar-best-sellers" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Solgar Best Sellers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="hover:text-brand-700">
+                  <Link to="/about" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     About
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/team" className="inline-flex min-h-8 items-center hover:text-brand-700">
+                    Team
                   </Link>
                 </li>
               </ul>
@@ -233,22 +239,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-neutral-600">
                 <li>
-                  <Link to="/affiliate-disclosure" className="hover:text-brand-700">
+                  <Link to="/affiliate-disclosure" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Affiliate Disclosure
                   </Link>
                 </li>
                 <li>
-                  <Link to="/medical-disclaimer" className="hover:text-brand-700">
+                  <Link to="/medical-disclaimer" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Medical Disclaimer
                   </Link>
                 </li>
                 <li>
-                  <Link to="/privacy" className="hover:text-brand-700">
+                  <Link to="/privacy" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/terms" className="hover:text-brand-700">
+                  <Link to="/terms" className="inline-flex min-h-8 items-center hover:text-brand-700">
                     Terms of Use
                   </Link>
                 </li>

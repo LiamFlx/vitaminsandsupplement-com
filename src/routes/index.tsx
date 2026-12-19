@@ -8,7 +8,7 @@ import { FeaturedRecommendations } from "@/components/editorial/featured-recomme
 import { BestSellerSpotlights } from "@/components/editorial/best-seller-spotlights";
 import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts-explorer";
 import { DecisionHelper } from "@/components/editorial/decision-helper";
-import { getFeaturedGuides } from "@/lib/editorial/guides";
+import { GUIDES, getFeaturedGuides } from "@/lib/editorial/guides";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 
 
@@ -116,7 +116,7 @@ function HomePage() {
               to="/guides"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
-              View all 8 guides
+              View all {GUIDES.length} guides
               <ArrowRight className="size-4" />
             </Link>
           </div>

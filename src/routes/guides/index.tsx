@@ -25,8 +25,8 @@ function GuidesIndexPage() {
       <InnerPageHero
         eyebrow="Editorial Library"
         title={<>Supplement & <em>label guides.</em></>}
-        lead="Eight practical guides covering chemical forms, elemental dosing, Supplement Facts literacy, and independent third-party testing."
-        background={{ src: "/images/capsules-botanical.jpg", alt: "Supplement capsules on natural stone", caption: "Eight guides, one habit: read the label" }}
+        lead={`${GUIDES.length} practical guides covering chemical forms, elemental dosing, Supplement Facts literacy, and independent third-party testing.`}
+        background={{ src: "/images/capsules-botanical.jpg", alt: "Supplement capsules on natural stone", caption: `${GUIDES.length} guides, one habit: read the label` }}
       >
         <div className="mt-7 flex flex-wrap gap-2">
               <button

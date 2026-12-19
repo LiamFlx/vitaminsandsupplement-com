@@ -24,6 +24,8 @@ interface InnerPageHeroProps {
   asideOnMobile?: boolean;
   /** Width of the copy column, for example "max-w-3xl" on legal text. */
   maxWidth?: string;
+  /** Tighter vertical padding for article heroes. */
+  compact?: boolean;
 }
 
 /**
@@ -40,6 +42,7 @@ export function InnerPageHero({
   aside,
   asideOnMobile = false,
   maxWidth,
+  compact = false,
 }: InnerPageHeroProps) {
   const photo = Boolean(background);
 
@@ -60,7 +63,7 @@ export function InnerPageHero({
         dot: "bg-brand-600",
         title: "text-neutral-900 [&_em]:text-brand-600",
         lead: "text-neutral-600",
-        padding: "py-12 sm:py-16 lg:py-20",
+        padding: compact ? "py-10 sm:py-12 lg:py-14" : "py-12 sm:py-16 lg:py-20",
       };
 
   const grid = aside ? "grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12" : "";
