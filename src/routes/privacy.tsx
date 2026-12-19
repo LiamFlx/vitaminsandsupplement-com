@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const Route = createFileRoute("/privacy")({
@@ -9,19 +10,14 @@ export const Route = createFileRoute("/privacy")({
 function PrivacyPage() {
   return (
     <SiteShell>
+      <InnerPageHero
+        eyebrow="Legal"
+        title="Privacy Policy"
+        maxWidth="max-w-3xl"
+        children={<p className="text-sm text-neutral-500">Last reviewed: {SITE_CONFIG.lastReviewed}</p>}
+      />
       <article className="py-12 sm:py-16">
         <div className="editorial-container max-w-3xl space-y-6 text-base leading-relaxed text-neutral-700">
-          <header className="border-b border-line pb-6">
-            <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
-              Legal
-            </span>
-            <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
-              Privacy Policy
-            </h1>
-            <p className="mt-2 text-xs text-neutral-500">
-              Last reviewed: {SITE_CONFIG.lastReviewed}
-            </p>
-          </header>
 
           <p>
             {SITE_CONFIG.name} is designed as a calm, read-first editorial resource. We do not

@@ -27,6 +27,16 @@ function IHerbBestSellersPage() {
   });
   const lowest = prices.length ? `$${Math.min(...prices).toFixed(2)}` : "–";
 
+  const topPicks = [...IHERB_BEST_SELLERS]
+    .sort((a, b) => b.reviews - a.reviews)
+    .slice(0, 3)
+    .map((p) => ({
+      brand: p.brand,
+      title: p.title,
+      rating: p.rating,
+      price: p.asin ? AMAZON_SNAPSHOT[p.asin]?.price : null,
+    }));
+
   return (
     <SiteShell>
       <PageHero
@@ -46,6 +56,7 @@ function IHerbBestSellersPage() {
         primaryLabel="Browse the best sellers"
         cardTitle="Live Amazon prices · USD"
         cardSubtitle="Prices from Amazon.com · Read the label first"
+        topPicks={topPicks}
       />
 
       <BestSellerExplorer

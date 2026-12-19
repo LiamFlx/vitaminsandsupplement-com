@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { GUIDES, getGuideBySlug } from "@/lib/editorial/guides";
 
@@ -36,30 +37,32 @@ function GuideDetailPage() {
 
   return (
     <SiteShell>
-      <article className="py-10 sm:py-14">
+      <div className="bg-[#fafbf9] pt-8">
         <div className="editorial-container max-w-4xl">
-          <Link
+  <Link
             to="/guides"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800"
           >
             <ArrowLeft className="size-3.5" />
             All guides
           </Link>
-
-          <header className="mt-5 border-b border-line pb-8">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
-              <span className="rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-800">
-                {guide.categoryLabel}
-              </span>
-              <span>{guide.readTime}</span>
-              <span>·</span>
-              <span>Reviewed {guide.updatedAt}</span>
-            </div>
-            <h1 className="mt-4 font-serif text-[length:var(--text-fluid-h1)] leading-tight font-bold text-neutral-900">
-              {guide.title}
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-neutral-600">{guide.summary}</p>
-          </header>
+        </div>
+      </div>
+      <InnerPageHero
+        eyebrow={guide.categoryLabel}
+        title={guide.title}
+        lead={guide.summary}
+        maxWidth="max-w-4xl"
+        children={
+          <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+            <span>{guide.readTime}</span>
+            <span>·</span>
+            <span>Reviewed {guide.updatedAt}</span>
+          </div>
+        }
+      />
+      <article className="py-10 sm:py-14">
+        <div className="editorial-container max-w-4xl">
 
           {/* Key Takeaways */}
           <div className="mt-8 rounded-2xl border border-primary-200 bg-primary-50/50 p-6">

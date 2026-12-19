@@ -42,6 +42,18 @@ function MethodologyPage() {
         title={<>Our four-part <em>evaluation method.</em></>}
         lead={'VitaminsandSupplement.com exists to replace confusing "Best of 2026" listicles with transparent label literacy. Here is how every guide and pattern card is built.'}
         background={{ src: "/images/hero-botanical.jpg", alt: "Sunlit botanical leaves in soft focus", caption: "Start with the label, then the price", position: "center 40%" }}
+        aside={
+          <ol className="glass-panel divide-y divide-neutral-200/80 rounded-3xl border border-white/70 text-neutral-900 shadow-2xl">
+            {METHOD_STEPS.map((step) => (
+              <li key={step.number} className="flex gap-4 p-5">
+                <span className="font-serif text-2xl font-bold text-brand-600">{step.number}</span>
+                <div>
+                  <p className="font-serif text-lg font-bold">{step.title}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        }
       />
 
       <section className="py-12">

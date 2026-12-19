@@ -28,6 +28,16 @@ function SolgarBestSellersPage() {
   const lowest = prices.length ? `$${Math.min(...prices).toFixed(2)}` : "–";
   const topRating = Math.max(...SOLGAR_BEST_SELLERS.map((p) => p.rating)).toFixed(1);
 
+  const topPicks = [...SOLGAR_BEST_SELLERS]
+    .sort((a, b) => b.reviews - a.reviews)
+    .slice(0, 3)
+    .map((p) => ({
+      brand: p.brand,
+      title: p.title,
+      rating: p.rating,
+      price: p.asin ? AMAZON_SNAPSHOT[p.asin]?.price : null,
+    }));
+
   return (
     <SiteShell>
       <PageHero
@@ -47,6 +57,7 @@ function SolgarBestSellersPage() {
         primaryLabel="Browse Solgar best sellers"
         cardTitle="Live Amazon prices · USD"
         cardSubtitle="Prices from Amazon.com · Read the label first"
+        topPicks={topPicks}
       />
 
       <BestSellerExplorer products={SOLGAR_BEST_SELLERS} sourceLabel="Solgar favorites on Amazon" />
