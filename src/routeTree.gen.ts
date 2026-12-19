@@ -19,6 +19,7 @@ import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaim
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SolgarBestSellersRouteImport } from './routes/solgar-best-sellers'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
@@ -73,6 +74,11 @@ const SolgarBestSellersRoute = SolgarBestSellersRouteImport.update({
   path: '/solgar-best-sellers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides': typeof GuidesIndexRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/solgar-best-sellers'
+    | '/team'
     | '/terms'
     | '/guides/$slug'
     | '/guides/'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/solgar-best-sellers'
+    | '/team'
     | '/terms'
     | '/guides/$slug'
     | '/guides'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/methodology'
     | '/privacy'
     | '/solgar-best-sellers'
+    | '/team'
     | '/terms'
     | '/guides/$slug'
     | '/guides/'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   SolgarBestSellersRoute: typeof SolgarBestSellersRoute
+  TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolgarBestSellersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   SolgarBestSellersRoute: SolgarBestSellersRoute,
+  TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesIndexRoute: GuidesIndexRoute,

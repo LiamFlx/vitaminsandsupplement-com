@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 
@@ -74,38 +73,6 @@ function MethodologyPage() {
               </div>
             </div>
           ))}
-
-          <div className="rounded-2xl border border-primary-200 bg-primary-50/50 p-6 sm:p-7">
-            <h2 className="font-serif text-xl font-bold text-neutral-900">
-              Why we link to Amazon search patterns instead of fake brand rankings
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-              Supplement inventory, batch testing, and pricing change constantly. Rather than
-              locking you into a single sponsored brand, our shopping buttons build a targeted Amazon
-              search around the exact chemical form and verification standard—so you can inspect
-              current Supplement Facts photos yourself.
-            </p>
-            <ul className="mt-4 space-y-2 text-sm text-neutral-800">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-primary-600" aria-hidden="true" />
-                <span>No brand pays for placement or favorable coverage.</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-primary-600" aria-hidden="true" />
-                <span>All outbound shopping links are clearly labeled as paid Amazon searches.</span>
-              </li>
-            </ul>
-            <div className="mt-5">
-              <Link
-                to="/guides/$slug"
-                params={{ slug: "how-to-read-supplement-facts" }}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800"
-              >
-                Practice on our Supplement Facts guide
-                <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
     </SiteShell>
