@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
@@ -9,20 +10,12 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <SiteShell>
-      <section className="border-b border-line bg-surface py-12 sm:py-16">
-        <div className="editorial-container max-w-3xl">
-          <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
-            About the Site
-          </span>
-          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
-            About {SITE_CONFIG.name}
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-neutral-600">
-            A quiet, label-first reference for people who want to understand what is actually inside
-            a supplement bottle before they buy it.
-          </p>
-        </div>
-      </section>
+      <InnerPageHero
+        eyebrow="About the Site"
+        title={<>About {SITE_CONFIG.name}, <em>read what’s inside.</em></>}
+        lead="A quiet, label-first reference for people who want to understand what is actually inside a supplement bottle before they buy it."
+        background={{ src: "/images/hero-botanical.jpg", alt: "Sunlit botanical leaves in soft focus", caption: "Independent. Evidence-first. No paid rankings." }}
+      />
 
       <section className="py-12">
         <div className="editorial-container max-w-3xl space-y-8 text-base leading-relaxed text-neutral-700">

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { CATEGORIES } from "@/lib/editorial/patterns";
 import { getGuidesByCategory } from "@/lib/editorial/guides";
@@ -12,20 +13,12 @@ export const Route = createFileRoute("/categories")({
 function CategoriesPage() {
   return (
     <SiteShell>
-      <section className="border-b border-line bg-surface py-12 sm:py-16">
-        <div className="editorial-container">
-          <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
-            Browse by Topic
-          </span>
-          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
-            Supplement Categories
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-neutral-600">
-            Each category groups guides by shared label mechanics—how elemental doses are calculated,
-            which carrier forms absorb reliably, and which testing seals matter.
-          </p>
-        </div>
-      </section>
+      <InnerPageHero
+        eyebrow="Browse by Topic"
+        title={<>Supplement <em>categories.</em></>}
+        lead="Each category groups guides by shared label mechanics: how elemental doses are calculated, which carrier forms absorb reliably, and which testing seals matter."
+        background={{ src: "/images/botanical-herbs.jpg", alt: "Dried herbs arranged on a natural surface", caption: "Grouped by label mechanics, not by brand" }}
+      />
 
       <section className="py-12">
         <div className="editorial-container space-y-6">

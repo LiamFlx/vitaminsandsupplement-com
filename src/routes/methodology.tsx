@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 
 export const Route = createFileRoute("/methodology")({
   component: MethodologyPage,
@@ -36,20 +37,12 @@ const METHOD_STEPS = [
 function MethodologyPage() {
   return (
     <SiteShell>
-      <section className="border-b border-line bg-surface py-12 sm:py-16">
-        <div className="editorial-container max-w-4xl">
-          <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
-            Editorial Standards
-          </span>
-          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
-            Our Four-Part Evaluation Method
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-neutral-600">
-            VitaminsandSupplement.com exists to replace confusing "Best of 2026" listicles with
-            transparent label literacy. Here is how every guide and pattern card is built.
-          </p>
-        </div>
-      </section>
+      <InnerPageHero
+        eyebrow="Editorial Standards"
+        title={<>Our four-part <em>evaluation method.</em></>}
+        lead={'VitaminsandSupplement.com exists to replace confusing "Best of 2026" listicles with transparent label literacy. Here is how every guide and pattern card is built.'}
+        background={{ src: "/images/hero-botanical.jpg", alt: "Sunlit botanical leaves in soft focus", caption: "Start with the label, then the price", position: "center 40%" }}
+      />
 
       <section className="py-12">
         <div className="editorial-container max-w-4xl space-y-6">

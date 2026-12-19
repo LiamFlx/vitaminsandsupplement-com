@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
+import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 
@@ -11,20 +12,12 @@ export const Route = createFileRoute("/comparisons")({
 function ComparisonsPage() {
   return (
     <SiteShell>
-      <section className="border-b border-line bg-surface py-12 sm:py-16">
-        <div className="editorial-container">
-          <span className="text-xs font-semibold tracking-wider text-primary-700 uppercase">
-            Side-by-Side Reference
-          </span>
-          <h1 className="mt-2 font-serif text-[length:var(--text-fluid-h1)] font-bold text-neutral-900">
-            Form & Label Comparisons
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-neutral-600">
-            Compare chemical forms, absorption profiles, and label math across the supplements where
-            form choice matters most.
-          </p>
-        </div>
-      </section>
+      <InnerPageHero
+        eyebrow="Side-by-Side Reference"
+        title={<>Form & label <em>comparisons.</em></>}
+        lead="Compare chemical forms, absorption profiles, and label math across the supplements where form choice matters most."
+        background={{ src: "/images/sage-waves-bg.jpg", alt: "Soft sage waves", caption: "Forms, doses and labels side by side" }}
+      />
 
       <div className="editorial-container space-y-14 py-12">
         {/* 1. Magnesium Forms */}
