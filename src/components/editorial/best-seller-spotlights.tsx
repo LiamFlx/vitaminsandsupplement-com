@@ -17,7 +17,7 @@ const SPOTLIGHTS: SpotlightConfig[] = [
     to: "/iherb-best-sellers",
     eyebrow: "Best Seller Spotlight",
     title: "iHerb-style best sellers, read label first.",
-    body: "The most-bought supplements from NOW, Carlson and Doctor’s Best, with live USD prices and monthly buying volume.",
+    body: "The most-bought supplements from NOW, Carlson and Doctor’s Best, with USD price snapshots and monthly buying volume. Confirm the current price on Amazon.",
     products: IHERB_BEST_SELLERS,
   },
   {
@@ -41,7 +41,7 @@ export function BestSellerSpotlights() {
               What people are buying right now
             </h2>
             <p className="mt-1.5 text-sm text-neutral-600">
-              Two curated lists, each with live Amazon prices and the label details to check first.
+              Two curated lists, each with Amazon price snapshots and the label details to check first.
             </p>
           </div>
         </div>

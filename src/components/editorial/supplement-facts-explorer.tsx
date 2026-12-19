@@ -19,7 +19,7 @@ export function SupplementFactsExplorer() {
     const step = FACTS_PANEL_STEPS.find((s) => s.highlightZone === zone);
     if (!step || currentStep.highlightZone !== zone) return null;
     return (
-      <span className="ml-2 inline-flex shrink-0 items-center rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+      <span className="ml-2 inline-flex shrink-0 items-center rounded-full bg-primary-700 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
         Step {step.stepNumber}
       </span>
     );
@@ -41,7 +41,7 @@ export function SupplementFactsExplorer() {
                   aria-current={active ? "step" : undefined}
                   className={`group flex h-full w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${
                     active
-                      ? "border-primary-600 bg-primary-600 text-white shadow-sm"
+                      ? "border-primary-600 bg-primary-700 text-white shadow-sm"
                       : done
                         ? "border-primary-200 bg-primary-50 text-primary-900 hover:border-primary-400"
                         : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400"
@@ -52,7 +52,7 @@ export function SupplementFactsExplorer() {
                       active
                         ? "bg-white text-primary-700"
                         : done
-                          ? "bg-primary-600 text-white"
+                          ? "bg-primary-700 text-white"
                           : "bg-neutral-100 text-neutral-600"
                     }`}
                     aria-hidden="true"
@@ -204,7 +204,7 @@ export function SupplementFactsExplorer() {
             <button
               type="button"
               onClick={() => setStepIndex((prev) => Math.min(TOTAL - 1, prev + 1))}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
             >
               Next step
               <ChevronRight className="size-4" aria-hidden="true" />

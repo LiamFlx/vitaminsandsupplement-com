@@ -206,7 +206,7 @@ export function CatalogSection() {
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
                   <span>{p.brand}</span>
-                  <span className="font-medium text-neutral-400 normal-case">{p.bought}</span>
+                  <span className="font-medium text-neutral-500 normal-case">{p.bought}</span>
                 </div>
 
                 <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
@@ -214,7 +214,7 @@ export function CatalogSection() {
                 </h3>
 
                 <div className="mt-2 flex items-center gap-1.5 text-xs">
-                  <span className="inline-flex items-center gap-0.5 font-bold text-amber-500">
+                  <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
                     ★ {p.rating.toFixed(1)}
                   </span>
                   <span className="text-neutral-500 num">({p.reviews.toLocaleString()})</span>

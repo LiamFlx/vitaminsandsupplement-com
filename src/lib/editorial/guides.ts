@@ -1071,6 +1071,2061 @@ export const GUIDES: Guide[] = [
         buttonLabel: "Search Third-Party Tested Multivitamins on Amazon",
       },
     },
+  {
+      slug: "what-vitamin-supplements-should-i-take-every-day",
+      title: "What Vitamin Supplements Should I Take Every Day?",
+      shortTitle: "Daily Vitamins",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "Most healthy adults who eat a varied diet do not need a daily vitamin supplement. Vitamin D, vitamin B12 and folate are the most common daily candidates, depending on your age, diet, sun exposure and whether you could become pregnant. This guide is for adults deciding on a daily routine, and it explains how to match supplements to your situation.",
+      featured: false,
+      keyTakeaways: [
+        "Most healthy adults on a varied diet do not need a daily multivitamin.",
+        "Vitamin D3 is the most common daily candidate for people with limited sun exposure. The adult RDA is 15 mcg (600 IU) for ages 19 to 70.",
+        "Vitamin B12 matters most for vegans and adults over 50. The adult RDA is 2.4 mcg per day.",
+        "Women who could become pregnant are advised to take 400 mcg of folic acid daily, according to the CDC.",
+      ],
+      sections: [
+        {
+          heading: "Does everyone need a daily vitamin supplement?",
+          paragraphs: [
+            "No. Most healthy adults get the vitamins they need from food, so a daily supplement makes sense when a gap is likely or confirmed. Ask a clinician for bloodwork when you are unsure whether you have a gap.",
+          ],
+        },
+        {
+          heading: "Which supplements do most adults consider every day?",
+          paragraphs: [
+            "The table lists the daily supplements most often considered, with the adult amounts and the main cautions from the NIH Office of Dietary Supplements.",
+          ],
+          table: {
+            headers: [
+              "Supplement",
+              "Who may benefit",
+              "Adult amount",
+              "Main caution",
+            ],
+            rows: [
+              [
+                "Vitamin D3",
+                "Limited sun exposure, darker skin, adults over 70, low blood level",
+                "15 mcg (600 IU), ages 19–70; 20 mcg (800 IU), ages 71 and up",
+                "Upper limit 100 mcg (4,000 IU) per day",
+              ],
+              [
+                "Vitamin B12",
+                "Vegans, adults over 50, long-term users of metformin or acid reducers",
+                "2.4 mcg per day",
+                "Generally low risk at typical doses",
+              ],
+              [
+                "Folic acid",
+                "Anyone who could become pregnant",
+                "400 mcg per day",
+                "Upper limit 1,000 mcg from supplements and fortified foods; high doses can mask B12 deficiency",
+              ],
+              [
+                "Magnesium",
+                "Low intake of leafy greens, nuts, seeds and whole grains",
+                "400–420 mg per day (RDA)",
+                "Supplemental upper limit 350 mg per day; can interact with some antibiotics and thyroid medicines",
+              ],
+              [
+                "Omega-3 (EPA and DHA)",
+                "Little or no fish in the diet",
+                "No RDA; the American Heart Association suggests two fish servings per week",
+                "Bleeding risk with blood thinners",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Who should consider vitamin D specifically?",
+          paragraphs: [
+            "Adults with limited sun exposure, darker skin, older age or conditions that impair fat absorption may need more vitamin D. A blood test for 25-hydroxyvitamin D shows whether your level is low. Treat a confirmed low level under clinician guidance, and recheck it after about three months.",
+          ],
+        },
+        {
+          heading: "Is a daily multivitamin necessary?",
+          paragraphs: [
+            "Not for most healthy adults with a varied diet. A multivitamin can cover small gaps, but you should add up the totals across all your products. Pay particular attention to vitamin A, iron, zinc and vitamin D, which can exceed safe limits when stacked.",
+          ],
+        },
+        {
+          heading: "When should you avoid a daily supplement?",
+          paragraphs: [],
+          bullets: [
+            "- Do not take daily iron unless a deficiency is confirmed, because excess iron can harm the liver.",
+            "- Ask a clinician before starting supplements if you have kidney disease, take blood thinners or are pregnant.",
+            "- Review supplements with a pharmacist before surgery, because some, including fish oil and vitamin E, can increase bleeding.",
+          ],
+        },
+        {
+          heading: "How do you build a daily routine safely?",
+          paragraphs: [],
+          bullets: [
+            "Review your diet, medications and health conditions with a clinician.",
+            "Start one supplement for one identified need.",
+            "Check the elemental amount and the upper limit on the Supplement Facts panel.",
+            "Recheck the relevant blood level after about three months if you are correcting a low level.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Should I take a vitamin supplement every day? Most healthy adults on a varied diet do not need a daily vitamin supplement. Daily supplements are most useful for people with a confirmed or likely gap, such as low vitamin D, a vegan diet or pregnancy planning.",
+            "What is the most common daily vitamin supplement? Vitamin D3 is among the most widely taken daily supplements, because many adults have limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70.",
+            "Can I take too many vitamins every day? Yes. Vitamins A, D, E and K are fat-soluble and can build up to harmful levels. High doses of folic acid can also hide a vitamin B12 deficiency, so compare the total from all products against the upper limit.",
+            "Should I take a multivitamin or separate supplements every day? A multivitamin suits people who need several small gaps covered, while separate supplements suit one confirmed need. Choose based on bloodwork and diet, not on the number of nutrients on the label.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Most healthy adults do not need a daily supplement, and vitamin D, vitamin B12 and folate are the most common exceptions. Build your routine around a confirmed need, and check the upper limit before adding a second product. Next, read the vitamin D3 guide and the multivitamin buying guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Read the Supplement Facts panel for the vitamin name and the amount per serving.",
+        "Compare each amount with the upper limit, especially vitamin D and folic acid.",
+        "Confirm the form and the elemental amount for magnesium and other minerals.",
+        "Look for an independent testing seal such as USP, NSF or Informed Choice.",
+        "Add up totals across all products before starting a second supplement.",
+      ],
+      amazonPattern: {
+        title: "Vitamin D3 and B12 supplements on Amazon",
+        description: "Compare the vitamin D3 IU per serving and the B12 amount before comparing prices.",
+        searchQuery: "vitamin D3 2000 IU softgels third party tested",
+        buttonLabel: "Search Vitamin D3 on Amazon",
+      },
+    },
+  {
+      slug: "top-5-vitamin-supplements-to-take",
+      title: "What Are the Top 5 Vitamin Supplements to Take?",
+      shortTitle: "Top 5 Vitamins",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "The five supplements most adults are most likely to need are vitamin D3, vitamin B12, folate, magnesium and omega-3 fatty acids, each for a specific need. This guide is for adults choosing a short, evidence-based starting list. Vitamin D3, vitamin B12 and folate are vitamins, and magnesium and omega-3 are the two most common non-vitamin add-ons.",
+      featured: false,
+      keyTakeaways: [
+        "Vitamin D3 is the top choice for people with limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70.",
+        "Vitamin B12 matters most for vegans and adults over 50. The adult RDA is 2.4 mcg per day.",
+        "Folate, as folic acid, is recommended for people who could become pregnant. The CDC advises 400 mcg per day.",
+        "Magnesium and omega-3 each have a specific caution, so check labels and medications before starting.",
+      ],
+      sections: [
+        {
+          heading: "What are the top 5 vitamin supplements to take?",
+          paragraphs: [
+            "The top five are vitamin D3, vitamin B12, folate, magnesium and omega-3 fatty acids, and each one addresses a common gap in adult diets.",
+          ],
+          bullets: [
+            "Vitamin D3: Supports calcium absorption and bone health. Adults ages 19 to 70 need 600 IU per day, and the upper limit is 4,000 IU per day.",
+            "Vitamin B12: Supports nerve function and red blood cell formation. Adults need 2.4 mcg per day, and vegans and adults over 50 are most at risk of low intake or absorption.",
+            "Folate (folic acid): Supports DNA synthesis and fetal development. Women who could become pregnant should take 400 mcg per day.",
+            "Magnesium: Supports more than 300 enzyme reactions, including muscle and nerve function. Adult men need 400 to 420 mg per day from all sources.",
+            "Omega-3 fatty acids (EPA and DHA): Support heart and brain function. There is no RDA, and the American Heart Association suggests two fish servings per week.",
+          ],
+        },
+        {
+          heading: "How do the top 5 compare?",
+          paragraphs: [
+            "The table compares the five supplements by main reason, amount and key caution.",
+          ],
+          table: {
+            headers: [
+              "Supplement",
+              "Main reason to take it",
+              "Adult amount",
+              "Key caution",
+            ],
+            rows: [
+              [
+                "Vitamin D3",
+                "Limited sun exposure or low blood level",
+                "600 IU per day (ages 19–70)",
+                "Upper limit 4,000 IU per day",
+              ],
+              [
+                "Vitamin B12",
+                "Vegan diet or age over 50",
+                "2.4 mcg per day",
+                "Generally low risk at typical doses",
+              ],
+              [
+                "Folate (folic acid)",
+                "Could become pregnant",
+                "400 mcg per day",
+                "Can mask a vitamin B12 deficiency at high doses",
+              ],
+              [
+                "Magnesium",
+                "Low intake of leafy greens, nuts and whole grains",
+                "400–420 mg per day from all sources",
+                "Supplemental upper limit 350 mg per day",
+              ],
+              [
+                "Omega-3 (EPA and DHA)",
+                "Little or no fish in the diet",
+                "No RDA; two fish servings per week suggested",
+                "Bleeding risk with blood thinners",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Why is vitamin D the top choice?",
+          paragraphs: [
+            "Vitamin D is made in the skin with sunlight and is found in few foods, so many adults fall short. Blood levels of 25-hydroxyvitamin D show whether a supplement is needed. Recheck your level about three months after starting a supplement to correct a low level.",
+          ],
+        },
+        {
+          heading: "Who needs vitamin B12 and folate?",
+          paragraphs: [
+            "Vitamin B12 is most useful for vegans, adults over 50 and long-term users of metformin or acid-reducing medicines. Folate is most important for people who could become pregnant, because it supports early fetal development. Taking high-dose folic acid without checking vitamin B12 can hide a B12 deficiency.",
+          ],
+        },
+        {
+          heading: "What are the cautions for magnesium and omega-3?",
+          paragraphs: [
+            "Magnesium can cause loose stools at high doses and can reduce the absorption of some antibiotics and thyroid medicines, so separate the doses as the medicine label advises. Omega-3 supplements can increase bleeding risk with blood thinners, so tell your clinician if you take anticoagulants.",
+          ],
+        },
+        {
+          heading: "What is not on the top 5?",
+          paragraphs: [
+            "Vitamin A, iron, zinc and vitamin C are usually needed only when a gap is confirmed. Excess vitamin A, iron and zinc can cause harm, so avoid starting them without a clear reason.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What is the top vitamin supplement to take? Vitamin D3 is the most widely recommended daily vitamin supplement for adults with limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70.",
+            "Is vitamin B12 needed by everyone? No. Vitamin B12 is most useful for vegans, adults over 50 and people taking metformin or acid-reducing medicines long term. The adult RDA is 2.4 mcg per day.",
+            "Can folate and vitamin B12 be taken together? Yes. Folate and vitamin B12 work together in red blood cell formation. High folic acid intake can hide a vitamin B12 deficiency, so take folate in the recommended amount and check B12 if you are at risk.",
+            "Should I take magnesium with other medicines? Check with a pharmacist first, because magnesium can reduce the absorption of some antibiotics and thyroid medicines. Separate the doses according to each medicine label.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Vitamin D3, vitamin B12, folate, magnesium and omega-3 cover the most common gaps for adults, but each has a specific reason and a specific caution. Start with the need that applies to you, and check the upper limit before adding a second product. Next, read the magnesium forms guide, the omega-3 labels guide and the vitamin D3 guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the amount of vitamin D3 in IU and compare it with the 4,000 IU upper limit.",
+        "Confirm the folic acid and vitamin B12 amounts per serving.",
+        "Check the elemental magnesium amount, not the compound weight.",
+        "Confirm the EPA and DHA amounts per serving for omega-3 products.",
+        "Look for an independent testing seal on the label.",
+      ],
+      amazonPattern: {
+        title: "Top vitamin supplements on Amazon",
+        description: "Compare the elemental amounts and upper limits before comparing prices.",
+        searchQuery: "vitamin D3 B12 folate magnesium third party tested",
+        buttonLabel: "Search Top Vitamin Supplements on Amazon",
+      },
+    },
+  {
+      slug: "what-are-all-13-essential-vitamins",
+      title: "What Are All 13 Essential Vitamins? Roles, Sources and Deficiency Signs",
+      shortTitle: "All 13 Vitamins",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "The 13 essential vitamins are vitamins A, C, D, E and K, plus eight B vitamins: thiamine (B1), riboflavin (B2), niacin (B3), pantothenic acid (B5), vitamin B6, biotin (B7), folate (B9) and cobalamin (B12). This guide is for adults who want to know what each vitamin does, which foods supply it and what a shortage can look like.",
+      featured: false,
+      keyTakeaways: [
+        "The 13 essential vitamins are A, C, D, E, K and eight B vitamins.",
+        "Vitamins A, D, E and K are fat-soluble and can build up in the body.",
+        "Vitamin C and the eight B vitamins are water-soluble, and the body excretes most of the excess.",
+        "Vitamin D, folate and vitamin B12 are the vitamins most often low in specific adult groups.",
+      ],
+      sections: [
+        {
+          heading: "What does each of the 13 vitamins do?",
+          paragraphs: [
+            "Each vitamin has a separate role, and a shortage of any one can cause its own signs. The table summarizes the role, main food sources and classic signs of deficiency. Signs are listed for severe or long-term shortages, which are uncommon in well-nourished adults.",
+          ],
+          table: {
+            headers: [
+              "Vitamin",
+              "Main role",
+              "Main food sources",
+              "Classic deficiency sign",
+            ],
+            rows: [
+              [
+                "A (retinol)",
+                "Vision, immune function, cell growth",
+                "Carrots, sweet potato, liver, leafy greens",
+                "Night blindness",
+              ],
+              [
+                "C (ascorbic acid)",
+                "Collagen formation, wound healing",
+                "Citrus fruit, bell peppers, broccoli",
+                "Scurvy, with bleeding gums and slow healing",
+              ],
+              [
+                "D",
+                "Calcium absorption and bone health",
+                "Fatty fish, fortified milk, sunlight",
+                "Rickets in children; softened bones in adults",
+              ],
+              [
+                "E (alpha-tocopherol)",
+                "Antioxidant protection of cell membranes",
+                "Nuts, seeds, vegetable oils",
+                "Nerve and muscle problems, rare outside fat malabsorption",
+              ],
+              [
+                "K",
+                "Blood clotting and bone metabolism",
+                "Leafy greens, broccoli, some vegetable oils",
+                "Easy bruising and bleeding",
+              ],
+              [
+                "B1 (thiamine)",
+                "Energy metabolism and nerve function",
+                "Whole grains, pork, legumes",
+                "Beriberi, with nerve and heart problems",
+              ],
+              [
+                "B2 (riboflavin)",
+                "Energy metabolism",
+                "Dairy, eggs, almonds",
+                "Cracks at the corners of the mouth, sore tongue",
+              ],
+              [
+                "B3 (niacin)",
+                "Energy metabolism and DNA repair",
+                "Meat, fish, peanuts",
+                "Pellagra, with skin, gut and mental changes",
+              ],
+              [
+                "B5 (pantothenic acid)",
+                "Coenzyme A formation",
+                "Meat, eggs, whole grains",
+                "Rare; fatigue and numbness",
+              ],
+              [
+                "B6 (pyridoxine)",
+                "Amino acid metabolism and red blood cell formation",
+                "Chickpeas, poultry, potatoes",
+                "Rash, confusion and anemia",
+              ],
+              [
+                "B7 (biotin)",
+                "Fat and carbohydrate metabolism",
+                "Eggs, nuts, seeds",
+                "Rare; hair loss and skin rash",
+              ],
+              [
+                "B9 (folate)",
+                "DNA synthesis and red blood cell formation",
+                "Leafy greens, beans, fortified grains",
+                "Megaloblastic anemia",
+              ],
+              [
+                "B12 (cobalamin)",
+                "Nerve function and red blood cell formation",
+                "Animal foods and fortified foods",
+                "Anemia and nerve damage, with numbness",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Which vitamins are fat-soluble?",
+          paragraphs: [
+            "Vitamins A, D, E and K are fat-soluble, so the body stores them in fat tissue and the liver. Because they accumulate, high doses carry more risk than high doses of water-soluble vitamins. Vitamin A has an upper limit of 3,000 mcg per day for preformed vitamin A.",
+          ],
+        },
+        {
+          heading: "Which vitamins are water-soluble?",
+          paragraphs: [
+            "Vitamin C and the eight B vitamins are water-soluble. The body uses what it needs and excretes most of the excess in urine. Very high doses of some B vitamins, such as B6, can still cause side effects, and vitamin B6 has an upper limit of 100 mg per day.",
+          ],
+        },
+        {
+          heading: "Which of the 13 vitamins are most often low?",
+          paragraphs: [
+            "Vitamin D, folate and vitamin B12 are the three most often low in specific groups.",
+          ],
+          bullets: [
+            "Vitamin D: People with limited sun exposure, darker skin or older age may have low levels.",
+            "Folate: Women who could become pregnant need folate to support early fetal development.",
+            "Vitamin B12: Vegans and adults over 50 are at higher risk, because absorption declines with age.",
+          ],
+        },
+        {
+          heading: "How do you get all 13 vitamins from food?",
+          paragraphs: [
+            "A varied diet covers most of the 13 vitamins. Eat leafy greens for vitamins K and folate, citrus and peppers for vitamin C, whole grains and legumes for the B vitamins, and fish, eggs and dairy for vitamin D, B12 and riboflavin. Supplements are a targeted fix for a confirmed gap, not a replacement for food.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What are the 13 essential vitamins? The 13 essential vitamins are vitamins A, C, D, E and K, plus eight B vitamins: thiamine (B1), riboflavin (B2), niacin (B3), pantothenic acid (B5), vitamin B6, biotin (B7), folate (B9) and vitamin B12.",
+            "Which essential vitamins are fat-soluble? The fat-soluble essential vitamins are vitamins A, D, E and K. The body stores them in fat tissue and the liver, so they can build up to harmful levels at high doses.",
+            "Which essential vitamin is most often low in adults? Vitamin D is one of the most commonly low nutrients worldwide, especially in people with limited sun exposure. A 25-hydroxyvitamin D blood test shows whether levels are low.",
+            "Do the 13 essential vitamins give you energy? Vitamins B1, B2, B3, B5, B6, B7 and B12 help release energy from food, but taking extra vitamins does not add energy unless a deficiency exists. Speak with a clinician if you feel persistently tired.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "The 13 essential vitamins each play a distinct role, and most adults on a varied diet get them from food. Use the table to match the vitamins you are unsure about to the foods that supply them, and take a supplement only for a confirmed gap. Next, read the multivitamin buying guide and the essential minerals guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check which vitamins are listed and the amount of each per serving.",
+        "Compare vitamin A and vitamin B6 amounts with their upper limits.",
+        "Look for the % Daily Value to see each nutrient against a full day.",
+        "Confirm the form for vitamin B12 and folate on the Supplement Facts panel.",
+        "Look for an independent testing seal such as USP or NSF.",
+      ],
+      amazonPattern: {
+        title: "Multivitamins covering the 13 essential vitamins on Amazon",
+        description: "Compare each vitamin's amount per serving against the Daily Value.",
+        searchQuery: "multivitamin 13 essential vitamins third party tested",
+        buttonLabel: "Search Multivitamins on Amazon",
+      },
+    },
+  {
+      slug: "top-10-supplements-to-take",
+      title: "What Are the Top 10 Supplements to Take? An Evidence-Based Ranking",
+      shortTitle: "Top 10 Supplements",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "8 min read",
+      updatedAt: "December 2026",
+      summary: "The top 10 supplements for most adults are ranked by three factors: how common the gap is, how strong the evidence is for the stated benefit, and how wide the safety margin is. This guide is for adults who want a short, evidence-based starting list, and it explains which supplements fit which situations.",
+      featured: false,
+      keyTakeaways: [
+        "Vitamin D3 and omega-3 fatty acids rank first for their common gaps and broad evidence base.",
+        "Creatine monohydrate has strong evidence for strength training, and it is the strongest performance supplement on this list.",
+        "Iron, calcium and probiotics are useful only in specific situations, so they should not be taken by default.",
+        "No supplement on this list replaces a varied diet, and most cautions involve medications or specific health conditions.",
+      ],
+      sections: [
+        {
+          heading: "What are the top 10 supplements to take?",
+          paragraphs: [
+            "The ranking below places supplements by the strength of evidence and how often adults have the gap. Each one has a specific reason, and none is a default for everyone.",
+          ],
+          bullets: [
+            "Vitamin D3: The most common gap in adults with limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70.",
+            "Omega-3 fatty acids (EPA and DHA): Supports heart and brain function, with the strongest evidence for lowering triglycerides at prescription doses.",
+            "Magnesium: A common shortfall in adult diets. Adult men need 400 to 420 mg per day from all sources.",
+            "Vitamin B12: Needed for nerve function and red blood cells, and most at risk in vegans and adults over 50.",
+            "Folate (folic acid): Recommended for people who could become pregnant, at 400 mcg per day according to the CDC.",
+            "Creatine monohydrate: Strong evidence for increasing strength and training output, typically at 3 to 5 grams per day.",
+            "Calcium: Useful only when dietary intake is consistently low. Adults ages 19 to 50 need 1,000 mg per day from all sources.",
+            "Iron: Useful only when a deficiency is confirmed, because the adult male RDA is 8 mg per day and excess iron can harm the liver.",
+            "Probiotics: Effects are strain-specific and mixed overall, so choose a product based on the strain and the evidence for your goal.",
+            "Multivitamin: Can cover small gaps across several nutrients, but evidence that it prevents chronic disease in the general population is limited.",
+          ],
+        },
+        {
+          heading: "How do the top 10 compare?",
+          paragraphs: [
+            "The table compares the 10 supplements by who they fit, how strong the evidence is and the main caution.",
+          ],
+          table: {
+            headers: [
+              "Rank",
+              "Supplement",
+              "Who it fits",
+              "Evidence strength",
+              "Main caution",
+            ],
+            rows: [
+              [
+                "1",
+                "Vitamin D3",
+                "Limited sun exposure, older adults",
+                "Strong for correcting low levels",
+                "Upper limit 4,000 IU per day",
+              ],
+              [
+                "2",
+                "Omega-3 (EPA and DHA)",
+                "Little or no fish intake",
+                "Strong for triglycerides at prescription doses",
+                "Bleeding risk with blood thinners",
+              ],
+              [
+                "3",
+                "Magnesium",
+                "Low intake of leafy greens and whole grains",
+                "Moderate for correcting low intake",
+                "Supplemental upper limit 350 mg per day",
+              ],
+              [
+                "4",
+                "Vitamin B12",
+                "Vegans and adults over 50",
+                "Strong for correcting deficiency",
+                "Generally low risk at typical doses",
+              ],
+              [
+                "5",
+                "Folate (folic acid)",
+                "Could become pregnant",
+                "Strong for preventing neural tube defects",
+                "High doses can mask B12 deficiency",
+              ],
+              [
+                "6",
+                "Creatine monohydrate",
+                "Resistance and sprint training",
+                "Strong for strength and training output",
+                "Consult a physician if you have kidney disease",
+              ],
+              [
+                "7",
+                "Calcium",
+                "Consistently low dietary intake",
+                "Strong for bone health when intake is low",
+                "Excess can raise kidney stone risk",
+              ],
+              [
+                "8",
+                "Iron",
+                "Confirmed deficiency only",
+                "Strong for treating deficiency",
+                "Excess iron can harm the liver",
+              ],
+              [
+                "9",
+                "Probiotics",
+                "Specific digestive concerns",
+                "Strain-specific and mixed",
+                "Caution for people with weakened immune systems",
+              ],
+              [
+                "10",
+                "Multivitamin",
+                "Several small gaps",
+                "Limited for broad disease prevention",
+                "Check totals for vitamin A, iron and zinc",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Which supplements should you skip by default?",
+          paragraphs: [
+            "Iron, calcium and probiotics should be taken only for a specific need. Iron can harm people who do not have a deficiency, and calcium supplements can raise kidney stone risk when intake is already adequate.",
+          ],
+        },
+        {
+          heading: "How do you choose from the top 10?",
+          paragraphs: [],
+          bullets: [
+            "Start with your diet and medications, and ask a clinician for bloodwork when a gap is suspected.",
+            "Pick one or two supplements that match a confirmed need.",
+            "Check the elemental amount per serving and the upper limit on the label.",
+            "Review interactions, especially with blood thinners, thyroid medicines and antibiotics.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What is the top supplement for most adults? Vitamin D3 is the top supplement for most adults with limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70, and the upper limit is 4,000 IU per day.",
+            "Is creatine a supplement for everyone? No. Creatine monohydrate has strong evidence for strength and training output, and it fits people doing resistance or sprint training. The usual dose is 3 to 5 grams per day, and people with kidney disease should consult a physician first.",
+            "Should I take a multivitamin and separate supplements? Only if you have a reason for both. A multivitamin can cover small gaps, but adding separate vitamin D or magnesium can push totals above the upper limit, so check the amounts on each label.",
+            "Are probiotics worth taking every day? Probiotics are worth trying only for a specific goal, and the benefit depends on the strain. Choose a product based on the strain and the evidence for your goal, and check with a clinician if you have a weakened immune system.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "The top 10 supplements are useful for specific gaps, not as a default stack for everyone. Start with vitamin D3 or omega-3 if they fit your situation, and add others only for a confirmed need. Next, read the magnesium forms guide, the vitamin D3 guide and the omega-3 labels guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the elemental amount for magnesium, calcium and iron per serving.",
+        "Confirm the EPA and DHA amounts for omega-3 products.",
+        "Read the strain and CFU count for any probiotic product.",
+        "Confirm the creatine monohydrate amount in grams per serving.",
+        "Look for an independent testing seal on the label.",
+      ],
+      amazonPattern: {
+        title: "Evidence-based supplements on Amazon",
+        description: "Compare the elemental amounts and testing seals before comparing prices.",
+        searchQuery: "third party tested supplements vitamin D omega-3 magnesium",
+        buttonLabel: "Search Tested Supplements on Amazon",
+      },
+    },
+  {
+      slug: "how-to-understand-the-nutrition-facts-label",
+      title: "How to Understand the Nutrition Facts Label on Food",
+      shortTitle: "Nutrition Facts Label",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "The Nutrition Facts label lists the calories, nutrients and % Daily Value (%DV) for one serving of a packaged food, and most packaged foods sold in the United States must carry it. This guide is for shoppers who want to read food labels quickly, and it explains how the food label differs from the Supplement Facts panel on supplements.",
+      featured: false,
+      keyTakeaways: [
+        "Start with the serving size, because every number on the label refers to one serving.",
+        "A %DV of 5% or less is low, and 20% or more is high, based on a 2,000-calorie daily diet.",
+        "Limit added sugars, saturated fat and sodium, and aim to get enough dietary fiber, vitamin D, calcium, iron and potassium.",
+        "The Nutrition Facts label is for foods. Supplements use the separate Supplement Facts panel, with different rules.",
+      ],
+      sections: [
+        {
+          heading: "What is the Nutrition Facts label?",
+          paragraphs: [
+            "The Nutrition Facts label is the standard panel on packaged foods that lists calories and the amounts of required nutrients per serving. The FDA updated the design in 2016 to make calories and added sugars easier to find.",
+          ],
+        },
+        {
+          heading: "How do you read a Nutrition Facts label step by step?",
+          paragraphs: [],
+          bullets: [
+            "Check the serving size and the number of servings per container.",
+            "Multiply every number on the label by how much you actually eat.",
+            "Read the calories per serving first, then the nutrients.",
+            "Compare the %DV for nutrients you want to limit and nutrients you want to get enough of.",
+            "Read the ingredient list to see the sugars and fats in detail.",
+          ],
+        },
+        {
+          heading: "What does % Daily Value mean on a food label?",
+          paragraphs: [
+            "%DV shows how much one serving contributes to a daily reference amount based on a 2,000-calorie diet. A food with 10% DV sodium supplies one-tenth of the daily reference for sodium. Your personal target may be higher or lower.",
+          ],
+          table: {
+            headers: [
+              "%DV on the label",
+              "What it means",
+            ],
+            rows: [
+              [
+                "5% or less",
+                "Low",
+              ],
+              [
+                "20% or more",
+                "High",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Which nutrients should you limit, and which should you get more of?",
+          paragraphs: [
+            "The FDA lists nutrients people commonly eat too much of and nutrients they often do not get enough of. The table groups them for quick reference.",
+          ],
+          table: {
+            headers: [
+              "Nutrient",
+              "Goal",
+              "Why",
+            ],
+            rows: [
+              [
+                "Added sugars",
+                "Limit",
+                "Added sugars add calories without nutrients",
+              ],
+              [
+                "Saturated fat",
+                "Limit",
+                "Higher intake is linked to higher LDL cholesterol",
+              ],
+              [
+                "Sodium",
+                "Limit",
+                "Higher intake is linked to higher blood pressure",
+              ],
+              [
+                "Dietary fiber",
+                "Get enough",
+                "Supports digestion and heart health",
+              ],
+              [
+                "Vitamin D, calcium, iron and potassium",
+                "Get enough",
+                "Commonly low in diets across the U.S.",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How is the Nutrition Facts label different from Supplement Facts?",
+          paragraphs: [
+            "The Nutrition Facts label applies to foods, and the Supplement Facts panel applies to dietary supplements. The two use different serving sizes, and the supplement panel lists dietary ingredients that may not have a Daily Value. See how to read a Supplement Facts label for the supplement version.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What does the Nutrition Facts label show? The Nutrition Facts label shows calories, total fat, sodium, carbohydrates, protein and other required nutrients per serving of a packaged food. It also shows the %DV for each nutrient where one is set.",
+            "Is the Nutrition Facts label required on all foods? Most packaged foods sold in the United States must carry the Nutrition Facts label, with some exemptions, such as for certain small businesses. Check the FDA's labeling guidance for the rules that apply to a specific product.",
+            "What %DV is considered high on a food label? A %DV of 20% or more is considered high on the Nutrition Facts label, and 5% or less is considered low. High %DV is good for fiber and vitamin D, and low %DV is good for sodium and added sugars.",
+            "How do I tell added sugars from natural sugars on the label? The Nutrition Facts label lists added sugars on their own line under total sugars, with their own %DV. Check the ingredient list too, because added sugars can appear under several names.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Read the serving size first, then compare the %DV for the nutrients you want to limit or get enough of. Keep the Nutrition Facts label for foods and the Supplement Facts panel for supplements, because they follow different rules. Next, read the %DV guide and the dagger symbol guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the serving size and servings per container first.",
+        "Compare %DV for added sugars, saturated fat and sodium.",
+        "Compare %DV for fiber, vitamin D, calcium, iron and potassium.",
+        "Read the ingredient list for added sugar names.",
+        "Use the same serving size when comparing two foods.",
+      ],
+      amazonPattern: {
+        title: "Packaged foods with Nutrition Facts",
+        description: "Compare the Nutrition Facts panels before you compare prices.",
+        searchQuery: "nutrition facts label low sodium snacks",
+        buttonLabel: "Search Packaged Foods on Amazon",
+      },
+    },
+  {
+      slug: "what-percent-dv-is-high",
+      title: "What %DV Is Considered High on a Label?",
+      shortTitle: "What %DV Is High",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "A %DV of 20% or more is considered high on a nutrition or supplement label, and 5% or less is considered low. This guide is for shoppers reading labels who want to know what each level means for nutrients to limit and nutrients to get enough of.",
+      featured: false,
+      keyTakeaways: [
+        "A %DV of 5% or less is low, and 20% or more is high, according to FDA labeling rules.",
+        "A high %DV is good for nutrients you need, such as fiber, vitamin D and calcium, and it is a warning for nutrients to limit, such as sodium and added sugars.",
+        "The Daily Value is based on a 2,000-calorie reference diet, not on your personal needs.",
+        "On a supplement, a %DV above 100% exceeds the reference amount, so check the upper limit for that nutrient.",
+      ],
+      sections: [
+        {
+          heading: "What %DV is considered high?",
+          paragraphs: [
+            "A %DV of 20% or more is considered high on the Nutrition Facts label. The FDA uses the same 20% threshold for nutrients you should get more of, while 5% or less is considered low.",
+          ],
+        },
+        {
+          heading: "What does %DV measure?",
+          paragraphs: [
+            "%DV is the percentage of the Daily Value in one serving. The Daily Value is a reference amount based on a 2,000-calorie diet. A serving with 10% DV of a nutrient supplies one-tenth of that reference amount.",
+          ],
+        },
+        {
+          heading: "Which %DV levels matter for which nutrients?",
+          paragraphs: [
+            "The table shows how to read high and low %DV for common nutrients.",
+          ],
+          table: {
+            headers: [
+              "Nutrient",
+              "Goal",
+              "What a high %DV means",
+              "What a low %DV means",
+            ],
+            rows: [
+              [
+                "Dietary fiber",
+                "Get enough",
+                "Good; 20% or more is a strong source",
+                "May need more fiber from other foods",
+              ],
+              [
+                "Vitamin D, calcium, iron and potassium",
+                "Get enough",
+                "Good; 20% or more is a strong source",
+                "May need more from food or a supplement",
+              ],
+              [
+                "Sodium",
+                "Limit",
+                "Consider limiting the food",
+                "Good",
+              ],
+              [
+                "Saturated fat",
+                "Limit",
+                "Consider limiting the food",
+                "Good",
+              ],
+              [
+                "Added sugars",
+                "Limit",
+                "Consider limiting the food",
+                "Good",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Does a high %DV on a supplement mean it is too much?",
+          paragraphs: [
+            "Not always. A %DV above 100% means the product supplies more than the reference amount, which can be appropriate for some water-soluble vitamins. Fat-soluble vitamins such as A, D, E and K, and minerals such as iron and zinc, can cause harm above their upper limits, so check those limits before taking more.",
+          ],
+        },
+        {
+          heading: "How do you use %DV when comparing products?",
+          paragraphs: [],
+          bullets: [
+            "Choose the nutrient you want to limit or get more of.",
+            "Compare the %DV for the same serving size across the products.",
+            "Add up the %DV from every food or supplement you take in a day to check the total.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What %DV is considered high? A %DV of 20% or more is considered high on the Nutrition Facts label. The FDA uses this threshold, while 5% or less is considered low.",
+            "Is 20% DV high for every nutrient? Yes, 20% or more is high under the FDA's labeling definition for every nutrient on the label. Whether a high level is good depends on whether you should limit or get enough of that nutrient.",
+            "Is a supplement with 100% DV too much? A supplement at 100% DV supplies the full reference amount, which is not automatically too much. Check whether that nutrient has an upper limit, because fat-soluble vitamins and some minerals can cause harm above it.",
+            "Does %DV measure what I personally need? No. %DV is based on a 2,000-calorie reference diet, so your personal needs may be higher or lower depending on age, sex, pregnancy and health status.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "A %DV of 20% or more is high and 5% or less is low, but whether that is good depends on the nutrient. Use the table to decide whether to limit or get enough of each nutrient, and check upper limits on supplements. Next, read the how to understand the Nutrition Facts label guide and the how to read supplement facts guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Find the %DV for the nutrient you want to limit or get enough of.",
+        "Compare %DV for the same serving size across products.",
+        "Check upper limits on supplements above 100% DV.",
+        "Add up %DV from every food and supplement in a day.",
+        "Remember that %DV is based on a 2,000-calorie reference diet.",
+      ],
+      amazonPattern: {
+        title: "Products by %DV on Amazon",
+        description: "Compare %DV for the same serving size before you compare prices.",
+        searchQuery: "low sodium low sugar packaged food",
+        buttonLabel: "Search Low-Sodium Foods on Amazon",
+      },
+    },
+  {
+      slug: "how-to-read-nutrition-labels-for-vitamins",
+      title: "How to Read Nutrition Labels for Vitamins",
+      shortTitle: "Vitamin Labels",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "To read a vitamin label, find the amount per serving, check its unit (mg, mcg or IU), compare the % Daily Value, and confirm the form and any upper limit. This guide is for shoppers reading vitamin labels on supplements and fortified foods.",
+      featured: false,
+      keyTakeaways: [
+        "Check the unit on every vitamin. Milligrams, micrograms and IU measure different amounts, and they are not interchangeable.",
+        "For vitamin D, 1 mcg equals 40 IU.",
+        "Folic acid on a supplement label and folate on a food label use different units, DFE and mcg.",
+        "Check the form, such as cyanocobalamin or folic acid, and compare the total amount from all products with the upper limit.",
+      ],
+      sections: [
+        {
+          heading: "How do you read a vitamin label step by step?",
+          paragraphs: [],
+          bullets: [
+            "Find the serving size and the number of servings per container.",
+            "Find the vitamin name and the amount per serving, with its unit.",
+            "Compare the %DV for that serving.",
+            "Check the form in the name, such as cyanocobalamin or folic acid.",
+            "Look for a footnote dagger and any upper-limit statement.",
+          ],
+        },
+        {
+          heading: "What do mg, mcg and IU mean?",
+          paragraphs: [
+            "Each unit measures a different amount, so read the unit before you compare two products.",
+            "For vitamin D, 1 mcg equals 40 IU, so 600 IU equals 15 mcg.",
+          ],
+          table: {
+            headers: [
+              "Unit",
+              "Stands for",
+              "Example",
+              "Common use",
+            ],
+            rows: [
+              [
+                "mg",
+                "milligram (one-thousandth of a gram)",
+                "Vitamin C, 90 mg",
+                "Water-soluble vitamins and minerals",
+              ],
+              [
+                "mcg",
+                "microgram (one-millionth of a gram)",
+                "Vitamin B12, 2.4 mcg",
+                "Vitamin B12, folate, vitamin D and vitamin K",
+              ],
+              [
+                "IU",
+                "international unit",
+                "Vitamin D, 600 IU",
+                "Vitamins A, D and E, where the conversion depends on the vitamin",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How do you read vitamin A and folate amounts?",
+          paragraphs: [
+            "Vitamin A on a label is often listed in mcg RAE or IU, so check which unit is shown before comparing products. Folate is listed in mcg DFE on food labels, and folic acid in a supplement is measured in mcg. One mcg of folic acid taken on an empty stomach counts as 2 mcg DFE, so the two labels are not directly comparable.",
+          ],
+        },
+        {
+          heading: "Which vitamin forms should you check?",
+          paragraphs: [
+            "The form is the compound the vitamin is bound to, and forms can differ in absorption and cost.",
+          ],
+          table: {
+            headers: [
+              "Vitamin",
+              "Common forms on labels",
+              "What to know",
+            ],
+            rows: [
+              [
+                "Vitamin B12",
+                "Cyanocobalamin, methylcobalamin",
+                "Both are common; evidence for one being superior is limited",
+              ],
+              [
+                "Folate",
+                "Folic acid, methylfolate",
+                "Folic acid is the standard form in fortified foods; ask a clinician about methylfolate",
+              ],
+              [
+                "Vitamin D",
+                "D3 (cholecalciferol), D2 (ergocalciferol)",
+                "D3 tends to raise blood levels more effectively than D2",
+              ],
+              [
+                "Vitamin C",
+                "Ascorbic acid",
+                "The standard form; the label shows the amount per serving",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How do you check for a vitamin above the upper limit?",
+          paragraphs: [
+            "Compare the amount per serving with the tolerable upper intake level for each vitamin, then add up sources from other supplements and fortified foods. Vitamins A, D, E and K are the main concern, because they can build up in the body.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "How do I read the vitamin amount on a supplement label? Find the vitamin name, then the amount per serving with its unit, and compare that with the %DV. The Supplement Facts panel lists the amount per serving, not the amount in the whole bottle.",
+            "Are mg, mcg and IU the same? No. Milligrams, micrograms and international units measure different amounts, and the conversion depends on the vitamin. For vitamin D, 1 mcg equals 40 IU.",
+            "What does the form of a vitamin mean on a label? The form is the chemical compound the vitamin is bound to, such as cyanocobalamin or folic acid. Forms can differ in absorption and cost, so check the label and the evidence for your needs.",
+            "Why does the label show a %DV for some vitamins but not others? The FDA sets a Daily Value only for nutrients where one has been established. Where none exists, the label shows a dagger, which is explained in the guide to the cross on supplement facts.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Read the unit, the amount per serving, the %DV and the form before you compare any vitamin products. Add up the total from every product you take to check the upper limit. Next, read the how to read a Supplement Facts label guide and the vitamin D3 guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Confirm the unit: mg, mcg or IU for each vitamin.",
+        "Check the form, such as cyanocobalamin or folic acid.",
+        "Convert IU to mcg for vitamin D before comparing products.",
+        "Check the amount per serving against the upper limit.",
+        "Look for an independent testing seal on the product.",
+      ],
+      amazonPattern: {
+        title: "Vitamins with clear labels on Amazon",
+        description: "Compare the vitamin amounts per serving and the units before comparing prices.",
+        searchQuery: "vitamin D3 IU per serving third party tested",
+        buttonLabel: "Search Vitamin D3 on Amazon",
+      },
+    },
+  {
+      slug: "why-is-there-a-cross-on-supplement-facts",
+      title: "Why Is There a Cross on Supplement Facts? The Dagger Explained",
+      shortTitle: "The Dagger Symbol",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "The cross on a Supplement Facts panel is a dagger (†), and it means the FDA has not established a Daily Value for that ingredient. This guide is for shoppers who see the symbol and want to know what it means and how to evaluate an ingredient that has no %DV.",
+      featured: false,
+      keyTakeaways: [
+        "The dagger (†) means \"Daily Value not established,\" according to the FDA's labeling rules.",
+        "The dagger is not a warning, and it does not show that a product is unsafe or low quality.",
+        "An ingredient with a dagger still lists an amount per serving, which you should compare with the evidence and any upper limit.",
+        "Herbs, botanicals and some other ingredients commonly carry the dagger, so check the footnote on each label.",
+      ],
+      sections: [
+        {
+          heading: "What does the dagger (†) on Supplement Facts mean?",
+          paragraphs: [
+            "The dagger means the FDA has not set a Daily Value for that ingredient, so the panel shows no %DV for it. The footnote usually reads \"† Daily Value not established.\"",
+          ],
+        },
+        {
+          heading: "Why is a Daily Value missing for some ingredients?",
+          paragraphs: [
+            "The FDA sets a Daily Value only when there is enough scientific basis for a reference amount. Many herbs, botanicals and other ingredients lack that basis, so the label lists the amount per serving without a %DV.",
+          ],
+        },
+        {
+          heading: "Does the dagger mean the ingredient is unsafe?",
+          paragraphs: [
+            "No. The dagger describes the reference amount, not safety. A product can carry the dagger and still be safe at its label dose, but you should check the evidence and any upper limit for the specific ingredient, and ask a clinician if you take medications.",
+          ],
+        },
+        {
+          heading: "Which ingredients often show the dagger?",
+          paragraphs: [
+            "The table groups the ingredients most often marked with a dagger and what to check for each.",
+          ],
+          table: {
+            headers: [
+              "Ingredient type",
+              "Examples",
+              "What to check",
+            ],
+            rows: [
+              [
+                "Herbs and botanicals",
+                "Ashwagandha, turmeric",
+                "Evidence for your goal and possible drug interactions",
+              ],
+              [
+                "Amino acids",
+                "L-theanine",
+                "Typical studied doses and the amount per serving",
+              ],
+              [
+                "Probiotics",
+                "Named strains with CFU counts",
+                "Strain-specific evidence and the CFU count on the date of expiry",
+              ],
+              [
+                "Digestive enzymes",
+                "Protease, amylase",
+                "Activity units and independent testing",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How do you evaluate an ingredient with a dagger?",
+          paragraphs: [],
+          bullets: [
+            "Read the amount per serving and its unit.",
+            "Check the evidence for that ingredient at a similar dose.",
+            "Look for an independent testing seal on the product.",
+            "Ask a clinician or pharmacist if you take medications or have a health condition.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "What does the cross on a supplement label mean? The cross on a supplement label is a dagger (†), which means the Daily Value for that ingredient has not been established. It does not mean the product is unsafe or of lower quality.",
+            "Is an ingredient with a dagger less effective? Not necessarily. The dagger means no reference amount has been set, so the panel cannot show a %DV. Effectiveness depends on the ingredient, the dose and the evidence for the specific use.",
+            "Where do I find the footnote for the dagger? The footnote usually appears directly below the Supplement Facts table, often as \"† Daily Value not established.\" Check the footnote on each product, because the wording can vary slightly.",
+            "Does the dagger appear on food nutrition labels too? Food labels use different footnotes. The Nutrition Facts label shows the %DV for required nutrients, and the dagger is a Supplement Facts convention. See the guide to the Nutrition Facts label for food labels.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "The dagger on Supplement Facts means no Daily Value has been set for that ingredient, not that it is unsafe. Evaluate the ingredient using its amount, its evidence and any upper limit. Next, read the how to read a Supplement Facts label guide and the third-party testing guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Find the dagger footnote directly below the Supplement Facts table.",
+        "Check the amount per serving for each ingredient marked with a dagger.",
+        "Read the evidence for each dagger ingredient at a similar dose.",
+        "Check for drug interactions on herbal ingredients.",
+        "Look for an independent testing seal on the product.",
+      ],
+      amazonPattern: {
+        title: "Supplements with full labels on Amazon",
+        description: "Check each dagger ingredient's amount per serving before comparing prices.",
+        searchQuery: "supplement facts full label third party tested",
+        buttonLabel: "Search Tested Supplements on Amazon",
+      },
+    },
+  {
+      slug: "supplement-facts-tablet-uses",
+      title: "Supplement Facts Tablet Uses: Benefits, Ingredients and Label Details",
+      shortTitle: "Tablet Uses",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "Supplement tablets are compressed powders used for bulky minerals, extended-release formulas and shelf-stable products. This guide is for shoppers who want to know what tablets are used for and how to read a tablet's label, especially the Other Ingredients list.",
+      featured: false,
+      keyTakeaways: [
+        "Tablets suit bulky minerals such as calcium and magnesium because they hold more material than most capsules.",
+        "Extended-release and enteric coatings change when the tablet dissolves, so check the label before cutting or crushing.",
+        "The Other Ingredients list shows binders, disintegrants and coatings, which hold the tablet together and help it break down.",
+        "Tablets usually cost less per serving and last longer than gummies, but they can be larger and harder to swallow.",
+      ],
+      sections: [
+        {
+          heading: "What are supplement tablets used for?",
+          paragraphs: [
+            "Supplement tablets are used for high-dose minerals, extended-release formulas, chewable or dissolving products and products that need long shelf stability. Tablets are made by compressing powdered ingredients together with binders under high pressure.",
+          ],
+          bullets: [
+            "High-dose minerals: Calcium, magnesium and potassium take up more space than most capsules can hold, so tablets can deliver larger amounts in fewer pieces.",
+            "Extended or time-release formulas: Coatings or special matrices let the tablet dissolve slowly, which some manufacturers use for vitamin C, B-complex vitamins and melatonin.",
+            "Chewable and sublingual products: Some tablets are chewed or dissolved under the tongue, such as certain vitamin B12 and calcium products.",
+            "Long shelf life: Tablets hold little moisture, so they resist heat and humidity better than gummies.",
+          ],
+        },
+        {
+          heading: "What should you check in a tablet's Other Ingredients list?",
+          paragraphs: [
+            "The Other Ingredients list, placed under the Supplement Facts box, shows what keeps the tablet intact and how it breaks down. These ingredients are not the active nutrients, but they affect how the tablet behaves.",
+          ],
+          bullets: [
+            "- Binders and disintegrants: Ingredients such as croscarmellose sodium and microcrystalline cellulose hold the tablet together in the bottle and help it break apart in the stomach.",
+            "- Film coatings: Ingredients such as hypromellose or carnauba wax make large tablets easier to swallow and can mask strong tastes.",
+            "- Enteric coatings: These keep the tablet intact in the stomach and release it in the small intestine, which can reduce stomach upset from iron or garlic.",
+          ],
+        },
+        {
+          heading: "What are the pros and cons of supplement tablets?",
+          paragraphs: [],
+          bullets: [
+            "- Pros: Lower cost per serving, the highest dose capacity of common formats, extended-release options and a long shelf life.",
+            "- Cons: Tablets can be large and harder to swallow, may dissolve more slowly than liquids or capsules, and often contain more binders than capsules.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Can you cut or crush supplement tablets? Only cut or crush regular, uncoated tablets that are scored. Never crush extended-release or enteric-coated tablets, because doing so breaks the coating and can change how the tablet is absorbed.",
+            "Why do some supplement tablets smell strong when I open the bottle? B-vitamins, fish or algae ingredients and herbal extracts have strong natural odors. A smell alone does not show that a tablet has expired, so check the expiration date on the bottle.",
+            "Are supplement tablets absorbed better than capsules? Not automatically. Absorption depends mainly on the chemical form of the nutrient, such as magnesium glycinate or magnesium oxide, and the tablet's disintegration and coating.",
+            "Do supplement tablets expire? Yes. Check the expiration date on the bottle, and keep tablets in a cool, dry place with the lid closed, because moisture can weaken the tablet.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Tablets suit bulky minerals, extended-release products and long-lasting stock, but their binders and coatings matter as much as the active ingredients. Read the Other Ingredients list before you buy or cut a tablet. Next, read the capsule guide and the how to read a Supplement Facts label guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Read the Other Ingredients list for binders and coatings.",
+        "Check whether the tablet is extended-release or enteric-coated before cutting.",
+        "Compare the amount per serving with the upper limit.",
+        "Look for an independent testing seal.",
+        "Check the expiration date on the bottle.",
+      ],
+      amazonPattern: {
+        title: "Supplement tablets on Amazon",
+        description: "Compare the amount per serving and the coatings before comparing prices.",
+        searchQuery: "magnesium tablets third party tested",
+        buttonLabel: "Search Supplement Tablets on Amazon",
+      },
+    },
+  {
+      slug: "supplement-facts-capsule",
+      title: "Supplement Facts Capsule Guide: Gelatin, Veggie Caps and Uses",
+      shortTitle: "Capsules",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "6 min read",
+      updatedAt: "December 2026",
+      summary: "Supplement capsules come as two-piece hard capsules, softgels and liquid-filled capsules, and the shell material is listed in the Other Ingredients section. This guide is for shoppers who want to understand what a capsule is made of, how it compares with a tablet and when the shell type matters.",
+      featured: false,
+      keyTakeaways: [
+        "The three common capsule types are two-piece hard capsules, softgels and liquid-filled hard capsules.",
+        "Gelatin shells come from animal collagen and are not suitable for vegans or vegetarians. Veggie caps are usually made from HPMC or pullulan.",
+        "Capsules can contain fewer binders than tablets, but they still contain fillers and flow agents, so check the Other Ingredients list.",
+        "Delayed-release capsules resist stomach acid, which matters for some probiotics.",
+      ],
+      sections: [
+        {
+          heading: "What are the types of supplement capsules?",
+          paragraphs: [
+            "Supplement capsules are two-piece hard shells, softgels or liquid-filled hard shells, and each type suits different ingredients.",
+          ],
+          bullets: [
+            "Two-piece hard capsules: Two interlocking halves filled with powder or pellets. Common for probiotics, herbal extracts, magnesium glycinate and amino acids.",
+            "Softgels: A single sealed shell for liquid or oil-based nutrients. Common for vitamin D3, omega-3 fish oil, CoQ10 and vitamin E.",
+            "Liquid-filled hard capsules: Two-piece capsules sealed to hold liquids without softgel plasticizers.",
+          ],
+        },
+        {
+          heading: "What does the capsule shell mean on a label?",
+          paragraphs: [
+            "The Other Ingredients list shows what the shell is made of, which matters if you avoid animal products or have allergies.",
+          ],
+          bullets: [
+            "- Gelatin: Made from animal collagen, usually bovine or porcine. It is not suitable for vegans or vegetarians.",
+            "- Veggie caps: Usually made from HPMC (hydroxypropyl methylcellulose), a plant-based cellulose. Some use pullulan, a fermentation-derived polysaccharide. Both are suitable for vegetarians and vegans.",
+          ],
+        },
+        {
+          heading: "How do capsules compare with tablets?",
+          paragraphs: [
+            "Capsules generally contain fewer binders than tablets, but they are not free of additives. Use the table to compare the two formats.",
+          ],
+          table: {
+            headers: [
+              "Feature",
+              "Capsules",
+              "Tablets",
+            ],
+            rows: [
+              [
+                "Binders",
+                "Usually fewer, because powder fills the shell",
+                "Usually more, because powder is compressed",
+              ],
+              [
+                "Coatings",
+                "Shell only, unless the capsule is delayed-release",
+                "Film or enteric coatings are common",
+              ],
+              [
+                "Swallowing",
+                "Smooth shell; often easier for larger doses",
+                "Can be large and harder to swallow",
+              ],
+              [
+                "Opening",
+                "Two-piece capsules can often be opened",
+                "Usually cannot be opened",
+              ],
+              [
+                "Dose capacity",
+                "Lower than tablets for bulky minerals",
+                "Higher than capsules for bulky minerals",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Can you open a supplement capsule?",
+          paragraphs: [
+            "Yes, for most two-piece hard capsules, you can pull the halves apart and mix the powder into a smoothie or applesauce. Do not open delayed-release capsules used for certain probiotics, because the shell protects the live cultures.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Do supplement capsules absorb better than tablets? Not automatically. Capsules often break down faster in the digestive tract than compressed tablets, but absorption depends mainly on the chemical form of the nutrient, such as magnesium glycinate or magnesium oxide.",
+            "What does delayed-release capsule mean on a Supplement Facts label? A delayed-release capsule uses a shell designed to resist stomach acid and open in the small intestine. This is important for live probiotic bacteria, which stomach acid can destroy.",
+            "Are veggie capsules better than gelatin capsules? Neither is better for every product. Veggie caps suit people who avoid animal products, while gelatin capsules are common and dissolve quickly. Check the Other Ingredients list for the shell type.",
+            "Do capsules contain fillers? Often yes. Capsules can contain flow agents such as magnesium stearate and fillers such as rice flour, so check the Other Ingredients list on every product.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Capsule shells differ in what they are made from and how they open in the stomach, so read the Other Ingredients list before you buy. Choose gelatin or veggie caps by your diet, and choose delayed-release shells for products that need to pass the stomach intact. Next, read the tablet guide and the how to read a Supplement Facts label guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check whether the shell is gelatin or veggie HPMC or pullulan.",
+        "Confirm delayed-release shells for probiotics.",
+        "Read the Other Ingredients list for fillers and flow agents.",
+        "Compare the amount per serving with the Daily Value.",
+        "Look for an independent testing seal.",
+      ],
+      amazonPattern: {
+        title: "Capsule supplements on Amazon",
+        description: "Compare the shell type and amount per serving before comparing prices.",
+        searchQuery: "veggie capsules vitamin D3 third party tested",
+        buttonLabel: "Search Veggie Capsules on Amazon",
+      },
+    },
+  {
+      slug: "how-to-read-food-labels-healthy-eating",
+      title: "How to Read Food Labels for Healthy Eating in 7 Steps",
+      shortTitle: "Food Labels",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "To read a food label for healthy eating, check the serving size, the Nutrition Facts panel and the ingredient list, rather than the front-of-package claims. This guide is for shoppers who want a fast routine that takes under 30 seconds per item.",
+      featured: false,
+      keyTakeaways: [
+        "Front-of-package phrases such as \"All Natural\" or \"Lightly Sweetened\" are marketing, so check the back of the package.",
+        "Multiply every number on the label by the number of servings you actually eat.",
+        "Ingredients are listed by weight, so the first three ingredients make up most of the product.",
+        "Use the 5/20 rule to compare two similar products: 5% DV or less for fats, sodium and added sugars, and 20% DV or more for fiber, vitamin D, calcium, iron and potassium.",
+      ],
+      sections: [
+        {
+          heading: "Why do you need to read food labels instead of the front?",
+          paragraphs: [
+            "Front-of-package claims are designed to sell a product and do not show the full nutrition profile. The Nutrition Facts panel and ingredient list on the back are the standardized sources.",
+          ],
+        },
+        {
+          heading: "What should you check first on a food label?",
+          paragraphs: [
+            "Check the serving size first. Ask how much of the food you will actually eat, because the label's numbers apply to one serving. A cereal listing 140 calories for three-quarters of a cup doubles to 280 calories if you pour one and a half cups.",
+          ],
+        },
+        {
+          heading: "How do you use the ingredient list?",
+          paragraphs: [
+            "Ingredients are listed in descending order by weight, so the first three make up most of the product. Sugar, enriched wheat flour, palm oil or high-fructose corn syrup in the top three is a red flag, and whole foods such as whole grain oats, almonds or lentils at the top is a good sign.",
+          ],
+        },
+        {
+          heading: "How do you spot hidden sugars?",
+          paragraphs: [
+            "Manufacturers often use several sugar types so that no single one appears first on the ingredient list. Check the added sugars line on the Nutrition Facts panel, and watch for sugar names ending in \"-ose,\" such as dextrose, maltose and sucrose, as well as syrups, honey, agave and fruit juice concentrates.",
+          ],
+        },
+        {
+          heading: "How do you use the fiber-to-carb ratio?",
+          paragraphs: [
+            "Divide total carbohydrates by dietary fiber for breads, crackers and cereals. A ratio of 5 or lower is a useful target, so a food with 15 g of carbohydrates should have at least 3 g of fiber.",
+          ],
+        },
+        {
+          heading: "What should you watch for in sodium and fat?",
+          paragraphs: [
+            "Canned soups, pasta sauces, frozen meals and deli meats can contain a large share of the daily sodium limit in one serving. Aim for 5% DV or less of sodium per serving, check for 0 g trans fat and avoid partially hydrogenated oils in the ingredient list.",
+          ],
+        },
+        {
+          heading: "How do you use the 5/20 rule to compare two products?",
+          paragraphs: [],
+          bullets: [
+            "Pick the product with 5% DV or less of saturated fat, sodium and added sugars.",
+            "Pick the product with 20% DV or more of fiber, vitamin D, calcium, iron and potassium.",
+            "Compare the two products using the same serving size.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Does \"zero sugar\" mean a food is healthy? Not always. Many sugar-free products rely on artificial sweeteners, sugar alcohols or refined starches to replace the taste and texture of sugar, so check the full Nutrition Facts panel.",
+            "What does \"made with whole grains\" mean on a food label? A product can say \"made with whole grains\" even if most of its flour is refined, as long as it contains some whole grain. Look for \"100% whole grain\" or check that \"whole\" is the first ingredient.",
+            "How long should it take to read a food label? A practiced shopper can check the serving size, the 5/20 values and the first three ingredients in about 30 seconds. Use the same routine on every item to build the habit.",
+            "What is the quickest way to compare two similar foods? Use the 5/20 rule with the same serving size on both labels. It takes less than a minute and highlights the differences that matter most.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Read the serving size, the Nutrition Facts panel and the first three ingredients on every food you compare, and ignore the front-of-package claims. The 5/20 rule gives a fast answer when two products look similar. Next, read the guide to the Nutrition Facts label and the %DV guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the serving size first.",
+        "Read the first three ingredients.",
+        "Check added sugars on the Nutrition Facts panel.",
+        "Calculate the fiber-to-carbohydrate ratio on breads and cereals.",
+        "Use the 5/20 rule to compare two products.",
+      ],
+      amazonPattern: {
+        title: "Low-sodium foods on Amazon",
+        description: "Compare the Nutrition Facts panels before comparing prices.",
+        searchQuery: "low sodium low sugar packaged food",
+        buttonLabel: "Search Low-Sodium Foods on Amazon",
+      },
+    },
+  {
+      slug: "fda-supplement-facts-examples",
+      title: "FDA Supplement Facts Examples: Standard Formatting and Samples",
+      shortTitle: "Label Examples",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "7 min read",
+      updatedAt: "December 2026",
+      summary: "Supplement Facts panels follow FDA rules in Title 21 of the Code of Federal Regulations, section 101.36, so the layout and order of nutrients are predictable. This guide shows three illustrative layouts, for a multivitamin, a botanical product and a proprietary blend, and it lists the elements a supplement bottle must carry outside the panel.",
+      featured: false,
+      keyTakeaways: [
+        "Nutrients with established Daily Values appear above the heavy line and show a %DV.",
+        "Botanicals and other ingredients without an established Daily Value appear below the line and carry a dagger or asterisk footnote.",
+        "A proprietary blend shows the total weight of the blend, and its ingredients are listed in descending order by weight.",
+        "The three examples below are illustrative layouts, not copies of real products.",
+      ],
+      sections: [
+        {
+          heading: "What does a standard multivitamin Supplement Facts panel look like?",
+          paragraphs: [
+            "A standard multivitamin lists nutrients with established Daily Values above the heavy line, with the amount per serving and the %DV. The table shows an illustrative example for a two-capsule serving.",
+            "Other ingredients in this example: hypromellose (vegetable capsule), organic rice flour and magnesium stearate.",
+          ],
+          table: {
+            headers: [
+              "Nutrient",
+              "Amount per serving",
+              "% Daily Value",
+            ],
+            rows: [
+              [
+                "Vitamin A (as beta-carotene)",
+                "900 mcg RAE",
+                "100%",
+              ],
+              [
+                "Vitamin C (as ascorbic acid)",
+                "90 mg",
+                "100%",
+              ],
+              [
+                "Vitamin D (as cholecalciferol)",
+                "20 mcg",
+                "100%",
+              ],
+              [
+                "Vitamin E (as d-alpha tocopherol)",
+                "15 mg",
+                "100%",
+              ],
+              [
+                "Zinc (as zinc citrate)",
+                "15 mg",
+                "100%",
+              ],
+              [
+                "Selenium (as L-selenomethionine)",
+                "55 mcg",
+                "100%",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "What does an herbal supplement Supplement Facts panel look like?",
+          paragraphs: [
+            "Botanical extracts do not have an official Daily Value, so they appear below the heavy line with no %DV and carry a footnote. The table shows an illustrative one-tablet serving.",
+            "Footnote: * Daily Value not established. Other ingredients in this example: microcrystalline cellulose, croscarmellose sodium and silicon dioxide.",
+          ],
+          table: {
+            headers: [
+              "Ingredient",
+              "Amount per serving",
+              "% Daily Value",
+            ],
+            rows: [
+              [
+                "Ashwagandha root extract (Withania somnifera), standardized to 5% withanolides",
+                "600 mg",
+                "*",
+              ],
+              [
+                "Black pepper fruit extract (Piper nigrum)",
+                "5 mg",
+                "*",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "What does a proprietary blend look like on a Supplement Facts panel?",
+          paragraphs: [
+            "A proprietary blend shows the total weight of the blend, and its individual ingredients are listed underneath in descending order by weight. The table shows an illustrative one-scoop product.",
+            "Footnotes: Percent Daily Values are based on a 2,000-calorie diet. Daily Value not established.",
+          ],
+          table: {
+            headers: [
+              "Ingredient",
+              "Amount per serving",
+              "% Daily Value",
+            ],
+            rows: [
+              [
+                "Calories",
+                "35",
+                "Not applicable",
+              ],
+              [
+                "Total carbohydrate",
+                "7 g",
+                "3%",
+              ],
+              [
+                "Dietary fiber",
+                "2 g",
+                "7%",
+              ],
+              [
+                "Organic supergreens blend",
+                "5,000 mg",
+                "",
+              ],
+              [
+                "Organic spirulina, organic chlorella, organic barley grass, organic kale leaf, spinach leaf",
+                "Listed in descending order by weight",
+                "",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "What must appear on a supplement bottle outside the panel?",
+          paragraphs: [
+            "An FDA-compliant supplement bottle must carry several elements beyond the Supplement Facts panel.",
+          ],
+          bullets: [
+            "- Statement of identity: the product is identified as a dietary supplement, such as \"Herbal Supplement.\"",
+            "- Net quantity of contents: the count or weight, such as \"60 Capsules\" or \"Net Wt. 10.5 oz.\"",
+            "- Manufacturer or distributor information: name, city, state and ZIP code, plus a domestic address or phone number for adverse event reporting.",
+            "- FDA disclaimer: required if the label makes structure or function claims, such as \"supports immune health.\" The standard wording is: \"These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\"",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Does an FDA example label mean a product is FDA approved? No. The FDA does not approve dietary supplements for safety or effectiveness before sale. The examples show label layout, not approval.",
+            "Are the three examples required formats? No. The regulation sets required elements and their order, but manufacturers can choose a layout that meets those rules. The examples here illustrate the common arrangements.",
+            "What is a proprietary blend on a Supplement Facts panel? A proprietary blend is a group of ingredients listed under one total weight. The label lists the ingredients by weight, but it does not have to show the individual amount of each ingredient.",
+            "Where can I read the official rules for Supplement Facts labels? Read Title 21 of the Code of Federal Regulations, section 101.36, on the U.S. government's eCFR website, and the FDA's labeling guidance for dietary supplements.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "A compliant Supplement Facts panel separates nutrients with a Daily Value from ingredients without one, and it places a footnote where a dagger or asterisk applies. Use the layouts above to check a label's structure, and check the bottle for the mandatory elements outside the panel. Next, read the how to read a Supplement Facts label guide and the guide to the dagger symbol.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the order: Daily Value nutrients above the line.",
+        "Check for a dagger or asterisk footnote below the line.",
+        "Check the proprietary blend total weight.",
+        "Look for the statement of identity and net quantity.",
+        "Look for the manufacturer name and address.",
+      ],
+      amazonPattern: {
+        title: "Supplements with full labels on Amazon",
+        description: "Check the Supplement Facts panel layout before comparing prices.",
+        searchQuery: "supplement facts full label third party tested",
+        buttonLabel: "Search Tested Supplements on Amazon",
+      },
+    },
+  {
+      slug: "10-different-food-labels-explained",
+      title: "10 Different Food Labels Explained: What Every Claim Really Means",
+      shortTitle: "10 Food Labels",
+      category: "label-literacy",
+      categoryLabel: "Label Literacy",
+      readTime: "8 min read",
+      updatedAt: "December 2026",
+      summary: "Some food labels, such as USDA Organic, gluten-free and low sodium, have legal definitions, while others, such as \"natural,\" are largely unregulated marketing. This guide explains 10 common food labels and what each one guarantees, so you can shop with confidence.",
+      featured: false,
+      keyTakeaways: [
+        "USDA Organic requires at least 95% organic ingredients for the \"Organic\" label, and 100% for \"100% Organic.\"",
+        "Gluten-free means less than 20 parts per million of gluten under FDA rules.",
+        "\"Natural\" has no strict FDA definition beyond the absence of added color, artificial flavors and synthetic substances.",
+        "Low sodium means 140 mg or less per serving, and low-fat means 3 g of fat or less per serving.",
+      ],
+      sections: [
+        {
+          heading: "What does USDA Organic mean?",
+          paragraphs: [
+            "USDA Organic means the product was produced without most synthetic pesticides, synthetic fertilizers, bioengineering and ionizing radiation. Livestock must have outdoor access and eat organic feed without antibiotics or growth hormones. \"100% Organic\" means every ingredient is organic, and \"Organic\" requires at least 95% organic ingredients.",
+          ],
+        },
+        {
+          heading: "What does Non-GMO Project Verified mean?",
+          paragraphs: [
+            "Non-GMO Project Verified is a third-party verification that the product was produced without genetically modified organisms. A USDA Organic product is non-GMO by rule, but a Non-GMO Project product is not necessarily organic, because synthetic pesticides may still be used.",
+          ],
+        },
+        {
+          heading: "What does certified gluten-free mean?",
+          paragraphs: [
+            "Under FDA rules, a food labeled \"gluten-free\" must contain less than 20 parts per million of gluten. Some third-party certifications, such as the Gluten-Free Certification Organization, use a stricter limit of 10 parts per million.",
+          ],
+        },
+        {
+          heading: "What does \"natural\" mean on a food label?",
+          paragraphs: [
+            "The FDA has no strict legal definition for \"natural\" on food, beyond meaning the food has no added color, artificial flavors or synthetic substances. The term does not regulate farming methods, pesticides or antibiotics.",
+          ],
+        },
+        {
+          heading: "What do cage-free, free-range and pasture-raised mean for eggs?",
+          paragraphs: [],
+          bullets: [
+            "- Cage-free: Hens are not kept in battery cages, but they may still live packed inside a barn with no outdoor access.",
+            "- Free-range: Hens have some access to the outdoors, though the amount of space and time outside can vary.",
+            "- Pasture-raised: Hens forage outdoors. Third-party standards such as Certified Humane set a minimum of 108 square feet of outdoor space per bird, but this is not a USDA rule.",
+          ],
+        },
+        {
+          heading: "What do grass-fed and grass-finished mean for beef?",
+          paragraphs: [
+            "Grass-fed claims for beef are voluntary and require a grass and forage diet, so check for the USDA claim or a third-party certification. A label without certification does not show how the animal was finished, so look for the specific claim and its verification.",
+          ],
+        },
+        {
+          heading: "What does \"no added sugars\" mean?",
+          paragraphs: [
+            "\"No added sugars\" means no sugar or sugar-containing ingredients, such as honey or maple syrup, were added during processing. The product can still contain naturally occurring sugars, such as the sugar in 100% orange juice or dried dates.",
+          ],
+        },
+        {
+          heading: "What do low sodium and reduced sodium mean?",
+          paragraphs: [],
+          bullets: [
+            "- Low sodium: 140 mg or less of sodium per serving.",
+            "- Reduced sodium: At least 25% less sodium than the brand's regular version. Reduced-sodium soy sauce can still be very high in sodium.",
+          ],
+        },
+        {
+          heading: "What do fat-free and low-fat mean?",
+          paragraphs: [
+            "Check the added sugars line on low-fat yogurts, dressings and snacks, because manufacturers often add sugar to replace the taste lost with fat.",
+          ],
+          bullets: [
+            "- Fat-free: Less than 0.5 g of fat per serving.",
+            "- Low-fat: 3 g of fat or less per serving.",
+          ],
+        },
+        {
+          heading: "What does the Heart-Check mark mean?",
+          paragraphs: [
+            "The American Heart Association Heart-Check mark means the product meets its criteria for saturated fat, trans fat, sodium and beneficial nutrients such as fiber or vitamins. It is a shortcut for choosing cereals, oils and whole grains, but it does not replace reading the Nutrition Facts panel.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Which food labels are strictly regulated by the government? Labels such as USDA Organic, gluten-free, low sodium, fat-free and no added sugars have legal definitions enforced by the USDA or the FDA. Terms such as \"natural\" and \"superfood\" are largely unregulated.",
+            "Does \"Made in the USA\" mean every ingredient is from the United States? Not necessarily. The FTC standard for \"Made in USA\" requires that the product be all or virtually all made in the United States, but some ingredients may still be imported under other labeling rules, so check the product's full claim.",
+            "Is a Non-GMO label the same as organic? No. A Non-GMO Project label means the product was produced without genetically modified organisms. USDA Organic also covers pesticides, fertilizers and animal practices, so the two labels answer different questions.",
+            "Do food labels show the full nutrition profile? No. Front-of-package claims highlight one feature, so use the Nutrition Facts panel and the ingredient list to check the full profile. See the guide to food labels for healthy eating.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Food labels differ in how strictly they are regulated, so check the legal definition or the third-party standard behind each claim. Use the Nutrition Facts panel to confirm nutrient amounts, whatever the front says. Next, read the guide to the Nutrition Facts label and the %DV guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check whether the claim has a legal definition or third-party standard.",
+        "Read the Nutrition Facts panel for the actual nutrient amounts.",
+        "Check the sodium amount for low-sodium claims.",
+        "Check the added sugars line on low-fat products.",
+        "Look for a certification seal and its standard.",
+      ],
+      amazonPattern: {
+        title: "Certified organic foods on Amazon",
+        description: "Check the certification seal and the claim before comparing prices.",
+        searchQuery: "USDA organic certified food",
+        buttonLabel: "Search Organic Foods on Amazon",
+      },
+    },
+  {
+      slug: "vitamin-and-mineral-supplements-what-to-know",
+      title: "Vitamin and Mineral Supplements: What to Know Before You Buy",
+      shortTitle: "Supplements: What to Know",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "8 min read",
+      updatedAt: "December 2026",
+      summary: "Vitamin and mineral supplements help when a diagnosed deficiency, a higher need or poor absorption is present, and they are not a substitute for food for most healthy adults. This guide is for adults deciding whether to take a supplement, and it explains when they help, when they can cause harm and how to read the label.",
+      featured: false,
+      keyTakeaways: [
+        "Vitamins are organic compounds your body needs in small amounts for metabolism, energy and cell repair.",
+        "Food usually delivers nutrients with fiber and other compounds that supplements lack. Folic acid is the main exception, because it is absorbed more readily from supplements and fortified foods.",
+        "Groups who may need supplements include pregnant or breastfeeding people, older adults, vegans and people with malabsorption conditions.",
+        "High doses can cause toxicity, mask a deficiency or interact with medicines, so check the % Daily Value on the label before you buy.",
+      ],
+      sections: [
+        {
+          heading: "What are vitamin and mineral supplements for?",
+          paragraphs: [
+            "Vitamin and mineral supplements are for filling a confirmed gap, meeting a temporarily higher need or treating poor absorption. They are not drugs and do not cure common conditions, so most healthy adults with a varied diet do not need high-dose single nutrients.",
+            "Taking a standard multivitamin is generally low risk and can cover minor gaps in a restricted diet. Single nutrients at high doses are usually appropriate only for a diagnosed deficiency, pregnancy or a condition that impairs absorption, such as Crohn's disease or celiac disease.",
+          ],
+        },
+        {
+          heading: "Why is whole food better than supplement pills?",
+          paragraphs: [
+            "Nutrients from food come packaged with fiber, minerals and plant compounds that work together, and research suggests that food-based vitamins perform better in the body than isolated pills. Folic acid is the main exception, because the synthetic form in supplements and fortified foods is absorbed more readily than natural folate.",
+          ],
+        },
+        {
+          heading: "Who may need a supplement?",
+          paragraphs: [
+            "These groups may benefit from targeted supplementation, based on need and a clinician's advice:",
+          ],
+          bullets: [
+            "- Pregnant or breastfeeding people: Folic acid, iron and iodine are common needs.",
+            "- Older adults: Reduced appetite, limited sun exposure or chronic illness can lower intake.",
+            "- Vegans and strict vegetarians: Vitamin B12, iron, calcium, vitamin D, iodine, zinc and omega-3 fatty acids can be low.",
+            "- People with restrictive diets: Food allergies, ARFID or very limited diets can lead to gaps.",
+            "- People with heavy menstrual periods: Iron loss can cause deficiency.",
+            "- People with malabsorption conditions: Celiac disease, Crohn's disease, cystic fibrosis, chronic pancreatitis and persistent diarrhea can reduce absorption.",
+            "- People on long-term, very low-calorie diets: Calorie restriction can lower intake of several nutrients.",
+            "- People who smoke, drink heavily or use illicit drugs: These habits can impair absorption and increase depletion.",
+          ],
+        },
+        {
+          heading: "Do vitamin pills cure colds, fatigue or aging?",
+          paragraphs: [
+            "No. Large clinical studies have shown little benefit from megadoses of isolated vitamins for preventing or curing major illnesses.",
+          ],
+          bullets: [
+            "- Colds and heart disease: Megadoses of vitamin C do not cure the common cold, and high-dose vitamin E has not been shown to prevent heart disease.",
+            "- Stress and fatigue: Persistent tiredness is more often linked to sleep, stress, depression or a medical issue than to a vitamin gap. Talk to a doctor before buying high-dose energy blends.",
+            "- Aging, libido and fertility: No solid evidence shows that large doses of any vitamin slow or reverse aging, and single nutrients do not reliably restore libido or treat infertility.",
+          ],
+        },
+        {
+          heading: "Can vitamin supplements prevent or treat cancer?",
+          paragraphs: [
+            "No vitamin or mineral supplement has been proven to treat or cure cancer, and several high-dose products carry risk.",
+          ],
+          bullets: [
+            "- Beta-carotene: High-dose supplements did not prevent cancer and were linked to an increased risk of lung cancer in smokers.",
+            "- Vitamin E and selenium: Trials found that high-dose vitamin E, vitamin C or selenium did not reduce prostate, breast or lung cancer risk, and high-dose vitamin E may worsen outcomes for some cancers.",
+            "- Cancer treatment: High-dose antioxidants may interfere with chemotherapy and radiation, so check with your oncology team before taking them.",
+          ],
+        },
+        {
+          heading: "When do supplements become dangerous?",
+          paragraphs: [
+            "Supplements can deliver amounts that are hard to reach through food, and high doses can cause harm or interact with medicines. The table shows the main risks by nutrient.",
+            "Before you buy any bottle, check the % Daily Value column and the serving size. See the FDA Supplement Facts examples guide to spot very high amounts quickly.",
+          ],
+          table: {
+            headers: [
+              "Nutrient or category",
+              "Type",
+              "Risks of excessive doses",
+            ],
+            rows: [
+              [
+                "Vitamins A, D, E, K",
+                "Fat-soluble, stored in the body",
+                "Accumulate and can become toxic; high-dose vitamin A is linked to birth defects and liver, bone and nervous system problems",
+              ],
+              [
+                "Vitamin B6",
+                "Water-soluble",
+                "Long-term high doses are linked to nerve damage",
+              ],
+              [
+                "Folate (vitamin B9)",
+                "Water-soluble",
+                "Excess can mask a vitamin B12 deficiency",
+              ],
+              [
+                "Vitamin C above 1,000 mg",
+                "Water-soluble",
+                "Diarrhea, nausea, cramps, kidney stones and false results on some glucose tests",
+              ],
+              [
+                "Vitamin E (high dose)",
+                "Fat-soluble",
+                "Linked in some analyses to slightly higher all-cause mortality",
+              ],
+              [
+                "Zinc, selenium",
+                "Trace minerals",
+                "Can reach harmful levels at a few times the recommended amount",
+              ],
+              [
+                "Iron",
+                "Mineral",
+                "Stomach upset and dark stools at small excesses; severe toxicity can be life-threatening",
+              ],
+              [
+                "Fluoride",
+                "Mineral",
+                "Excess in childhood can stain and weaken teeth",
+              ],
+              [
+                "Fish oil at very high doses",
+                "Fatty acids",
+                "Can reduce blood clotting",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How should you take a supplement safely?",
+          paragraphs: [
+            "Treat a supplement as a short-term, guided measure rather than a permanent substitute for food. For most healthy adults, aim for about 100% of the Daily Value rather than megadoses.",
+          ],
+          bullets: [
+            "Talk to a doctor or registered dietitian before starting high-dose or single-nutrient supplements, especially if you are pregnant, have a chronic condition or take prescription medicines.",
+            "If you need general coverage, choose a standard multivitamin near the recommended daily amounts, rather than stacking several single-nutrient bottles.",
+            "Tell your care team about every supplement, including vitamins, minerals and herbal products, at medical and dental visits, because they can interact with drugs and affect lab results.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Is it safe to take a daily multivitamin if I eat well? For most healthy adults, a standard multivitamin near 100% DV poses minimal risk, but it is generally unnecessary if you already eat a varied diet.",
+            "Why does my Supplement Facts label show 500% or 1,000% DV? Brands sometimes include far more than the daily amount, even when the extra provides no proven benefit. For some nutrients, such as vitamin B6, vitamin A or iron, high percentages can increase risk.",
+            "Can vitamins replace vegetables or fix chronic fatigue? No. Pills lack the fiber and plant compounds found in produce, and persistent fatigue is usually caused by sleep, stress or an underlying medical factor rather than a simple vitamin gap.",
+            "Should I tell my doctor about over-the-counter vitamins? Yes. Routine vitamins and minerals can interact with prescription drugs or change the results of some blood tests, such as high-dose vitamin C affecting certain glucose readings.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Supplements help when they fill a confirmed gap, but food should supply most of your nutrients, and high doses can cause harm. Read the label, check the % Daily Value and the upper limit, and tell your clinician about every product you take. Next, read the vitamin supplements list and the how to choose a multivitamin guide.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Check the % Daily Value and upper limit for each nutrient.",
+        "Count total amounts across all your supplements.",
+        "Avoid megadoses of fat-soluble vitamins.",
+        "Look for an independent testing seal.",
+        "Tell your clinician about every product you take.",
+      ],
+      amazonPattern: {
+        title: "Multivitamins on Amazon",
+        description: "Compare the % Daily Value per serving before comparing prices.",
+        searchQuery: "multivitamin third party tested",
+        buttonLabel: "Search Multivitamins on Amazon",
+      },
+    },
+  {
+      slug: "vitamins-and-minerals-functions-food-sources",
+      title: "Vitamins and Minerals: Functions, Food Sources and Deficiency Risks",
+      shortTitle: "Vitamins & Minerals",
+      category: "daily-foundations",
+      categoryLabel: "Daily Foundations",
+      readTime: "8 min read",
+      updatedAt: "December 2026",
+      summary: "Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It adapts Australian public health guidance and adds US reference values where they differ.",
+      featured: false,
+      keyTakeaways: [
+        "There are 13 vitamins, and 8 of them are B vitamins.",
+        "Vitamins and minerals do not provide energy, but they make it possible to release energy from carbohydrates, protein and fat.",
+        "Fat-soluble vitamins A, D, E and K can build up in the body and cause toxicity at high doses, while vitamin C and most B vitamins are stored only briefly.",
+        "A varied diet built around fruit, vegetables, whole grains, lean protein and dairy or fortified alternatives covers most needs.",
+      ],
+      sections: [
+        {
+          heading: "What are vitamins and minerals?",
+          paragraphs: [
+            "Vitamins and minerals are micronutrients. Your body needs them in small amounts for metabolic processes, but they do not supply calories. Vitamins are organic compounds, while minerals are inorganic elements such as calcium and iron.",
+          ],
+        },
+        {
+          heading: "What do the vitamins do and where are they found?",
+          paragraphs: [
+            "Each vitamin has a separate job, and the table shows the main role and food sources for each group.",
+            "Two points matter most for the B vitamins. Vitamin B12 and folate are stored in the liver, while most other B vitamins are not stored, so they must come from food regularly. A poor diet for a few months can lead to a B-group deficiency.",
+          ],
+          table: {
+            headers: [
+              "Vitamin",
+              "Main role",
+              "Main food sources",
+            ],
+            rows: [
+              [
+                "A",
+                "Vision, immune function, skin health, growth and reproduction",
+                "Orange and yellow vegetables and fruit, leafy greens, liver, eggs, fortified milk",
+              ],
+              [
+                "B group (8 vitamins)",
+                "Energy release from food and making new cells and DNA",
+                "Lean meat, fish, whole grains, legumes, fruit and vegetables",
+              ],
+              [
+                "C",
+                "Collagen formation, antioxidant activity, iron absorption from plant foods",
+                "Citrus fruit, berries, tomatoes, green vegetables, potatoes",
+              ],
+              [
+                "D",
+                "Bone strength and muscle function",
+                "Sunlight on the skin, fatty fish, eggs, fortified milk and margarine",
+              ],
+              [
+                "E",
+                "Antioxidant protection of cell membranes",
+                "Nuts, seeds, vegetable oils, leafy greens",
+              ],
+              [
+                "K",
+                "Blood clotting and bone health",
+                "Leafy greens, avocado, kiwi fruit, some vegetable oils",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "What happens if vitamin C is low?",
+          paragraphs: [
+            "A severe lack of vitamin C causes scurvy, which is uncommon but still occurs. Adults need about 45 mg per day according to Australian guidance, and US adults need 75 mg for women and 90 mg for men. Heat destroys some vitamin C, so raw fruit and vegetables are the best sources.",
+            "Risk factors include:",
+            "Early symptoms include fatigue, loss of appetite, nausea, diarrhea, joint and muscle pain and small pinpoint bleeds around hair follicles. Anyone with these symptoms, or who is at risk, should see a doctor.",
+          ],
+          bullets: [
+            "- a diet of mostly unhealthy foods",
+            "- crash dieting, especially diets that exclude whole food groups",
+            "- malnutrition or very strict allergy diets",
+            "- smoking, which increases the body's need for vitamin C",
+          ],
+        },
+        {
+          heading: "Why does vitamin D depend on sunlight?",
+          paragraphs: [
+            "Your skin makes vitamin D when ultraviolet light from the sun hits it, and this is the main natural source. Only about 5 to 10% of vitamin D comes from food, according to the Australian guidance on which this article is based. Sun exposure carries a risk of skin cancer, so use daily sun protection when the UV index is 3 or higher.",
+            "Vitamin D deficiency in childhood can cause rickets, and low vitamin D in adults can reduce bone density and raise the risk of fractures. If you are concerned about your vitamin D level, ask your doctor for a blood test rather than guessing a dose.",
+          ],
+        },
+        {
+          heading: "Which minerals matter most?",
+          paragraphs: [
+            "Minerals are grouped into major minerals, which the body needs in larger amounts, and trace minerals, which it needs in smaller amounts. The table lists the key minerals in this guide.",
+          ],
+          table: {
+            headers: [
+              "Mineral",
+              "Main role",
+              "Main food sources",
+            ],
+            rows: [
+              [
+                "Calcium",
+                "Bones and teeth, muscle and heart function, blood clotting, nerve signals",
+                "Milk, yogurt, cheese, fortified soy milk and tofu, bok choy, kale",
+              ],
+              [
+                "Iodine",
+                "Thyroid hormones that control metabolism and support growth",
+                "Dairy, seafood, seaweed, eggs, iodized salt",
+              ],
+              [
+                "Iron",
+                "Oxygen transport in blood, energy release and immune function",
+                "Red meat, offal, fish, poultry, legumes, eggs, fortified cereals",
+              ],
+              [
+                "Zinc",
+                "Growth, development and immune function",
+                "Red meat, shellfish, poultry, dairy, whole grains, fortified cereals",
+              ],
+              [
+                "Magnesium",
+                "Bone health, glucose use for energy, blood pressure and lung function",
+                "Nuts, legumes, dark green vegetables, seafood, whole grains, cocoa",
+              ],
+              [
+                "Potassium",
+                "Nerve, muscle and heart function, and helps lower blood pressure",
+                "Bananas, apricots, mushrooms, spinach, nuts and seeds",
+              ],
+              [
+                "Sodium",
+                "Maintains blood volume and fluid balance",
+                "Salt, and naturally in grains, meat and dairy; highest in processed foods",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "How much sodium is too much?",
+          paragraphs: [
+            "Your body needs only a small amount of sodium. Australian guidance notes that many people eat almost twice the amount they need, and high sodium intake is linked to high blood pressure. Most sodium comes from salt added to processed foods rather than from the salt shaker, so check the Nutrition Facts panel on packaged foods.",
+          ],
+        },
+        {
+          heading: "Who is most at risk of a deficiency?",
+          paragraphs: [
+            "Some groups have higher needs or lower intake, so they are more likely to need targeted supplementation.",
+            "Vitamin deficiencies take weeks or months to affect health, so a single poor week is unlikely to cause harm if your usual diet is varied.",
+          ],
+          bullets: [
+            "- Pregnant and breastfeeding people, who often need folate and iron",
+            "- People who smoke, drink heavily or use illegal drugs",
+            "- Crash dieters and people on very strict diets",
+            "- Older adults, especially those who are disabled or chronically ill",
+            "- Vegetarians and vegans, who may need vitamin B12, iron, calcium, vitamin D, iodine and zinc",
+            "- People with heavy periods, who are at higher risk of iron deficiency",
+            "- People with food allergies or malabsorption conditions such as coeliac disease or cystic fibrosis",
+          ],
+        },
+        {
+          heading: "Should you take a supplement?",
+          paragraphs: [
+            "Supplements are a short-term measure that should be advised by a doctor or dietitian. Folate is the classic example, because a supplement is recommended for women who are pregnant or planning a pregnancy. Fat-soluble vitamins A, D, E and K can accumulate, so do not take high doses without advice.",
+          ],
+        },
+        {
+          heading: "Frequently asked questions",
+          paragraphs: [],
+          bullets: [
+            "Are vitamins and minerals the same thing? No. Vitamins are organic compounds, such as vitamin C and the B vitamins, while minerals are elements, such as calcium, iron and zinc. Both are micronutrients that the body needs in small amounts.",
+            "Which vitamins can cause toxicity? Vitamins A, D, E and K are fat-soluble, so they are stored in the liver and body fat and can reach toxic levels at high doses. Vitamin C and the B vitamins are water-soluble and are stored only briefly, so excess is usually excreted.",
+            "Do I need supplements if I eat well? Most healthy adults with a varied diet do not need a daily supplement. Supplements are most useful for a confirmed deficiency, pregnancy planning or a condition that affects absorption.",
+            "How much vitamin C do adults need? Australian guidance gives about 45 mg per day for adults. US reference values are 75 mg per day for women and 90 mg per day for men, so use the US figures for US labels.",
+          ],
+        },
+        {
+          heading: "Conclusion and next steps",
+          paragraphs: [
+            "Vitamins and minerals keep your body's metabolism, bones, blood and immune system working, and most adults get them from a varied diet of minimally processed foods. Use the tables to match each nutrient to its food sources, and ask a clinician before taking a supplement for a specific gap. Next, read the guide to all 13 essential vitamins, the essential minerals guide and the guide to vitamin and mineral supplements.",
+          ],
+        },
+      ],
+      labelChecklist: [
+        "Match each nutrient to its food sources before buying a supplement.",
+        "Use US reference values, not Australian ones, on US labels.",
+        "Check upper limits for fat-soluble vitamins.",
+        "Look for an independent testing seal.",
+        "Ask a clinician before taking a supplement for a specific gap.",
+      ],
+      amazonPattern: {
+        title: "Vitamin and mineral supplements on Amazon",
+        description: "Compare each nutrient's amount per serving against the US Daily Value.",
+        searchQuery: "vitamin D3 magnesium third party tested",
+        buttonLabel: "Search Vitamin Supplements on Amazon",
+      },
+    },
 ];
 
 export function getGuideBySlug(slug: string): Guide | undefined {

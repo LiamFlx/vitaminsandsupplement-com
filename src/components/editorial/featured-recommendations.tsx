@@ -67,7 +67,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     stars: "★★★★★",
     reviewsText: "4.8 · 37.4K reviews",
     why: "Popular age-specific formula with strong consumer trust and high monthly sales volume.",
-    badges: [{ label: "USP Verified*", variant: "tested" }],
+    badges: [{ label: "USP Verified", variant: "tested" }],
     searchQuery: "Centrum Silver Women's Multivitamin 50+ 200 Tablets",
   },
   {
@@ -334,7 +334,7 @@ export function FeaturedRecommendations() {
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-1.5">
-                    <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
+                    <span className="text-sm tracking-tight text-amber-700" aria-hidden="true">
                       {item.stars}
                     </span>
                     <span className="text-xs text-neutral-500 num">{item.reviewsText}</span>

@@ -21,7 +21,7 @@ export function AmazonPatternButton({
 
   const variantStyles =
     variant === "primary"
-      ? "bg-primary-600 text-white shadow-xs hover:bg-primary-700"
+      ? "bg-primary-700 text-white shadow-xs hover:bg-primary-800"
       : "border border-primary-600 bg-surface text-primary-700 hover:bg-primary-50";
 
   return (

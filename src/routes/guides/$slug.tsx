@@ -23,7 +23,7 @@ function GuideDetailPage() {
           </p>
           <Link
             to="/guides"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
           >
             <ArrowLeft className="size-4" />
             Back to all guides

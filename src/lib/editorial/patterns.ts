@@ -250,7 +250,7 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     explanation:
       "Because your priority is evening calm and a sensitive stomach, a pure bisglycinate chelate avoids the osmotic water-drawing effect of citrate or oxide.",
     formToLookFor: "Magnesium (as magnesium bisglycinate), unbuffered",
-    doseNote: "Start around 100–200 mg elemental magnesium 1–2 hours before bed.",
+    doseNote: "Start around 100–200 mg elemental magnesium 1–2 hours before bed. Check with a clinician first if you have kidney disease or take medication.",
     guideSlug: "glycinate-vs-citrate-vs-threonate",
     searchQuery: "magnesium glycinate unbuffered third party tested",
   },

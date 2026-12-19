@@ -34,7 +34,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="hidden shrink-0 items-center gap-4 text-emerald-200 sm:flex">
             <span>Direct Amazon links</span>
             <span>•</span>
-            <span>100% Verified Brands</span>
+            <span>Independent label guidance</span>
           </div>
         </div>
       </div>

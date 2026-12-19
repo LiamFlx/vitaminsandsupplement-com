@@ -246,7 +246,7 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
         </div>
 
         <div className="mt-2.5 flex items-center gap-1.5 text-xs">
-          <span className="text-sm tracking-tight text-amber-500" aria-hidden="true">
+          <span className="text-sm tracking-tight text-amber-700" aria-hidden="true">
             {stars(p.rating)}
           </span>
           <span className="font-semibold text-neutral-800 num">{p.rating.toFixed(1)}</span>
