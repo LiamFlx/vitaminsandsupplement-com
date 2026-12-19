@@ -35,7 +35,7 @@ function GuidesIndexPage() {
                 aria-pressed={selectedCategory === "all"}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   selectedCategory === "all"
-                    ? "bg-primary-600 text-white"
+                    ? "bg-primary-700 text-white"
                     : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
                 }`}
               >
@@ -49,7 +49,7 @@ function GuidesIndexPage() {
                   aria-pressed={selectedCategory === cat.id}
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     selectedCategory === cat.id
-                      ? "bg-primary-600 text-white"
+                      ? "bg-primary-700 text-white"
                       : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
                   }`}
                 >

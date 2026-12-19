@@ -245,7 +245,7 @@ export function HomeHero() {
 
           {/* Seal */}
           <div
-            className="absolute flex flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#9aae95] to-[#7d9679] text-center text-[#f6f7f2] shadow-xl"
+            className="absolute flex flex-col items-center justify-center rounded-full bg-gradient-to-b from-[#6b8564] to-[#4f6a4d] text-center text-[#f6f7f2] shadow-xl"
             style={at(986, 550, 146, 146)}
           >
             <span className="absolute rounded-full border border-white/35" style={{ inset: "6%" }} aria-hidden="true" />
