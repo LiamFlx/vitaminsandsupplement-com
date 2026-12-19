@@ -17,7 +17,7 @@ export const Route = createFileRoute("/team")({
   component: TeamPage,
 });
 
-const CONTACT_EMAIL = "info@alephtt.com";
+const CONTACT_EMAIL = "editorial@vitaminsandsupplement.com";
 
 interface Member {
   name: string;
@@ -33,7 +33,7 @@ const TEAM: Member[] = [
   {
     name: "Adam Green",
     role: "Content Manager",
-    bio: "Adam Green leads content strategy, editorial planning and publishing standards at BestSuperintelligent.com. His goal is to make complex intelligent software easier to evaluate.",
+    bio: "Adam Green leads content strategy, editorial planning and publishing standards at VitaminsandSupplement.com. His goal is to make supplement and food labels easier to read and evaluate.",
     focus: "Content strategy, research guides, editorial quality, publishing standards",
     photo: "/images/team/adam-green.webp",
     photoAlt: "Portrait of Adam Green, wearing round tortoiseshell glasses",
@@ -45,7 +45,7 @@ const TEAM: Member[] = [
   {
     name: "Tal Slavin",
     role: "Writer & Editor",
-    bio: "Tal Slavin writes and edits for BestSuperintelligent.com. He covers artificial intelligence, emerging software models and the market developments shaping intelligent software.",
+    bio: "Tal Slavin writes and edits for VitaminsandSupplement.com and the network's other sites. He covers vitamin and mineral basics, label literacy and how to shop for supplements.",
     focus: "Writing, editing, emerging technology coverage",
     photo: "/images/team/tal-slavin.webp",
     photoAlt: "Portrait of Tal Slavin, with short hair and a beard",
@@ -58,7 +58,7 @@ const TEAM: Member[] = [
   {
     name: "Lori Adam",
     role: "Digital Operations",
-    bio: "Lori Adam supports digital operations and research execution across the network's sites. She is based in Tel Aviv–Yafo, Israel.",
+    bio: "Lori Adam supports digital operations and research execution across VitaminsandSupplement.com and the network's other sites. She is based in Tel Aviv–Yafo, Israel.",
     focus: "Digital operations, research execution, site upkeep",
     photo: "/images/team/lori-adam.webp",
     photoAlt: "Portrait of Lori Adam, smiling, with a straight bob and round glasses, in a dark blazer",
