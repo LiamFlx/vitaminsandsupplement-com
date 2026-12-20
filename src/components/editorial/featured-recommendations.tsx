@@ -266,7 +266,7 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
 export function FeaturedRecommendations() {
   const spot = useSpotlight();
   return (
-    <section id="recommendations" className="border-t border-neutral-200 bg-white py-14">
+    <section id="recommendations" className="border-t border-neutral-200 bg-white py-20 lg:py-28">
       <div className="editorial-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>

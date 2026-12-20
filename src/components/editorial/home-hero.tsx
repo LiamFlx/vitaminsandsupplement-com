@@ -112,7 +112,7 @@ function FactsPanel() {
   const line = "flex justify-between gap-2 border-b border-[#c9c9c4] py-[3px]";
   return (
     <div
-      className="absolute rounded-xl bg-white text-[#1d1d1b] shadow-[0_14px_34px_-16px_rgba(40,45,35,0.28)]"
+      className="animate-drift absolute rounded-xl bg-white text-[#1d1d1b] shadow-[0_14px_34px_-16px_rgba(40,45,35,0.28)]"
       style={{ ...at(1024, 345, 216, 207), padding: cq(13) }}
     >
       <p className="font-bold tracking-[0.04em] uppercase" style={{ fontSize: cq(12.5) }}>
@@ -194,8 +194,16 @@ export function HomeHero() {
         <div className="@container relative mx-auto w-full max-w-[1280px]" style={{ aspectRatio: `${W} / ${H}` }}>
           <EucalyptusSprigs />
 
+          <span
+            className="animate-fade-up absolute inline-flex items-center gap-2 rounded-full border border-[#d6d3c9] bg-white/80 font-semibold tracking-[0.12em] whitespace-nowrap text-[#2e4b38] uppercase shadow-sm backdrop-blur"
+            style={{ ...at(48, 136, 288, 36), fontSize: cq(11.5), paddingLeft: cq(14), paddingRight: cq(14) }}
+          >
+            <span className="size-2 rounded-full bg-[#5b7659]" aria-hidden="true" />
+            Independent label guidance
+          </span>
+
           <h1
-            className="absolute font-serif font-normal whitespace-nowrap text-[#1d2a21]"
+            className="animate-fade-up absolute font-serif font-normal whitespace-nowrap text-[#1d2a21]"
             style={{ ...at(48, 196, 600, 170), fontSize: cq(64), lineHeight: 1.25, letterSpacing: "-0.02em" }}
           >
             Know what’s inside
@@ -204,8 +212,8 @@ export function HomeHero() {
           </h1>
 
           <p
-            className="absolute text-[#2f3d33]"
-            style={{ ...at(48, 377, 560, 80), fontSize: cq(19.5), lineHeight: 1.9 }}
+            className="animate-fade-up absolute text-[#2f3d33]"
+            style={{ ...at(48, 377, 560, 80), fontSize: cq(19.5), lineHeight: 1.9, animationDelay: "120ms" }}
           >
             Clear label explanations. Independent quality seals.
             <br />
@@ -234,7 +242,8 @@ export function HomeHero() {
             src="/images/magnesium-bottle-cutout.jpg"
             alt="Magnesium bisglycinate 200 mg elemental supplement bottle"
             draggable={false}
-            className="absolute mix-blend-multiply select-none"
+            fetchPriority="high"
+            className="animate-fade-up absolute mix-blend-multiply select-none"
             style={at(633, 128, 535, 535)}
           />
 
@@ -262,12 +271,19 @@ export function HomeHero() {
 
       {/* Tablet and phone: same content, stacked */}
       <div className="editorial-container relative py-12 sm:py-16 xl:hidden">
-        <h1 className="font-serif text-[2.9rem] leading-[1.03] font-normal tracking-[-0.01em] text-[#1d2a21] sm:text-[4.2rem]">
+        <span className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6d3c9] bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#2e4b38] uppercase shadow-sm">
+          <span className="size-2 rounded-full bg-[#5b7659]" aria-hidden="true" />
+          Independent label guidance
+        </span>
+        <h1 className="animate-fade-up font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.05] font-normal tracking-[-0.02em] text-balance text-[#1d2a21]">
           Know what’s inside
           <br />
           the bottle.
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#2f3d33]">
+        <p
+          className="animate-fade-up mt-6 max-w-[54ch] text-lg leading-relaxed text-[#2f3d33]"
+          style={{ animationDelay: "120ms" }}
+        >
           Clear label explanations. Independent quality seals.
           <br />
           No paid rankings.
@@ -292,6 +308,7 @@ export function HomeHero() {
           src="/images/magnesium-bottle-cutout.jpg"
           alt="Magnesium bisglycinate 200 mg elemental supplement bottle"
           draggable={false}
+          loading="lazy"
           className="mx-auto mt-10 w-full max-w-[420px] mix-blend-multiply select-none"
         />
 

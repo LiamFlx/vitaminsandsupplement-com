@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
@@ -13,11 +13,46 @@ const NAV_LINKS = [
   { to: "/about", label: "About" },
 ] as const;
 
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="text-[13px] font-bold tracking-[0.08em] text-white uppercase">{title}</h2>
+      <div className="mt-3 flex flex-col">{children}</div>
+    </div>
+  );
+}
+
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <Link
+      to={to}
+      className="flex min-h-11 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+    >
+      {children}
+    </Link>
+  );
+}
+
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { searchQuery, setSearchQuery } = useCatalogStore();
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Close the drawer on Escape and lock page scroll while it is open.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   function handleSearchChange(value: string) {
     setSearchQuery(value);
@@ -39,11 +74,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Sticky Header & Navigation */}
-      <header className="glass-panel sticky top-0 z-40 border-b border-neutral-200/80 shadow-[0_1px_12px_-4px_rgba(15,61,46,0.06)]">
+      {/* Sticky glass header: logo | centered links | search + primary CTA */}
+      <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/80 shadow-[0_1px_12px_-4px_rgba(15,61,46,0.06)] backdrop-blur-[12px] supports-[backdrop-filter]:bg-white/70">
         <div className="editorial-container">
-          <div className="flex h-16 items-center justify-between gap-4">
-            {/* Brand Logo */}
+          <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto]">
+            {/* Zone 1: brand */}
             <Link to="/" className="flex shrink-0 items-center gap-2.5">
               <div className="flex size-9 items-center justify-center rounded-xl bg-brand-900 text-white shadow-sm">
                 <svg
@@ -59,23 +94,30 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     strokeLinejoin="round"
                     d="M12 3c4.5 2.5 7 6.5 7 11a7 7 0 01-14 0c0-4.5 2.5-8.5 7-11z"
                   />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 10v8m0-5l3-2m-3 4l-3-2"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v8m0-5l3-2m-3 4l-3-2" />
                 </svg>
               </div>
-              <div className="leading-tight">
-                <span className="block text-sm font-bold tracking-tight text-neutral-900 sm:text-base">
-                  Vitamins<span className="text-brand-600">&amp;</span>Supplements
-                </span>
-              </div>
+              <span className="block text-sm font-bold tracking-tight text-neutral-900 sm:text-base">
+                Vitamins<span className="text-brand-600">&amp;</span>Supplements
+              </span>
             </Link>
 
-            {/* Global Search Bar */}
-            <div className="hidden max-w-md flex-1 md:block">
-              <div className="relative">
+            {/* Zone 2: centered primary links (desktop) */}
+            <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Main navigation">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-full px-3.5 py-2 text-sm font-semibold text-neutral-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Zone 3: utilities + primary CTA */}
+            <div className="flex items-center justify-end gap-2 sm:gap-3">
+              <div className="relative hidden w-52 md:block xl:w-64">
                 <Search
                   className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-500"
                   aria-hidden="true"
@@ -84,47 +126,33 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder="Search Magnesium, Omega-3, NOW Foods, Vitamin D3..."
+                  placeholder="Search supplements…"
                   aria-label="Search supplements or brands"
-                  className="w-full rounded-full border border-transparent bg-neutral-100 py-2.5 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                  className="w-full rounded-full border border-transparent bg-neutral-100 py-2 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
                 />
               </div>
-            </div>
-
-            {/* Nav Links + Actions */}
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <nav className="mr-2 hidden items-center gap-5 lg:flex" aria-label="Main navigation">
-                {NAV_LINKS.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className="text-sm font-semibold text-neutral-600 transition-colors hover:text-brand-700 [&.active]:text-brand-800"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
 
               <Link
                 to="/guides"
-                className="btn-kinetic relative hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-800 sm:inline-flex sm:text-sm"
+                className="btn-kinetic hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
               >
                 <span>{GUIDES.length} Label Guides</span>
               </Link>
 
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex size-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 lg:hidden"
-                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                onClick={() => setMobileMenuOpen(true)}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 lg:hidden"
+                aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
               >
-                {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                <Menu className="size-5" />
               </button>
             </div>
           </div>
 
-          {/* Mobile Search */}
+          {/* Mobile search */}
           <div className="pb-3 md:hidden">
             <div className="relative">
               <Search
@@ -137,134 +165,134 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search supplements or brands..."
                 aria-label="Search supplements or brands"
-                className="w-full rounded-full border border-transparent bg-neutral-100 py-2 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-full border border-transparent bg-neutral-100 py-2.5 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
               />
             </div>
           </div>
         </div>
+      </header>
 
-        {mobileMenuOpen && (
-          <div className="border-t border-neutral-200 bg-white px-4 py-3 lg:hidden">
-            <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-              <Link
-                to="/guides"
+      {/* Mobile slide-over drawer. Rendered outside the header: the header's
+          backdrop-filter would otherwise become the containing block for fixed children. */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 bg-neutral-900/40 backdrop-blur-sm"
+          />
+          <aside
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="animate-drawer-in absolute inset-y-0 right-0 flex h-dvh w-[min(86vw,22rem)] flex-col bg-white shadow-2xl"
+          >
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
+              <span className="text-sm font-bold tracking-tight text-neutral-900">Menu</span>
+              <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mb-1 rounded-xl bg-brand-900 px-3 py-2.5 text-center text-sm font-semibold text-white sm:hidden"
+                className="inline-flex size-11 items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-100"
+                aria-label="Close navigation menu"
               >
-                {GUIDES.length} Label Guides
-              </Link>
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-semibold text-neutral-700 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+                  className="flex min-h-11 items-center rounded-xl px-4 text-base font-semibold text-neutral-800 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
-          </div>
-        )}
-      </header>
+
+            <div className="shrink-0 border-t border-neutral-200 p-4">
+              <Link
+                to="/guides"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-800"
+              >
+                {GUIDES.length} Label Guides
+              </Link>
+            </div>
+          </aside>
+        </div>
+      )}
 
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
-      <footer className="mt-16 border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)]">
-        <div className="editorial-container py-12">
-          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="sm:col-span-2 lg:col-span-2">
-              <Link to="/" className="text-base font-bold text-neutral-900">
-                Vitamins<span className="text-brand-600">&amp;</span>Supplements
+      {/* Footer: production version (dark botanical band, live links only) */}
+      <footer className="mt-16 bg-[#0A3D2C] text-[#CFE8DA] pb-[env(safe-area-inset-bottom)]">
+        <div className="editorial-container pt-12 pb-7">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-9 min-[561px]:grid-cols-2 min-[901px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            {/* Brand column */}
+            <div className="min-[561px]:col-span-2 min-[901px]:col-span-1">
+              <Link to="/" className="inline-flex min-h-11 items-center text-sm font-bold tracking-wide text-white uppercase">
+                VitaminsandSupplement.com
               </Link>
-              <p className="mt-2 max-w-md text-xs leading-relaxed text-neutral-500">
-                An independent, label-first guide to choosing supplements. Some product links are
-                affiliate links, so we may earn a commission at no extra cost to you. See our
-                Affiliate Disclosure.
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#CFE8DA]">
+                A calm, label-first guide to vitamins &amp; supplements. Some product links are affiliate
+                links, so we may earn a commission at no extra cost to you.{" "}
+                <Link
+                  to="/affiliate-disclosure"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-[#7fd6c2]"
+                >
+                  Affiliate Disclosure
+                </Link>
+              </p>
+              <p className="mt-4 text-xs font-semibold tracking-wide text-white">
+                {GUIDES.length} label guides · No paid rankings
               </p>
             </div>
 
-            <div>
-              <h2 className="text-xs font-bold tracking-wider text-neutral-900 uppercase">
-                Editorial Guides
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm text-neutral-600">
-                <li>
-                  <Link to="/guides" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    All {GUIDES.length} Guides
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/categories" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Categories
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/comparisons" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Form Comparisons
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/methodology" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Four-Part Method
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/iherb-best-sellers" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    iHerb Best Sellers
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/solgar-best-sellers" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Solgar Best Sellers
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    About
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/team" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Team
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <FooterColumn title="Shop by goal">
+              <FooterLink to="/guides/magnesium-forms">Sleep &amp; Calm</FooterLink>
+              <FooterLink to="/guides/vitamin-d3">Immune Support</FooterLink>
+              <FooterLink to="/guides/omega-3-labels">Heart &amp; Omega-3</FooterLink>
+              <FooterLink to="/categories">Gut Health</FooterLink>
+              <FooterLink to="/categories">Women 40+</FooterLink>
+              <FooterLink to="/categories">Daily Multivitamin</FooterLink>
+            </FooterColumn>
 
-            <div>
-              <h2 className="text-xs font-bold tracking-wider text-neutral-900 uppercase">
-                Disclosures &amp; Legal
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm text-neutral-600">
-                <li>
-                  <Link to="/affiliate-disclosure" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Affiliate Disclosure
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/medical-disclaimer" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Medical Disclaimer
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/privacy" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/terms" className="inline-flex min-h-8 items-center hover:text-brand-700">
-                    Terms of Use
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <FooterColumn title="Editorial guides">
+              <FooterLink to="/guides/magnesium-forms">Magnesium Forms</FooterLink>
+              <FooterLink to="/guides/glycinate-vs-citrate-vs-threonate">Glycinate vs. Citrate vs. Threonate</FooterLink>
+              <FooterLink to="/guides/vitamin-d3">Vitamin D3</FooterLink>
+              <FooterLink to="/guides/omega-3-labels">Omega-3 Labels</FooterLink>
+              <FooterLink to="/guides/how-to-read-supplement-facts">Reading a Facts Panel</FooterLink>
+              <FooterLink to="/guides">All {GUIDES.length} Guides</FooterLink>
+              <FooterLink to="/team">Team</FooterLink>
+            </FooterColumn>
+
+            <FooterColumn title="Disclosures &amp; legal">
+              <FooterLink to="/affiliate-disclosure">Affiliate Disclosure</FooterLink>
+              <FooterLink to="/medical-disclaimer">Medical Disclaimer</FooterLink>
+              <FooterLink to="/privacy">Privacy Policy</FooterLink>
+              <FooterLink to="/terms">Terms of Use</FooterLink>
+              <FooterLink to="/about">About</FooterLink>
+              <a
+                href="mailto:editorial@vitaminsandsupplement.com"
+                className="flex min-h-11 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+              >
+                Contact
+              </a>
+            </FooterColumn>
           </div>
 
-          <div className="mt-10 flex flex-col justify-between gap-3 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
-            <p>Last editorial review: {SITE_CONFIG.lastReviewed}</p>
+          <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-[#14503A] pt-5 text-xs text-[#CFE8DA]">
+            <span>© {new Date().getFullYear()} VitaminsandSupplement.com</span>
+            <span>
+              Last editorial review: {SITE_CONFIG.lastReviewed} · Educational information only, not medical advice.
+            </span>
           </div>
         </div>
       </footer>

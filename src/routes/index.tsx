@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { HomeHero } from "@/components/editorial/home-hero";
+import { TrustStrip } from "@/components/editorial/trust-strip";
 import { CatalogSection } from "@/components/editorial/catalog-section";
 import { FeaturedRecommendations } from "@/components/editorial/featured-recommendations";
 import { BestSellerSpotlights } from "@/components/editorial/best-seller-spotlights";
@@ -48,6 +49,9 @@ function HomePage() {
       {/* 1. Hero: mockup composition with the site's nav in the header above */}
       <HomeHero />
 
+      {/* 1b. Trust strip: site-derived figures, no invented testimonials */}
+      <TrustStrip />
+
       {/* 2. Featured Recommendations (8 curated cards) */}
       <FeaturedRecommendations />
 
@@ -55,7 +59,7 @@ function HomePage() {
       <BestSellerSpotlights />
 
       {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
-      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-14">
+      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-20 lg:py-28">
         <img
           src="/images/sage-waves-bg.jpg"
           alt=""
@@ -82,7 +86,7 @@ function HomePage() {
       <CatalogSection />
 
       {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
-      <section id="facts-explorer" className="border-t border-neutral-200 bg-white py-14 sm:py-16">
+      <section id="facts-explorer" className="border-t border-neutral-200 bg-white py-20 lg:py-28">
         <div className="editorial-container">
           <div className="mb-8 max-w-2xl">
             <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
@@ -101,7 +105,7 @@ function HomePage() {
       </section>
 
       {/* 5. Featured Label & Form Guides */}
-      <section className="border-t border-neutral-200 bg-white py-14">
+      <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -122,13 +126,13 @@ function HomePage() {
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredGuides.map((guide) => (
+            {featuredGuides.map((guide, index) => (
               <Link
                 key={guide.slug}
                 to="/guides/$slug"
                 params={{ slug: guide.slug }}
                 {...spot}
-                className="group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white"
+                className={`group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white${index === 0 ? " sm:col-span-2 lg:col-span-2" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between text-xs">
@@ -153,7 +157,7 @@ function HomePage() {
       </section>
 
       {/* 6. The Four-Part Method with Botanical Herbs Accent */}
-      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 py-14">
+      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 py-20 lg:py-28">
         <img
           src="/images/botanical-herbs.jpg"
           alt=""
@@ -202,7 +206,7 @@ function HomePage() {
       </section>
 
       {/* 7. Magnesium Comparison Table */}
-      <section className="bg-white py-14">
+      <section className="bg-white py-20 lg:py-28">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">

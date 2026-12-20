@@ -32,7 +32,7 @@ const SPOTLIGHTS: SpotlightConfig[] = [
 /** Homepage band linking to the best-seller pages. Leads with each page's top seller. */
 export function BestSellerSpotlights() {
   return (
-    <section className="border-t border-neutral-200 bg-white py-14">
+    <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
       <div className="editorial-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
@@ -81,7 +81,7 @@ export function BestSellerSpotlights() {
                       src={topImage}
                       alt={top.title}
                       loading="lazy"
-                      className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                      className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
                   </div>
                 )}

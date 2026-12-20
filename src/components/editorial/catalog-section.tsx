@@ -65,7 +65,7 @@ export function CatalogSection() {
   const hasFilters = Boolean(q || selectedCategory !== "All" || selectedBrand !== "All");
 
   return (
-    <section id="catalog" className="border-t border-neutral-200 bg-neutral-50 py-14">
+    <section id="catalog" className="border-t border-neutral-200 bg-neutral-50 py-20 lg:py-28">
       <div className="editorial-container">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
