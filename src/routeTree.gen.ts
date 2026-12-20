@@ -18,6 +18,7 @@ import { Route as IherbBestSellersRouteImport } from './routes/iherb-best-seller
 import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolgarBestSellersRouteImport } from './routes/solgar-best-sellers'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -69,6 +70,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolgarBestSellersRoute = SolgarBestSellersRouteImport.update({
   id: '/solgar-best-sellers',
   path: '/solgar-best-sellers',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/sitemap.xml'
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/sitemap.xml'
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
+    | '/sitemap.xml'
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolgarBestSellersRoute: typeof SolgarBestSellersRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solgar-best-sellers': {
       id: '/solgar-best-sellers'
       path: '/solgar-best-sellers'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedicalDisclaimerRoute: MedicalDisclaimerRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolgarBestSellersRoute: SolgarBestSellersRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
