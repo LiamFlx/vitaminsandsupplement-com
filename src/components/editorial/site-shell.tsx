@@ -186,6 +186,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               exit={{ x: "100%" }}
               transition={SPRING_SOFT}
               drag="x"
+              onDragStartCapture={(e) => e.preventDefault()}
+              style={{ touchAction: "pan-y" }}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={{ left: 0, right: 0.4 }}
               onDragEnd={(_, info) => {
