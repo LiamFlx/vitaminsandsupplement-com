@@ -3723,7 +3723,12 @@ export const GUIDES: Guide[] = [
       updatedAt: "December 2026",
       summary: "A vitamin is one nutrient; a supplement is any product taken to add to your diet. Here is how to tell them apart on a label.",
       featured: false,
-      keyTakeaways: [],
+      keyTakeaways: [
+      "A vitamin is one nutrient, while a supplement can contain vitamins, minerals, herbs, amino acids, or other substances.",
+      "The body needs 13 vitamins: A, C, D, E, and K, plus eight B vitamins.",
+      "The FDA does not approve dietary supplements for effectiveness before they are sold, so independent testing matters.",
+      "The Supplement Facts panel shows the amount per serving, and the %DV shows how much one serving contributes to a full day.",
+    ],
       sections: [
         {
           heading: "What is a vitamin?",
@@ -3859,7 +3864,12 @@ export const GUIDES: Guide[] = [
       updatedAt: "December 2026",
       summary: "Most healthy men on a varied diet need few supplements. Check vitamin D, magnesium, B12, and omega-3 first, based on diet and age.",
       featured: false,
-      keyTakeaways: [],
+      keyTakeaways: [
+      "The adult male RDA for iron is 8 mg per day, so most men do not need iron unless bloodwork shows a deficiency.",
+      "Adults aged 19 to 70 need 15 mcg (600 IU) of vitamin D per day, with an upper limit of 100 mcg (4,000 IU).",
+      "Men need 11 mg of zinc per day, and supplemental zinc above 40 mg per day can cause copper deficiency.",
+      "No supplement has been shown to reliably prevent prostate cancer or heart disease.",
+    ],
       sections: [
         {
           heading: "Do men need a daily multivitamin?",

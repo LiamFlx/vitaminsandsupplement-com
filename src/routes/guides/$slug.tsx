@@ -35,6 +35,17 @@ function GuideDetailPage() {
   }
 
   const relatedGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const background = getGuideImage(guide.slug);
+  // The hero is dark over a photo and light without one, so the meta row follows it.
+  const meta = background
+    ? {
+        link: "border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20",
+        text: "text-white/80",
+      }
+    : {
+        link: "border-brand-200 bg-white text-brand-800 hover:border-brand-400",
+        text: "text-neutral-600",
+      };
 
   return (
     <SiteShell>
@@ -42,23 +53,23 @@ function GuideDetailPage() {
         eyebrow={guide.categoryLabel}
         title={guide.title}
         lead={guide.summary}
-        background={getGuideImage(guide.slug)}
+        background={background}
         maxWidth="max-w-6xl"
         compact
         children={
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <Link
               to="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${meta.link}`}
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               All guides
             </Link>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
+            <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${meta.text}`}>
               <Clock className="size-3.5" aria-hidden="true" />
               {guide.readTime}
             </span>
-            <span className="text-xs font-medium text-white/80">Reviewed {guide.updatedAt}</span>
+            <span className={`text-xs font-medium ${meta.text}`}>Reviewed {guide.updatedAt}</span>
           </div>
         }
       />
@@ -99,17 +110,19 @@ function GuideDetailPage() {
 
           <article className="min-w-0 lg:col-span-9">
             {/* At a glance: the takeaways, above the body */}
-            <div className="rounded-2xl border border-brand-200/80 bg-brand-50/60 p-6 sm:p-8">
-              <h2 className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">At a glance</h2>
-              <ul className="mt-4 grid gap-x-8 gap-y-4 text-[15px] leading-relaxed text-neutral-800 sm:grid-cols-2">
-                {guide.keyTakeaways.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-brand-600" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {guide.keyTakeaways.length > 0 && (
+              <div className="rounded-2xl border border-brand-200/80 bg-brand-50/60 p-6 sm:p-8">
+                <h2 className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">At a glance</h2>
+                <ul className="mt-4 grid gap-x-8 gap-y-4 text-[15px] leading-relaxed text-neutral-800 sm:grid-cols-2">
+                  {guide.keyTakeaways.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-1 size-4 shrink-0 text-brand-600" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {guide.sections.map((section, i) => (
               <section key={i} id={`section-${i + 1}`} className="scroll-mt-28 mt-14 border-t border-line pt-12 first:mt-12">
