@@ -269,50 +269,56 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Tablet and phone: same content, stacked */}
-      <div className="editorial-container relative py-12 sm:py-16 xl:hidden">
-        <span className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6d3c9] bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#2e4b38] uppercase shadow-sm">
-          <span className="size-2 rounded-full bg-[#5b7659]" aria-hidden="true" />
-          Independent label guidance
-        </span>
-        <h1 className="animate-fade-up font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.05] font-normal tracking-[-0.02em] text-balance text-[#1d2a21]">
-          Know what’s inside
-          <br />
-          the bottle.
-        </h1>
-        <p
-          className="animate-fade-up mt-6 max-w-[54ch] text-lg leading-relaxed text-[#2f3d33]"
-          style={{ animationDelay: "120ms" }}
-        >
-          Clear label explanations. Independent quality seals.
-          <br />
-          No paid rankings.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#facts-explorer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2e4b38] px-7 py-4 text-base font-medium text-white shadow-lg"
-          >
-            Explore Labels <ArrowRight className="size-5" aria-hidden="true" />
-          </a>
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#d6d3c9] bg-white px-7 py-4 text-base font-medium text-[#1d2a21]"
-          >
-            <ShieldCheck className="size-5 text-[#2e4b38]" aria-hidden="true" strokeWidth={1.6} />
-            What We Stand For
-          </Link>
+      {/* Tablet and phone: stacked on phones, copy and photo split from lg up */}
+      <div className="editorial-container relative py-12 sm:py-16 xl:hidden lg:py-20">
+        <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
+            <span className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6d3c9] bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#2e4b38] uppercase shadow-sm">
+              <span className="size-2 rounded-full bg-[#5b7659]" aria-hidden="true" />
+              Independent label guidance
+            </span>
+            <h1 className="animate-fade-up font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.05] font-normal tracking-[-0.02em] text-balance text-[#1d2a21]">
+              Know what’s inside
+              <br />
+              the bottle.
+            </h1>
+            <p
+              className="animate-fade-up mt-6 max-w-[54ch] text-lg leading-relaxed text-[#2f3d33]"
+              style={{ animationDelay: "120ms" }}
+            >
+              Clear label explanations. Independent quality seals.
+              <br />
+              No paid rankings.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href="#facts-explorer"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#2e4b38] px-7 text-base font-medium text-white shadow-lg sm:w-auto"
+              >
+                Explore Labels <ArrowRight className="size-5" aria-hidden="true" />
+              </a>
+              <Link
+                to="/about"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-[#d6d3c9] bg-white px-7 text-base font-medium text-[#1d2a21] sm:w-auto"
+              >
+                <ShieldCheck className="size-5 text-[#2e4b38]" aria-hidden="true" strokeWidth={1.6} />
+                What We Stand For
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <img
+              src="/images/magnesium-bottle-cutout.jpg"
+              alt="Magnesium bisglycinate 200 mg elemental supplement bottle"
+              draggable={false}
+              loading="lazy"
+              className="mx-auto mt-10 w-full max-w-[500px] mix-blend-multiply select-none lg:mt-0"
+            />
+          </div>
         </div>
 
-        <img
-          src="/images/magnesium-bottle-cutout.jpg"
-          alt="Magnesium bisglycinate 200 mg elemental supplement bottle"
-          draggable={false}
-          loading="lazy"
-          className="mx-auto mt-10 w-full max-w-[420px] mix-blend-multiply select-none"
-        />
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:mt-12">
           {CARDS.map(({ title, body, Icon }) => (
             <div key={title} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_24px_-14px_rgba(40,45,35,0.28)]">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#d6dfcf] text-[#5b7659]">

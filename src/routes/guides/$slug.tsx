@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
+import { getGuideImage } from "@/lib/editorial/guide-images";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { GUIDES, getGuideBySlug } from "@/lib/editorial/guides";
 
@@ -41,6 +42,7 @@ function GuideDetailPage() {
         eyebrow={guide.categoryLabel}
         title={guide.title}
         lead={guide.summary}
+        background={getGuideImage(guide.slug)}
         maxWidth="max-w-6xl"
         compact
         children={

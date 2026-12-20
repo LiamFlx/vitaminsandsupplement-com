@@ -10,6 +10,7 @@ import { BestSellerSpotlights } from "@/components/editorial/best-seller-spotlig
 import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts-explorer";
 import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { GUIDES, getFeaturedGuides } from "@/lib/editorial/guides";
+import { getGuideImage } from "@/lib/editorial/guide-images";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 
 
@@ -51,6 +52,68 @@ function HomePage() {
 
       {/* 1b. Trust strip: site-derived figures, no invented testimonials */}
       <TrustStrip />
+
+      {/* 5. Featured Label & Form Guides */}
+      <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
+        <div className="editorial-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+                Editorial Library
+              </span>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+                Featured Label &amp; Form Guides
+              </h2>
+            </div>
+            <Link
+              to="/guides"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+            >
+              View all {GUIDES.length} guides
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+            {featuredGuides.map((guide, index) => (
+              <Link
+                key={guide.slug}
+                to="/guides/$slug"
+                params={{ slug: guide.slug }}
+                {...spot}
+                className={`group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white${index === 0 ? " sm:col-span-2 lg:col-span-2" : ""}`}
+              >
+                {getGuideImage(guide.slug) && (
+                  <div className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${index === 0 ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
+                    <img
+                      src={getGuideImage(guide.slug)?.src}
+                      alt={getGuideImage(guide.slug)?.alt ?? ""}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-semibold text-brand-800">
+                      {guide.categoryLabel}
+                    </span>
+                    <span className="text-neutral-500">{guide.readTime}</span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-bold text-neutral-900 group-hover:text-brand-600">
+                    {guide.shortTitle}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                  Read guide
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. Featured Recommendations (8 curated cards) */}
       <FeaturedRecommendations />
@@ -101,58 +164,6 @@ function HomePage() {
             </p>
           </div>
           <SupplementFactsExplorer />
-        </div>
-      </section>
-
-      {/* 5. Featured Label & Form Guides */}
-      <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
-        <div className="editorial-container">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
-                Editorial Library
-              </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
-                Featured Label &amp; Form Guides
-              </h2>
-            </div>
-            <Link
-              to="/guides"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
-            >
-              View all {GUIDES.length} guides
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredGuides.map((guide, index) => (
-              <Link
-                key={guide.slug}
-                to="/guides/$slug"
-                params={{ slug: guide.slug }}
-                {...spot}
-                className={`group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white${index === 0 ? " sm:col-span-2 lg:col-span-2" : ""}`}
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-semibold text-brand-800">
-                      {guide.categoryLabel}
-                    </span>
-                    <span className="text-neutral-500">{guide.readTime}</span>
-                  </div>
-                  <h3 className="mt-3 font-serif text-xl font-bold text-neutral-900 group-hover:text-brand-600">
-                    {guide.shortTitle}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
-                </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
-                  Read guide
-                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
