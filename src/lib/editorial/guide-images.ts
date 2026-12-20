@@ -20,6 +20,10 @@ export const GUIDE_IMAGES: Record<string, GuideImage> = {
     src: "/images/guides/omega-3-labels.jpg",
     alt: "Fish oil bottle with a magnifier over the Supplement Facts panel, calling out EPA and DHA",
   },
+  "glycinate-vs-citrate-vs-threonate": {
+    src: "/images/guides/glycinate-vs-citrate-vs-threonate.jpg",
+    alt: "Three magnesium bottles, glycinate, citrate and threonate, each with a matching label and a themed prop",
+  },
   "how-to-read-supplement-facts": {
     src: "/images/guides/how-to-read-supplement-facts.jpg",
     alt: "Amber supplement bottle with a magnifier over the Supplement Facts panel and numbered label checks",
