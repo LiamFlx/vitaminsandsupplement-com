@@ -1,10 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, ShoppingBag } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
-import { GUIDES, getGuideBySlug } from "@/lib/editorial/guides";
+import { GUIDES, getGuideBySlug, type CategoryId } from "@/lib/editorial/guides";
+import { CATALOG_PRODUCTS, type CatalogCategory, type CatalogProduct } from "@/lib/editorial/catalog";
+
+/** Catalog category shown for each guide category. */
+const CATALOG_FOR_GUIDE: Record<CategoryId, CatalogCategory> = {
+  minerals: "Magnesium",
+  "omega-fatty-acids": "Omega-3 & Fish Oil",
+  "fat-soluble-vitamins": "Vitamins",
+  "daily-foundations": "Vitamins",
+  "label-literacy": "Vitamins",
+};
+
+/** Up to three in-stock products: the ones tied to this guide first, then the same catalog category. */
+function pickProducts(slug: string, category: CategoryId): CatalogProduct[] {
+  const live = CATALOG_PRODUCTS.filter((p) => p.available && p.title);
+  const tied = live.filter((p) => p.guideSlug === slug);
+  const sameCategory = live.filter((p) => p.category === CATALOG_FOR_GUIDE[category] && !tied.includes(p));
+  return [...tied, ...sameCategory].slice(0, 3);
+}
+
+const EXPLORE_LINKS = [
+  { to: "/categories", title: "Browse by goal", text: "Find guides and products by the need you have." },
+  { to: "/comparisons", title: "Compare products", text: "Side-by-side comparisons of forms and products." },
+  { to: "/methodology", title: "How we review", text: "The criteria behind every label check and product pick." },
+  { to: "/", hash: "catalog", title: "Product catalog", text: "Every product we link to, with price and availability." },
+] as const;
 
 export const Route = createFileRoute("/guides/$slug")({
   component: GuideDetailPage,
@@ -35,6 +60,7 @@ function GuideDetailPage() {
   }
 
   const relatedGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const products = pickProducts(guide.slug, guide.category);
   const background = getGuideImage(guide.slug);
   // The hero is dark over a photo and light without one, so the meta row follows it.
   const meta = background
@@ -207,6 +233,46 @@ function GuideDetailPage() {
               </ol>
             </section>
 
+            {/* Products that match this guide: tagged Amazon links */}
+            {products.length > 0 && (
+              <section className="mt-14">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Products to compare</p>
+                    <h2 className="mt-2 font-serif text-2xl font-bold text-neutral-900">Check these labels on Amazon</h2>
+                  </div>
+                </div>
+                <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {products.map((p) => (
+                    <li key={p.id} className="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm">
+                      <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white p-4">
+                        <img src={p.image} alt={p.title} loading="lazy" className="size-full object-contain" />
+                      </div>
+                      <p className="mt-4 text-xs font-bold tracking-wider text-brand-700 uppercase">{p.brand}</p>
+                      <h3 className="mt-1.5 line-clamp-2 text-sm leading-snug font-semibold text-neutral-900">{p.title}</h3>
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                        <span className="text-sm font-bold text-neutral-900">
+                          {p.price !== null ? `${p.price.toFixed(2)}` : ""}
+                        </span>
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="sponsored noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+                        >
+                          View on Amazon
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs text-neutral-500">
+                  As an Amazon Associate we earn from qualifying purchases. Check the label on each product before you buy.
+                </p>
+              </section>
+            )}
+
             {/* Next steps: on-site catalog and Amazon search, side by side on larger screens */}
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {guide.internalBuy && (
@@ -244,6 +310,28 @@ function GuideDetailPage() {
             </div>
           </article>
         </div>
+
+        {/* Keep exploring: internal links to the rest of the site */}
+        <section className="mt-16 border-t border-line pt-12">
+          <h2 className="font-serif text-2xl font-bold text-neutral-900">Keep exploring</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPLORE_LINKS.map((link) => (
+              <Link
+                key={link.title}
+                to={link.to}
+                hash={"hash" in link ? link.hash : undefined}
+                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+              >
+                <span className="font-serif text-lg font-bold text-neutral-900 group-hover:text-brand-700">{link.title}</span>
+                <span className="mt-1.5 text-sm leading-relaxed text-neutral-600">{link.text}</span>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-brand-700">
+                  Open
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Continue reading */}
         <section className="mt-20 border-t border-line pt-12">
