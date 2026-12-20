@@ -224,11 +224,11 @@ export function HomeHero() {
               <ArrowRight className="size-5" aria-hidden="true" />
             </MagneticAnchor>
             <Link
-              to="/about"
+              to="/guides"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-[#d6d3c9] bg-white/90 px-7 text-base font-medium text-[#1d2a21] shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
             >
-              <ShieldCheck className="size-5 text-[#2e4b38]" aria-hidden="true" strokeWidth={1.6} />
-              What We Stand For
+              Read More
+              <ArrowRight className="size-5 text-[#2e4b38]" aria-hidden="true" />
             </Link>
           </div>
         </div>
