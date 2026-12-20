@@ -188,6 +188,30 @@ function GuideDetailPage() {
               </ul>
             </section>
 
+            {guide.internalBuy && (
+              <section className="mt-10 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
+                <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
+                  Shop on this site
+                </span>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-neutral-900">
+                  {guide.internalBuy.title}
+                </h2>
+                <p className="mt-2 max-w-prose text-[15px] leading-relaxed text-neutral-700">
+                  {guide.internalBuy.description}
+                </p>
+                <div className="mt-6">
+                  <Link
+                    to="/"
+                    hash={guide.internalBuy.hash}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-800 px-6 text-sm font-semibold text-white transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+                  >
+                    {guide.internalBuy.buttonLabel}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </section>
+            )}
+
             {/* Amazon search pattern */}
             <section className="mt-10 rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-8">
               <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
