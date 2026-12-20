@@ -1,5 +1,9 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { OriginPanel } from "@/components/motion/origin-panel";
+import { RollingNumber } from "@/components/motion/rolling-number";
+import { staggerEnter } from "@/components/motion/presets";
 import { GlidePill } from "@/components/motion/glide-pill";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Link } from "@tanstack/react-router";
@@ -32,6 +36,7 @@ export function CatalogSection() {
   } = useCatalogStore();
 
   const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
+  const [quickOrigin, setQuickOrigin] = useState<{ x: number; y: number } | null>(null);
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = CATALOG_PRODUCTS.filter((p) => {
@@ -109,17 +114,24 @@ export function CatalogSection() {
         {/* Toolbar: Results Count + Brand Filter + Sort */}
         <div className="glass-panel mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-neutral-200/80 p-3.5 shadow-sm sm:flex-row sm:items-center">
           <div className="flex items-center gap-2 text-sm text-neutral-600">
-            <span className="font-semibold text-neutral-900 num">{sorted.length}</span>
+            <span className="font-semibold text-neutral-900 num">
+              <RollingNumber value={sorted.length} />
+            </span>
             <span>products found</span>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="ml-2 text-xs font-semibold text-brand-700 hover:underline"
-              >
-                Reset filters
-              </button>
-            )}
+            <AnimatePresence>
+              {hasFilters && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -6 }}
+                  onClick={resetFilters}
+                  className="ml-2 text-xs font-semibold text-brand-700 hover:underline"
+                >
+                  Reset filters
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -172,181 +184,208 @@ export function CatalogSection() {
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {sorted.map((p, idx) => (
-              <TiltCard key={p.id}>
-                <article
-                  style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
-                  {...spot}
-                  className="animate-stagger spotlight h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
+            <AnimatePresence mode="popLayout">
+              {sorted.map((p, idx) => (
+                <motion.div
+                  key={p.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={staggerEnter(idx)}
+                  className="h-full"
                 >
-                  <div className="group relative aspect-[4/3] overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 sm:aspect-square">
-                    <RevealImage
-                      src={p.image}
-                      alt={p.title}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.src =
-                          "https://placehold.co/300x300/F0FDFA/0F3D2E?text=Supplement";
-                      }}
-                      className="absolute inset-0 h-full w-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                    {p.badge && (
-                      <span className="absolute top-3 left-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                        {p.badge}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setQuickViewProduct(p)}
-                      className="absolute right-3 bottom-3 inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white/95 px-4 text-sm font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                  <TiltCard>
+                    <article
+                      {...spot}
+                      className="spotlight h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
                     >
-                      Quick view
-                    </button>
-                  </div>
+                      <div className="skeleton-host group relative aspect-[4/3] overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 sm:aspect-square">
+                        <RevealImage
+                          src={p.image}
+                          alt={p.title}
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.src =
+                              "https://placehold.co/300x300/F0FDFA/0F3D2E?text=Supplement";
+                          }}
+                          className="absolute inset-0 h-full w-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                        {p.badge && (
+                          <span className="absolute top-3 left-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                            {p.badge}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            const r = e.currentTarget.getBoundingClientRect();
+                            setQuickOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+                            setQuickViewProduct(p);
+                          }}
+                          className="absolute right-3 bottom-3 inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white/95 px-4 text-sm font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                        >
+                          Quick view
+                        </button>
+                      </div>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
-                      <span>{p.brand}</span>
-                      <span className="font-medium text-neutral-500 normal-case">{p.bought}</span>
-                    </div>
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
+                          <span>{p.brand}</span>
+                          <span className="font-medium text-neutral-500 normal-case">
+                            {p.bought}
+                          </span>
+                        </div>
 
-                    <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
-                      {p.title}
-                    </h3>
+                        <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
+                          {p.title}
+                        </h3>
 
-                    <div className="mt-2 flex items-center gap-1.5 text-xs">
-                      <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
-                        ★ {p.rating.toFixed(1)}
-                      </span>
-                      <span className="text-neutral-500 num">({p.reviews.toLocaleString()})</span>
-                    </div>
+                        <div className="mt-2 flex items-center gap-1.5 text-xs">
+                          <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
+                            ★ {p.rating.toFixed(1)}
+                          </span>
+                          <span className="text-neutral-500 num">
+                            ({p.reviews.toLocaleString()})
+                          </span>
+                        </div>
 
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                      <span
-                        className={`text-lg font-bold num ${p.available ? "text-neutral-900" : "text-neutral-500"}`}
-                      >
-                        {p.price !== null ? `$${p.price.toFixed(2)}` : "Unavailable"}
-                      </span>
-                      <a
-                        href={buildAmazonDpUrl(p.id)}
-                        target="_blank"
-                        rel="sponsored noopener noreferrer"
-                        className="btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
-                      >
-                        <span>View on Amazon</span>
-                        <ExternalLink className="size-3" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </TiltCard>
-            ))}
+                        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                          <span
+                            className={`text-lg font-bold num ${p.available ? "text-neutral-900" : "text-neutral-500"}`}
+                          >
+                            {p.price !== null ? `$${p.price.toFixed(2)}` : "Unavailable"}
+                          </span>
+                          <a
+                            href={buildAmazonDpUrl(p.id)}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                            className="btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
+                          >
+                            <span>View on Amazon</span>
+                            <ExternalLink className="size-3" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         )}
 
         {/* Quick View Modal */}
-        {quickViewProduct && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/50 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-label={quickViewProduct.title}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setQuickViewProduct(null);
-            }}
-          >
-            <div className="animate-modal-in relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setQuickViewProduct(null)}
-                aria-label="Close modal"
-                className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 transition hover:bg-neutral-200 hover:text-neutral-900"
+        <AnimatePresence>
+          {quickViewProduct && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/50 p-4 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              aria-label={quickViewProduct.title}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setQuickViewProduct(null);
+              }}
+            >
+              <OriginPanel
+                origin={quickOrigin}
+                className="relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2"
               >
-                <X className="size-4.5" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setQuickViewProduct(null)}
+                  aria-label="Close modal"
+                  className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 transition hover:bg-neutral-200 hover:text-neutral-900"
+                >
+                  <X className="size-4.5" />
+                </button>
 
-              <div className="flex items-center justify-center bg-neutral-50 p-8">
-                <img
-                  src={quickViewProduct.image}
-                  alt={quickViewProduct.title}
-                  className="max-h-64 w-auto object-contain"
-                />
-              </div>
+                <div className="flex items-center justify-center bg-neutral-50 p-8">
+                  <img
+                    src={quickViewProduct.image}
+                    alt={quickViewProduct.title}
+                    className="max-h-64 w-auto object-contain"
+                  />
+                </div>
 
-              <div className="flex flex-col justify-between gap-4 p-6">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
-                      {quickViewProduct.brand}
-                    </span>
-                    {quickViewProduct.badge && (
-                      <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
-                        {quickViewProduct.badge}
+                <div className="flex flex-col justify-between gap-4 p-6">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold tracking-wider text-brand-700 uppercase">
+                        {quickViewProduct.brand}
                       </span>
+                      {quickViewProduct.badge && (
+                        <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
+                          {quickViewProduct.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-2 text-lg leading-snug font-bold text-neutral-900">
+                      {quickViewProduct.title}
+                    </h3>
+
+                    <div className="mt-2 flex items-center gap-2 text-xs text-neutral-500">
+                      <span className="font-bold text-amber-600">
+                        ★ {quickViewProduct.rating.toFixed(1)}
+                      </span>
+                      <span className="num">
+                        ({quickViewProduct.reviews.toLocaleString()} reviews)
+                      </span>
+                      <span className="font-medium text-emerald-700">
+                        · {quickViewProduct.bought}
+                      </span>
+                    </div>
+
+                    <p
+                      className={`mt-4 text-2xl font-extrabold num ${quickViewProduct.available ? "text-neutral-900" : "text-neutral-500"}`}
+                    >
+                      {quickViewProduct.price !== null
+                        ? `$${quickViewProduct.price.toFixed(2)}`
+                        : "Currently unavailable"}
+                    </p>
+
+                    <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+                      Category:{" "}
+                      <span className="font-medium text-neutral-700">
+                        {quickViewProduct.category}
+                      </span>
+                      . Catalog item linked to its Amazon listing. Verify dosage and serving details
+                      on the product label before use.
+                    </p>
+
+                    {quickViewProduct.guideSlug && (
+                      <Link
+                        to="/guides/$slug"
+                        params={{ slug: quickViewProduct.guideSlug }}
+                        onClick={() => setQuickViewProduct(null)}
+                        className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800"
+                      >
+                        Read our label guide for this form
+                        <ArrowRight className="size-3.5" />
+                      </Link>
                     )}
                   </div>
 
-                  <h3 className="mt-2 text-lg leading-snug font-bold text-neutral-900">
-                    {quickViewProduct.title}
-                  </h3>
-
-                  <div className="mt-2 flex items-center gap-2 text-xs text-neutral-500">
-                    <span className="font-bold text-amber-600">
-                      ★ {quickViewProduct.rating.toFixed(1)}
-                    </span>
-                    <span className="num">
-                      ({quickViewProduct.reviews.toLocaleString()} reviews)
-                    </span>
-                    <span className="font-medium text-emerald-700">
-                      · {quickViewProduct.bought}
-                    </span>
-                  </div>
-
-                  <p
-                    className={`mt-4 text-2xl font-extrabold num ${quickViewProduct.available ? "text-neutral-900" : "text-neutral-500"}`}
-                  >
-                    {quickViewProduct.price !== null
-                      ? `$${quickViewProduct.price.toFixed(2)}`
-                      : "Currently unavailable"}
-                  </p>
-
-                  <p className="mt-2 text-xs leading-relaxed text-neutral-500">
-                    Category:{" "}
-                    <span className="font-medium text-neutral-700">
-                      {quickViewProduct.category}
-                    </span>
-                    . Catalog item linked to its Amazon listing. Verify dosage and serving details
-                    on the product label before use.
-                  </p>
-
-                  {quickViewProduct.guideSlug && (
-                    <Link
-                      to="/guides/$slug"
-                      params={{ slug: quickViewProduct.guideSlug }}
-                      onClick={() => setQuickViewProduct(null)}
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800"
+                  <div className="flex flex-col gap-2 pt-2">
+                    <a
+                      href={buildAmazonDpUrl(quickViewProduct.id)}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-700"
                     >
-                      Read our label guide for this form
-                      <ArrowRight className="size-3.5" />
-                    </Link>
-                  )}
+                      <span>View on Amazon</span>
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-
-                <div className="flex flex-col gap-2 pt-2">
-                  <a
-                    href={buildAmazonDpUrl(quickViewProduct.id)}
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-700"
-                  >
-                    <span>View on Amazon</span>
-                    <ExternalLink className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+              </OriginPanel>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

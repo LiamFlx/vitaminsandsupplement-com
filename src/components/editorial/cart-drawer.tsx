@@ -1,4 +1,6 @@
 import { ExternalLink, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { SPRING } from "@/components/motion/presets";
 import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { buildAmazonProductUrl } from "@/lib/site-config";
@@ -41,9 +43,7 @@ export function CartDrawer() {
               {cart.length === 0 ? (
                 <div className="py-12 text-center text-neutral-500">
                   <p className="text-sm font-medium text-neutral-600">Your cart is empty</p>
-                  <p className="mt-1 text-xs">
-                    Add supplements from the catalog to get started.
-                  </p>
+                  <p className="mt-1 text-xs">Add supplements from the catalog to get started.</p>
                 </div>
               ) : (
                 cart.map((entry) => {
@@ -134,11 +134,20 @@ export function CartDrawer() {
         </div>
       )}
 
-      {toastMessage && (
-        <div className="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white shadow-lg">
-          {toastMessage}
-        </div>
-      )}
+      <AnimatePresence mode="popLayout">
+        {toastMessage && (
+          <motion.div
+            key={toastMessage}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={SPRING}
+            className="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white shadow-lg"
+          >
+            {toastMessage}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

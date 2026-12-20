@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { useSpringTransition } from "@/components/motion/presets";
+import { AnimatePresence, motion } from "motion/react";
+import { SPRING_SOFT, useSpringTransition } from "@/components/motion/presets";
+import { DesktopSearch } from "@/components/motion/expand-search";
+import { FocusRing } from "@/components/motion/focus-ring";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
@@ -113,20 +115,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             {/* Zone 3: utilities + primary CTA */}
             <div className="flex items-center justify-end gap-2 sm:gap-3">
-              <div className="relative hidden w-64 xl:block">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-500"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder="Search supplements…"
-                  aria-label="Search supplements or brands"
-                  className="w-full rounded-full border border-transparent bg-neutral-100 py-2.5 pr-4 pl-10 text-base transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
-                />
-              </div>
+              <DesktopSearch value={searchQuery} onChange={handleSearchChange} />
 
               <Link
                 to="/guides"
@@ -168,64 +157,83 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
+      <FocusRing />
+
       {/* Mobile slide-over drawer. Rendered outside the header: the header's
           backdrop-filter would otherwise become the containing block for fixed children. */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Close navigation menu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute inset-0 bg-neutral-900/40 backdrop-blur-sm"
-          />
-          <aside
-            id="mobile-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site navigation"
-            className="animate-drawer-in absolute inset-y-0 right-0 flex h-dvh w-[min(86vw,22rem)] flex-col bg-white shadow-2xl"
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 lg:hidden"
           >
-            <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
-              <span className="text-sm font-bold tracking-tight text-neutral-900">Menu</span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex size-11 items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-100"
-                aria-label="Close navigation menu"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            <nav
-              className="flex flex-1 flex-col gap-1 overflow-y-auto p-3"
-              aria-label="Mobile navigation"
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label="Close navigation menu"
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute inset-0 bg-neutral-900/40 backdrop-blur-sm"
+            />
+            <motion.aside
+              id="mobile-nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={SPRING_SOFT}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={{ left: 0, right: 0.4 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.x > 90 || info.velocity.x > 500) setMobileMenuOpen(false);
+              }}
+              className="absolute inset-y-0 right-0 flex h-dvh w-[min(86vw,22rem)] flex-col bg-white shadow-2xl"
             >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
+                <span className="text-sm font-bold tracking-tight text-neutral-900">Menu</span>
+                <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-4 text-base font-semibold text-neutral-800 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+                  className="inline-flex size-11 items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-100"
+                  aria-label="Close navigation menu"
                 >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+                  <X className="size-5" />
+                </button>
+              </div>
 
-            <div className="shrink-0 border-t border-neutral-200 p-4">
-              <Link
-                to="/guides"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-11 items-center justify-center rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-800"
+              <nav
+                className="flex flex-1 flex-col gap-1 overflow-y-auto p-3"
+                aria-label="Mobile navigation"
               >
-                {GUIDES.length} Label Guides
-              </Link>
-            </div>
-          </aside>
-        </div>
-      )}
+                {NAV_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded-xl px-4 text-base font-semibold text-neutral-800 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="shrink-0 border-t border-neutral-200 p-4">
+                <Link
+                  to="/guides"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-11 items-center justify-center rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-800"
+                >
+                  {GUIDES.length} Label Guides
+                </Link>
+              </div>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="flex-1">{children}</main>
 

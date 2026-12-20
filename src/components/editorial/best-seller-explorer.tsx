@@ -1,5 +1,8 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { RollingNumber } from "@/components/motion/rolling-number";
+import { staggerEnter } from "@/components/motion/presets";
 import { GlidePill } from "@/components/motion/glide-pill";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { ExternalLink } from "lucide-react";
@@ -186,20 +189,35 @@ export function BestSellerExplorer({
         </div>
 
         <p className="mb-5 text-sm text-neutral-500">
-          <span className="font-semibold text-neutral-900 num">{visible.length}</span> products
+          <span className="font-semibold text-neutral-900 num">
+            <RollingNumber value={visible.length} />
+          </span>{" "}
+          products
         </p>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((p, idx) => (
-            <BestSellerCard key={p.id} product={p} index={idx} />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {visible.map((p, idx) => (
+              <motion.div
+                key={p.id}
+                layout
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={staggerEnter(idx)}
+                className="h-full"
+              >
+                <BestSellerCard product={p} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>
   );
 }
 
-function BestSellerCard({ product: p, index }: { product: BestSeller; index: number }) {
+function BestSellerCard({ product: p }: { product: BestSeller }) {
   const spot = useSpotlight();
   const live = p.asin ? AMAZON_SNAPSHOT[p.asin] : undefined;
   const price = live?.price ?? null;
@@ -210,11 +228,10 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
   return (
     <TiltCard>
       <article
-        style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
         {...spot}
-        className="animate-stagger spotlight group h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
+        className="spotlight group h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
       >
-        <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
+        <div className="skeleton-host relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
           {p.badge && (
             <span
               className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
