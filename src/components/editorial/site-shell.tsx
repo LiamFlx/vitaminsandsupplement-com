@@ -117,7 +117,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             {/* Zone 3: utilities + primary CTA */}
             <div className="flex items-center justify-end gap-2 sm:gap-3">
-              <div className="relative hidden w-52 md:block xl:w-64">
+              <div className="relative hidden w-64 xl:block">
                 <Search
                   className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-500"
                   aria-hidden="true"
@@ -134,7 +134,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
               <Link
                 to="/guides"
-                className="btn-kinetic hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
+                className="btn-kinetic hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
               >
                 <span>{GUIDES.length} Label Guides</span>
               </Link>
