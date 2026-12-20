@@ -4,7 +4,9 @@ import { SPRING_SOFT, useSpringTransition } from "@/components/motion/presets";
 import { DesktopSearch } from "@/components/motion/expand-search";
 import { FocusRing } from "@/components/motion/focus-ring";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { CartDrawer } from "@/components/editorial/cart-drawer";
+import { RollingNumber } from "@/components/motion/rolling-number";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { GUIDES } from "@/lib/editorial/guides";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -124,6 +126,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <span>{GUIDES.length} Label Guides</span>
               </Link>
 
+              <CartButton />
+
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -158,6 +162,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <FocusRing />
+      <CartDrawer />
 
       {/* Mobile slide-over drawer. Rendered outside the header: the header's
           backdrop-filter would otherwise become the containing block for fixed children. */}
@@ -348,5 +353,26 @@ function NavLinks() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+/** Header cart: opens the cart drawer and shows the item count, rolling on change. */
+function CartButton() {
+  const { cart, setCartOpen } = useCatalogStore();
+  const count = cart.reduce((sum, entry) => sum + entry.qty, 0);
+  return (
+    <button
+      type="button"
+      onClick={() => setCartOpen(true)}
+      aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
+      className="relative inline-flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
+    >
+      <ShoppingBag className="size-5" aria-hidden="true" />
+      {count > 0 && (
+        <span className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+          <RollingNumber value={count} />
+        </span>
+      )}
+    </button>
   );
 }

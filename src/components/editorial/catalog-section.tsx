@@ -3,6 +3,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { OriginPanel } from "@/components/motion/origin-panel";
 import { RollingNumber } from "@/components/motion/rolling-number";
+import { SquashSwitch } from "@/components/motion/squash-switch";
+import { AddToCartButton } from "@/components/motion/add-to-cart-button";
 import { staggerEnter } from "@/components/motion/presets";
 import { GlidePill } from "@/components/motion/glide-pill";
 import { TiltCard } from "@/components/motion/tilt-card";
@@ -37,6 +39,7 @@ export function CatalogSection() {
 
   const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
   const [quickOrigin, setQuickOrigin] = useState<{ x: number; y: number } | null>(null);
+  const [inStockOnly, setInStockOnly] = useState(false);
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = CATALOG_PRODUCTS.filter((p) => {
@@ -47,7 +50,8 @@ export function CatalogSection() {
       p.category.toLowerCase().includes(q);
     const matchCategory = selectedCategory === "All" || p.category === selectedCategory;
     const matchBrand = selectedBrand === "All" || p.brand === selectedBrand;
-    return matchSearch && matchCategory && matchBrand;
+    const matchStock = !inStockOnly || p.available;
+    return matchSearch && matchCategory && matchBrand && matchStock;
   });
 
   const sorted = [...filtered].sort((a, b) => {
@@ -135,6 +139,7 @@ export function CatalogSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <SquashSwitch checked={inStockOnly} onChange={setInStockOnly} label="In stock only" />
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
@@ -371,6 +376,10 @@ export function CatalogSection() {
                   </div>
 
                   <div className="flex flex-col gap-2 pt-2">
+                    <AddToCartButton
+                      productId={quickViewProduct.id}
+                      disabled={!quickViewProduct.available}
+                    />
                     <a
                       href={buildAmazonDpUrl(quickViewProduct.id)}
                       target="_blank"

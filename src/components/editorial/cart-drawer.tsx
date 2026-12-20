@@ -2,7 +2,8 @@ import { ExternalLink, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { SPRING } from "@/components/motion/presets";
 import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
-import { useCatalogStore } from "@/lib/editorial/cart-store";
+import { catalogActions, useCatalogStore } from "@/lib/editorial/cart-store";
+import { HoldToConfirm } from "@/components/motion/hold-to-confirm";
 import { buildAmazonProductUrl } from "@/lib/site-config";
 
 export function CartDrawer() {
@@ -116,6 +117,16 @@ export function CartDrawer() {
                   ${subtotal.toFixed(2)}
                 </span>
               </div>
+              {cart.length > 0 && (
+                <HoldToConfirm
+                  onConfirm={() => {
+                    catalogActions.clearCart();
+                    catalogActions.showToast("Cart emptied");
+                  }}
+                >
+                  Hold to empty cart
+                </HoldToConfirm>
+              )}
               <button
                 type="button"
                 onClick={() => {

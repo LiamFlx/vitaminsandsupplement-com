@@ -6,12 +6,7 @@ export interface CartItem {
   qty: number;
 }
 
-export type SortOption =
-  | "featured"
-  | "price-asc"
-  | "price-desc"
-  | "rating-desc"
-  | "reviews-desc";
+export type SortOption = "featured" | "price-asc" | "price-desc" | "rating-desc" | "reviews-desc";
 
 interface CatalogState {
   searchQuery: string;
@@ -81,6 +76,7 @@ export const catalogActions = {
     setState({ cart: nextCart });
   },
   setCartOpen: (cartOpen: boolean) => setState({ cartOpen }),
+  clearCart: () => setState({ cart: [] }),
   showToast: (toastMessage: string) => {
     setState({ toastMessage });
     if (toastTimeout) clearTimeout(toastTimeout);
