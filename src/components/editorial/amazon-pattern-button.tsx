@@ -17,7 +17,7 @@ export function AmazonPatternButton({
   const url = buildAmazonSearchUrl(searchQuery);
 
   const baseStyles =
-    "inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:w-auto";
+    "inline-flex w-full items-center justify-center gap-2 min-h-12 rounded-lg px-4 py-3 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:w-auto";
 
   const variantStyles =
     variant === "primary"

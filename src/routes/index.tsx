@@ -67,7 +67,7 @@ function HomePage() {
             </div>
             <Link
               to="/guides"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
               View all {GUIDES.length} guides
               <ArrowRight className="size-4" />
@@ -190,7 +190,7 @@ function HomePage() {
             </div>
             <Link
               to="/methodology"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
               Read full methodology
               <ArrowRight className="size-4" />
@@ -234,7 +234,7 @@ function HomePage() {
             </div>
             <Link
               to="/comparisons"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
               All comparisons
               <ArrowRight className="size-4" />

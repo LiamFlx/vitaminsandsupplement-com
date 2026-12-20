@@ -26,7 +26,7 @@ function FooterLink({ to, children }: { to: string; children: React.ReactNode })
   return (
     <Link
       to={to}
-      className="flex min-h-11 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+      className="flex min-h-12 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
     >
       {children}
     </Link>
@@ -79,7 +79,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="editorial-container">
           <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto]">
             {/* Zone 1: brand */}
-            <Link to="/" className="flex shrink-0 items-center gap-2.5">
+            <Link to="/" className="flex min-h-12 shrink-0 items-center gap-2.5">
               <div className="flex size-9 items-center justify-center rounded-xl bg-brand-900 text-white shadow-sm">
                 <svg
                   className="size-5"
@@ -108,7 +108,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="rounded-full px-3.5 py-2 text-sm font-semibold text-neutral-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+                  className="inline-flex min-h-12 items-center rounded-full px-3.5 text-sm font-semibold text-neutral-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
                 >
                   {item.label}
                 </Link>
@@ -128,13 +128,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Search supplements…"
                   aria-label="Search supplements or brands"
-                  className="w-full rounded-full border border-transparent bg-neutral-100 py-2 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                  className="w-full rounded-full border border-transparent bg-neutral-100 py-2.5 pr-4 pl-10 text-base transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
                 />
               </div>
 
               <Link
                 to="/guides"
-                className="btn-kinetic hidden items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
+                className="btn-kinetic hidden min-h-12 items-center gap-2 rounded-full bg-brand-900 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
               >
                 <span>{GUIDES.length} Label Guides</span>
               </Link>
@@ -165,7 +165,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search supplements or brands..."
                 aria-label="Search supplements or brands"
-                className="w-full rounded-full border border-transparent bg-neutral-100 py-2.5 pr-4 pl-10 text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-full border border-transparent bg-neutral-100 py-3 pr-4 pl-10 text-base md:text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
               />
             </div>
           </div>
@@ -236,7 +236,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 gap-x-7 gap-y-9 min-[561px]:grid-cols-2 min-[901px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
             {/* Brand column */}
             <div className="min-[561px]:col-span-2 min-[901px]:col-span-1">
-              <Link to="/" className="inline-flex min-h-11 items-center text-sm font-bold tracking-wide text-white uppercase">
+              <Link to="/" className="inline-flex min-h-12 items-center text-sm font-bold tracking-wide text-white uppercase">
                 VitaminsandSupplement.com
               </Link>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#CFE8DA]">
@@ -281,7 +281,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <FooterLink to="/about">About</FooterLink>
               <a
                 href="mailto:editorial@vitaminsandsupplement.com"
-                className="flex min-h-11 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+                className="flex min-h-12 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
               >
                 Contact
               </a>

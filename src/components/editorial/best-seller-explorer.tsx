@@ -123,7 +123,7 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 aria-label="Filter by brand"
-                className="rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+                className="min-h-12 rounded-xl border border-neutral-200 bg-white px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
               >
                 {brands.map((b) => (
                   <option key={b} value={b}>
@@ -136,7 +136,7 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
               aria-label="Sort products"
-              className="rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+              className="min-h-12 rounded-xl border border-neutral-200 bg-white px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
             >
               {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
                 <option key={k} value={k}>
@@ -160,7 +160,7 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(c)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex min-h-12 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-all duration-200 ${
                   active
                     ? "border-brand-900 bg-brand-900 text-white shadow-sm"
                     : "border-neutral-200 bg-white text-neutral-600 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-800"

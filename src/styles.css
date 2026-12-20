@@ -411,3 +411,15 @@
     scrollbar-width: none;
   }
 }
+
+/* Mobile tap targets: email links in body copy get a 48px hit area. */
+a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
+
+/* Mobile tap targets: every Amazon link gets a 48px hit area. */
+a[href*="amazon.com"] {
+  min-height: 3rem;
+}

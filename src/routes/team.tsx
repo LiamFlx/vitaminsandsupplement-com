@@ -81,7 +81,7 @@ function TeamPage() {
         children={
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition hover:border-brand-400"
+            className="inline-flex items-center min-h-12 gap-2 rounded-full border border-brand-200 bg-white px-4 text-sm font-semibold text-brand-800 transition hover:border-brand-400"
           >
             <Mail className="size-4" aria-hidden="true" />
             Contact the team: {CONTACT_EMAIL}
@@ -122,7 +122,7 @@ function TeamPage() {
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 text-sm">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800"
+                    className="inline-flex min-h-12 items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800"
                   >
                     <Mail className="size-3.5" aria-hidden="true" />
                     Email
@@ -133,7 +133,7 @@ function TeamPage() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-neutral-600 hover:text-brand-700"
+                      className="inline-flex min-h-12 items-center gap-1 font-semibold text-neutral-600 hover:text-brand-700"
                     >
                       {link.label}
                       <ExternalLink className="size-3" aria-hidden="true" />

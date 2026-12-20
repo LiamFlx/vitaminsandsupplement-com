@@ -34,7 +34,7 @@ function GuidesIndexPage() {
                 type="button"
                 onClick={() => setSelectedCategory("all")}
                 aria-pressed={selectedCategory === "all"}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
                   selectedCategory === "all"
                     ? "bg-primary-700 text-white"
                     : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
@@ -48,7 +48,7 @@ function GuidesIndexPage() {
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   aria-pressed={selectedCategory === cat.id}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
                     selectedCategory === cat.id
                       ? "bg-primary-700 text-white"
                       : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"

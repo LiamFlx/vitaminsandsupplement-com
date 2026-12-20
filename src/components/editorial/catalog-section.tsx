@@ -93,7 +93,7 @@ export function CatalogSection() {
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedCategory(cat)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ${
+              className={`inline-flex min-h-12 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-all duration-200 ${
                 active
                   ? "scale-[1.02] border-brand-900 bg-brand-900 text-white shadow-sm"
                   : "border-neutral-200 bg-white text-neutral-600 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-800"
@@ -126,7 +126,7 @@ export function CatalogSection() {
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
             aria-label="Filter by brand"
-            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+            className="min-h-12 rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
           >
             <option value="All">All Brands</option>
             {ALL_BRANDS.map((brand) => (
@@ -140,7 +140,7 @@ export function CatalogSection() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             aria-label="Sort products"
-            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+            className="min-h-12 rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -197,7 +197,7 @@ export function CatalogSection() {
                 <button
                   type="button"
                   onClick={() => setQuickViewProduct(p)}
-                  className="absolute right-3 bottom-3 rounded-full border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                  className="absolute right-3 bottom-3 inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white/95 px-4 text-sm font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                 >
                   Quick view
                 </button>

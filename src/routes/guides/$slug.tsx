@@ -86,7 +86,7 @@ function GuideDetailPage() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <Link
               to="/guides"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${meta.link}`}
+              className={`inline-flex min-h-12 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition ${meta.link}`}
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               All guides
@@ -111,7 +111,7 @@ function GuideDetailPage() {
                   <li key={i}>
                     <a
                       href={`#section-${i + 1}`}
-                      className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                      className="-ml-px flex min-h-12 items-center border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
                     >
                       <span className="mr-2 font-semibold text-brand-700 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
@@ -124,7 +124,7 @@ function GuideDetailPage() {
                   <li>
                     <a
                       href="#label-checklist"
-                      className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                      className="-ml-px flex min-h-12 items-center border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
                     >
                       Bottle label checklist
                     </a>
@@ -168,7 +168,9 @@ function GuideDetailPage() {
                 )}
 
                 {section.table && (
-                  <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+                  <>
+                  <p className="mt-8 text-xs font-medium text-neutral-500 md:hidden">Swipe sideways to see every column →</p>
+                  <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
                     <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                       <thead>
                         <tr className="border-b border-line bg-neutral-50 text-xs font-bold tracking-wider text-neutral-600 uppercase">
@@ -195,6 +197,7 @@ function GuideDetailPage() {
                       </tbody>
                     </table>
                   </div>
+                  </>
                 )}
 
                 {section.bullets && (
@@ -258,7 +261,7 @@ function GuideDetailPage() {
                           href={p.url}
                           target="_blank"
                           rel="sponsored noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+                          className="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
                         >
                           View on Amazon
                           <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -339,7 +342,7 @@ function GuideDetailPage() {
             <h2 className="font-serif text-3xl font-bold text-neutral-900">Continue reading</h2>
             <Link
               to="/guides"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
             >
               All guides
               <ArrowRight className="size-4" aria-hidden="true" />

@@ -143,7 +143,7 @@ export function DecisionHelper() {
             <Link
               to="/guides/$slug"
               params={{ slug: outcome.guideSlug }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800"
             >
               Read the full guide first
               <ArrowRight className="size-3.5" />

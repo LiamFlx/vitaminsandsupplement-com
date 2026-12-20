@@ -66,7 +66,7 @@ function AboutPage() {
                 {SITE_CONFIG.associatesTag}
               </code>
               ). Read full details in our{" "}
-              <Link to="/affiliate-disclosure" className="font-semibold text-primary-700 underline">
+              <Link to="/affiliate-disclosure" className="inline-flex min-h-12 items-center font-semibold text-primary-700 underline">
                 Affiliate Disclosure
               </Link>
               .
@@ -80,7 +80,7 @@ function AboutPage() {
               write to{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="font-semibold text-primary-700 underline"
+                className="inline-flex min-h-12 items-center font-semibold text-primary-700 underline"
               >
                 {SITE_CONFIG.contactEmail}
               </a>

@@ -51,14 +51,15 @@ function ComparisonsPage() {
             <Link
               to="/guides/$slug"
               params={{ slug: "glycinate-vs-citrate-vs-threonate" }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800"
             >
               Read full magnesium comparison
               <ArrowRight className="size-3.5" />
             </Link>
           </div>
 
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+          <p className="mt-5 text-xs font-medium text-neutral-500 md:hidden">Swipe sideways to see every column →</p>
+          <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
@@ -107,7 +108,7 @@ function ComparisonsPage() {
             <Link
               to="/guides/$slug"
               params={{ slug: "vitamin-d3-with-k2" }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800"
             >
               Read D3 + K2 guide
               <ArrowRight className="size-3.5" />
@@ -152,14 +153,15 @@ function ComparisonsPage() {
             <Link
               to="/guides/$slug"
               params={{ slug: "omega-3-labels" }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800"
             >
               Read Omega-3 label guide
               <ArrowRight className="size-3.5" />
             </Link>
           </div>
 
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+          <p className="mt-5 text-xs font-medium text-neutral-500 md:hidden">Swipe sideways to see every column →</p>
+          <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
