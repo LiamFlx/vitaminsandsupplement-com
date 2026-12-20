@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { GUIDES, type CategoryId } from "@/lib/editorial/guides";
+import { getGuideImage } from "@/lib/editorial/guide-images";
 import { CATEGORIES } from "@/lib/editorial/patterns";
 
 export const Route = createFileRoute("/guides/")({
@@ -60,32 +61,62 @@ function GuidesIndexPage() {
       </InnerPageHero>
 
 
-      <section className="py-12">
-        <div className="editorial-container grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredGuides.map((guide) => (
-            <Link
-              key={guide.slug}
-              to="/guides/$slug"
-              params={{ slug: guide.slug }}
-              {...spot}
-              className="group spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary-300 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs text-neutral-500">
-                  <span className="font-semibold text-primary-700">{guide.categoryLabel}</span>
-                  <span>{guide.readTime}</span>
-                </div>
-                <h2 className="mt-2.5 font-serif text-xl font-bold text-neutral-900 group-hover:text-primary-700">
-                  {guide.title}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
-              </div>
-              <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700">
-                Read guide
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </div>
-            </Link>
-          ))}
+      <section className="border-t border-neutral-200 bg-white py-16 lg:py-24">
+        <div className="editorial-container">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+                {selectedCategory === "all" ? "All guides" : CATEGORIES.find((c) => c.id === selectedCategory)?.name}
+              </span>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+                {filteredGuides.length} {filteredGuides.length === 1 ? "guide" : "guides"}
+              </h2>
+            </div>
+            <p className="text-sm text-neutral-500">Each guide ends with a label checklist and a shopping search.</p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+            {filteredGuides.map((guide, index) => {
+              const image = getGuideImage(guide.slug);
+              const lead = index === 0 && filteredGuides.length > 2;
+              return (
+                <Link
+                  key={guide.slug}
+                  to="/guides/$slug"
+                  params={{ slug: guide.slug }}
+                  {...spot}
+                  className={`group card-hover spotlight relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white ${lead ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                >
+                  {image && (
+                    <div className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${lead ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        className="size-full object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-semibold text-brand-800">
+                        {guide.categoryLabel}
+                      </span>
+                      <span className="text-neutral-500">{guide.readTime}</span>
+                    </div>
+                    <h2 className="mt-3 font-serif text-xl font-bold text-neutral-900 group-hover:text-brand-600">
+                      {guide.shortTitle}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
+                  </div>
+                  <div className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                    Read guide
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
     </SiteShell>
