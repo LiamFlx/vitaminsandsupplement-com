@@ -51,8 +51,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Minerals",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "A '400 mg Magnesium' front label rarely tells the whole story. Learn how the bound form, the elemental amount, and 'buffered' blends change what you actually get.",
+    summary: "The '400 mg' on a magnesium label is rarely all absorbable. Learn how the form, the elemental amount, and blends change what you get.",
     featured: true,
     keyTakeaways: [
       "Elemental magnesium, the mineral weight your body uses, is the number to compare. The compound weight on the front is not.",
@@ -173,8 +172,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Minerals",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "A side-by-side look at the three most searched magnesium forms: gut tolerance, elemental density, cost per 100 mg, and the goals each one fits.",
+    summary: "Glycinate, citrate, and threonate compared on gut tolerance, elemental amount, cost, and the goals each form suits.",
     featured: true,
     keyTakeaways: [
       "Glycinate is the default choice when digestive comfort matters most.",
@@ -289,8 +287,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Fat-Soluble Vitamins",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "How to read mcg and IU on Vitamin D3 labels, why carrier oils matter for absorption, and why a 25(OH)D blood test beats guessing at high doses.",
+    summary: "How to read IU and mcg on a vitamin D3 label, why carrier oils matter, and when a blood test beats guessing at high doses.",
     featured: true,
     keyTakeaways: [
       "1 mcg equals 40 IU. So 1,000 IU is 25 mcg, 2,000 IU is 50 mcg, and 5,000 IU is 125 mcg.",
@@ -405,8 +402,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Fat-Soluble Vitamins",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "How Vitamin D3 and Vitamin K2 work together around calcium, how MK-7 and MK-4 differ on the label, and when a combined bottle is worth it or best avoided.",
+    summary: "When a D3 and K2 combination makes sense, how MK-7 and MK-4 appear on labels, and who should check with a clinician first.",
     featured: false,
     keyTakeaways: [
       "Vitamin D helps the gut absorb calcium. Vitamin K2 activates proteins that direct calcium toward bone rather than soft tissue.",
@@ -520,8 +516,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Omega Fatty Acids",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "A '1,000 mg fish oil' label rarely means 1,000 mg of omega-3s. Here is how to find the EPA and DHA, judge the form, and check freshness before you buy.",
+    summary: "A '1,000 mg fish oil' label rarely means 1,000 mg of omega-3s. Find the EPA and DHA amounts, check the form, and judge freshness.",
     featured: true,
     keyTakeaways: [
       "Ignore the large 'Total Fish Oil' number. Your real dose is the EPA and DHA lines in the Supplement Facts panel, added together per serving.",
@@ -619,8 +614,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Why 'Women's 40+' marketing often highlights minor herbal blends while missing the label details that matter: iron status, B12 absorption, choline, and reasonable doses.",
+    summary: "After 40, choose a multivitamin by iron status, B12 absorption, and sensible doses, not by the herbal blends on the front.",
     featured: false,
     keyTakeaways: [
       "Iron needs depend on menstrual status and ferritin. Women who still have heavy periods may need iron, while many postmenopausal women do better with an iron-free formula.",
@@ -735,8 +729,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "A five-part inspection you can run in about 30 seconds on any supplement bottle, from serving size math to proprietary blend red flags.",
+    summary: "A five-step check you can run in about 30 seconds on any supplement label, from serving-size math to proprietary blends.",
     featured: true,
     keyTakeaways: [
       "Start with Serving Size and Servings Per Container. Front-label numbers often assume two or three capsules.",
@@ -852,8 +845,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Why 'GMP Certified' or 'Lab Tested' on a label is not the same as independent verification, and what USP, NSF, and Informed Choice actually check.",
+    summary: "What USP, NSF, and Informed Choice actually verify, why 'GMP certified' is not the same, and what a missing seal means.",
     featured: false,
     keyTakeaways: [
       "Under DSHEA, supplements generally do not need FDA approval for efficacy or purity before they are sold.",
@@ -968,7 +960,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Minerals",
     readTime: "12 min read",
     updatedAt: "December 2026",
-    summary: "Not all magnesium supplements are the same. Learn which forms work best for sleep, brain health, constipation, and general deficiency—plus how absorption and dosage really work.",
+    summary: "Which magnesium forms suit sleep, brain health, constipation, and general deficiency, and how absorption and dose work.",
     featured: false,
     keyTakeaways: [
       "Match the form to the goal rather than chasing a single “best” version.",
@@ -1204,7 +1196,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Minerals",
       readTime: "13 min read",
       updatedAt: "December 2026",
-      summary: "Essential minerals power everything from energy production and bone strength to immune function and heart rhythm. See which ones most people fall short on and how to prioritize them.",
+      summary: "The essential minerals most people fall short on, what each one does, and how to decide which to prioritize.",
       featured: false,
       keyTakeaways: [
         "Magnesium, calcium, iron, zinc, and potassium are consistently ranked among the most critical minerals due to their wide-ranging roles and common dietary shortfalls.",
@@ -1398,8 +1390,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Plain creatine monohydrate at 3 to 5 grams a day is the best-supported form for strength and training. Here is how to dose it, how to read the label, and how the formats compare.",
+    summary: "Creatine monohydrate at 3 to 5 grams a day is the best-supported form for strength training. Here is how to dose and check the label.",
     featured: false,
     keyTakeaways: [
       "Plain creatine monohydrate at 3 to 5 grams a day is the form with the most research behind it.",
@@ -1521,8 +1512,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Pick a multivitamin by testing, life stage, and format rather than brand hype. Here is what to check on the label before you buy.",
+    summary: "Choose a multivitamin by testing, life stage, and format. Here is what to check on the label before you buy.",
     featured: false,
     keyTakeaways: [
       "Independent testing checks that a product contains what its label says and screens for contaminants.",
@@ -1641,8 +1631,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "Most healthy adults who eat a varied diet do not need a daily vitamin supplement. Vitamin D, B12, and folate are the most common candidates, depending on age, diet, sun exposure, and pregnancy plans.",
+    summary: "Most healthy adults on a varied diet need no daily vitamin. Vitamin D, B12, and folate are the usual exceptions to check.",
     featured: false,
     keyTakeaways: [
       "Most healthy adults on a varied diet do not need a daily multivitamin.",
@@ -1766,8 +1755,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "The five supplements most adults are most likely to need are vitamin D3, vitamin B12, folate, magnesium, and omega-3 fatty acids, each for a specific reason. Here is a short, evidence-based starting list and the cautions that come with it.",
+    summary: "Five supplements adults most often need: vitamin D3, B12, folate, magnesium, and omega-3. Each has a specific reason and caution.",
     featured: false,
     keyTakeaways: [
       "Vitamin D3 is the top choice for people with limited sun exposure. The adult RDA is 600 IU per day for ages 19 to 70.",
@@ -1893,8 +1881,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "The 13 essential vitamins are A, C, D, E, and K, plus eight B vitamins. Here is what each one does, which foods supply it, and what a shortage can look like.",
+    summary: "The 13 essential vitamins, what each one does, which foods supply it, and what a shortage can look like.",
     featured: false,
     keyTakeaways: [
       "The 13 essential vitamins are A, C, D, E, K, and eight B vitamins.",
@@ -2020,8 +2007,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "8 min read",
     updatedAt: "December 2026",
-    summary:
-      "The top 10 supplements for most adults are ranked by how common the gap is, how strong the evidence is for the stated benefit, and how wide the safety margin is.",
+    summary: "The top 10 supplements for most adults, ranked by how common the gap is, how strong the evidence is, and the safety margin.",
     featured: false,
     keyTakeaways: [
       "Vitamin D3 and omega-3 fatty acids rank first for their common gaps and broad evidence base.",
@@ -2143,8 +2129,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "The Nutrition Facts label lists calories, nutrients, and %Daily Value for one serving of a packaged food. Here is how to read it quickly, and how it differs from the Supplement Facts panel on supplements.",
+    summary: "How to read the Nutrition Facts label on food in a minute, and how it differs from the Supplement Facts panel.",
     featured: false,
     keyTakeaways: [
       "Start with the serving size, because every number on the label refers to one serving.",
@@ -2279,8 +2264,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "A %DV of 20% or more is considered high on a food or supplement label, and 5% or less is considered low. Here is what each level means for nutrients to limit and nutrients to get enough of.",
+    summary: "A %DV of 20% or more is high and 5% or less is low. Here is what each level means for nutrients to limit or get enough of.",
     featured: false,
     keyTakeaways: [
       "A %DV of 5% or less is low, and 20% or more is high, according to FDA labeling rules.",
@@ -2405,8 +2389,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "To read a vitamin label, find the amount per serving, check its unit (mg, mcg, or IU), compare the % Daily Value, and confirm the form and any upper limit. This guide covers supplements and fortified foods.",
+    summary: "Check the amount, unit, %DV, form, and upper limit on any vitamin label, in that order.",
     featured: false,
     keyTakeaways: [
       "Check the unit on every vitamin. Milligrams, micrograms, and IU measure different amounts, and they are not interchangeable.",
@@ -2535,8 +2518,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "The cross on a Supplement Facts panel is a dagger (†). It means the FDA has not established a Daily Value for that ingredient. Here is what it means and how to evaluate an ingredient that has no %DV.",
+    summary: "The cross on a Supplement Facts panel is a dagger. It means no Daily Value has been set, not that the ingredient is unsafe.",
     featured: false,
     keyTakeaways: [
       "The dagger (†) means 'Daily Value not established,' according to the FDA's labeling rules.",
@@ -2662,8 +2644,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Supplement tablets are compressed powders used for bulky minerals, extended-release formulas, and long-lasting stock. Here is what tablets are for and how to read a tablet label, especially the Other Ingredients list.",
+    summary: "Why manufacturers choose tablets for bulky minerals and extended release, and how to read a tablet's Other Ingredients list.",
     featured: false,
     keyTakeaways: [
       "Tablets suit bulky minerals such as calcium and magnesium, because they hold more material than most capsules.",
@@ -2787,8 +2768,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "6 min read",
     updatedAt: "December 2026",
-    summary:
-      "Supplement capsules come as two-piece hard capsules, softgels, and liquid-filled capsules, and the shell material is listed in Other Ingredients. Here is what each capsule type is for and when the shell matters.",
+    summary: "Hard capsules, softgels, and liquid-filled capsules compared, and when the shell material matters for your diet.",
     featured: false,
     keyTakeaways: [
       "The three common capsule types are two-piece hard capsules, softgels, and liquid-filled hard capsules.",
@@ -2917,8 +2897,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "To read a food label for healthy eating, check the serving size, the Nutrition Facts panel, and the ingredient list rather than the front-of-package claims. This routine takes under 30 seconds per item.",
+    summary: "A seven-step routine for reading food labels in under 30 seconds, and why the back of the package matters more than the front.",
     featured: false,
     keyTakeaways: [
       "Front-of-package phrases such as 'All Natural' or 'Lightly Sweetened' are marketing. Check the back of the package.",
@@ -3041,7 +3020,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Label Literacy",
       readTime: "7 min read",
       updatedAt: "December 2026",
-      summary: "Supplement Facts panels follow FDA rules in Title 21 of the Code of Federal Regulations, section 101.36, so the layout and order of nutrients are predictable. This guide shows three illustrative layouts, for a multivitamin, a botanical product and a proprietary blend, and it lists the elements a supplement bottle must carry outside the panel.",
+      summary: "Three illustrative Supplement Facts layouts, and the elements every supplement bottle must show outside the panel.",
       featured: false,
       keyTakeaways: [
         "Nutrients with established Daily Values appear above the heavy line and show a %DV.",
@@ -3235,7 +3214,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Label Literacy",
       readTime: "8 min read",
       updatedAt: "December 2026",
-      summary: "Some food labels, such as USDA Organic, gluten-free and low sodium, have legal definitions, while others, such as \"natural,\" are largely unregulated marketing. This guide explains 10 common food labels and what each one guarantees, so you can shop with confidence.",
+      summary: "What USDA Organic, gluten-free, low sodium, and ten other food claims legally mean, and which ones are only marketing.",
       featured: false,
       keyTakeaways: [
         "USDA Organic requires at least 95% organic ingredients for the \"Organic\" label, and 100% for \"100% Organic.\"",
@@ -3372,7 +3351,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Daily Foundations",
       readTime: "8 min read",
       updatedAt: "December 2026",
-      summary: "Vitamin and mineral supplements help when a diagnosed deficiency, a higher need or poor absorption is present, and they are not a substitute for food for most healthy adults. This guide is for adults deciding whether to take a supplement, and it explains when they help, when they can cause harm and how to read the label.",
+      summary: "When vitamin and mineral supplements help, when they can cause harm, and how to read a label before you buy.",
       featured: false,
       keyTakeaways: [
         "Vitamins are organic compounds your body needs in small amounts for metabolism, energy and cell repair.",
@@ -3543,7 +3522,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Daily Foundations",
       readTime: "8 min read",
       updatedAt: "December 2026",
-      summary: "Vitamins and minerals are micronutrients that your body needs in small amounts to run its metabolism, and most healthy adults get them from a varied diet of minimally processed foods. This guide explains what each vitamin and key mineral does, where to find it in food and when a supplement may be needed. It uses US reference values throughout.",
+      summary: "What each vitamin and key mineral does, which foods supply it, and when a supplement may be needed.",
       featured: false,
       keyTakeaways: [
         "There are 13 vitamins, and 8 of them are B vitamins.",
@@ -3742,7 +3721,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Daily Foundations",
       readTime: "6 min read",
       updatedAt: "December 2026",
-      summary: "A vitamin is one of 13 organic nutrients your body needs in small amounts, while a supplement is any product taken by mouth to add nutrients or other substances to your diet. This guide is for adults who are deciding whether they need a vitamin, a supplement, or neither, and it explains how to tell the two apart on a label. Key Takeaways - Every vitamin is a nutrient, but a supplement can contain vitamins, minerals, herbs, amino acids or other substances. - The 13 vitamins are A, C, D, E and K, plus eight B vitamins. - The FDA does not approve dietary supplements for effectiveness before they are sold. - The Supplement Facts panel lists the amount per serving, and the % Daily Value shows how much one serving contributes to a full day. ---",
+      summary: "A vitamin is one nutrient; a supplement is any product taken to add to your diet. Here is how to tell them apart on a label.",
       featured: false,
       keyTakeaways: [],
       sections: [
@@ -3878,7 +3857,7 @@ export const GUIDES: Guide[] = [
       categoryLabel: "Daily Foundations",
       readTime: "7 min read",
       updatedAt: "December 2026",
-      summary: "Most healthy adult men who eat a varied diet need few or no supplements, and the nutrients most often worth checking are vitamin D, magnesium, vitamin B12 and omega-3 fatty acids, depending on diet and age. This guide is for adult men deciding which vitamins or supplements to consider and which to skip. Key Takeaways - The adult male RDA for iron is 8 mg per day, so men usually do not need iron supplements unless bloodwork shows a deficiency. - Adults ages 19 to 70 need 15 mcg (600 IU) of vitamin D per day, with a tolerable upper intake level of 100 mcg (4,000 IU). - Adult men need 11 mg of zinc per day, and supplemental zinc above 40 mg per day can cause copper deficiency. - No supplement has been shown to reliably prevent prostate cancer or heart disease. ---",
+      summary: "Most healthy men on a varied diet need few supplements. Check vitamin D, magnesium, B12, and omega-3 first, based on diet and age.",
       featured: false,
       keyTakeaways: [],
       sections: [
@@ -4022,8 +4001,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Daily Foundations",
     readTime: "8 min read",
     updatedAt: "December 2026",
-    summary:
-      "Natural supplements come from plants, herbs, algae, fish, and other natural sources, and their evidence ranges from strong to weak. This list covers common options, what research shows for each, and the main cautions.",
+    summary: "Common natural supplements, what the evidence shows for each, and the interactions and cautions to check first.",
     featured: false,
     keyTakeaways: [
       "'Natural' describes the source of an ingredient. It does not tell you whether the product is safe or effective.",
@@ -4151,8 +4129,7 @@ export const GUIDES: Guide[] = [
     categoryLabel: "Label Literacy",
     readTime: "7 min read",
     updatedAt: "December 2026",
-    summary:
-      "The best online vitamin store is the one that shows complete labels, names its manufacturers, publishes testing information, and states its shipping and return policies before checkout.",
+    summary: "Choose an online vitamin store by its labels, named manufacturers, testing evidence, and clear shipping and return policies.",
     featured: false,
     keyTakeaways: [
       "Judge a store by its listings: full Supplement Facts panels, named manufacturers, and testing evidence.",

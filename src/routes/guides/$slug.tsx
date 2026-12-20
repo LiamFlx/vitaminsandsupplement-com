@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ShoppingBag } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { getGuideImage } from "@/lib/editorial/guide-images";
@@ -46,106 +46,107 @@ function GuideDetailPage() {
         maxWidth="max-w-6xl"
         compact
         children={
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <Link
               to="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               All guides
             </Link>
-            <span className="text-xs text-neutral-500">
-              {guide.readTime} · Reviewed {guide.updatedAt}
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
+              <Clock className="size-3.5" aria-hidden="true" />
+              {guide.readTime}
             </span>
+            <span className="text-xs font-medium text-white/80">Reviewed {guide.updatedAt}</span>
           </div>
         }
       />
 
       <div className="editorial-container max-w-6xl py-12 sm:py-16">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Side panel: takeaways and the section index (first on phones) */}
-          <aside className="lg:order-2 lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-2xl border border-brand-200/80 bg-brand-50/70 p-6 shadow-sm">
-                <h2 className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
-                  Key takeaways
-                </h2>
-                <ul className="mt-4 space-y-3.5 text-[15px] leading-relaxed text-neutral-800">
-                  {guide.keyTakeaways.map((point) => (
-                    <li key={point} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-1 size-4 shrink-0 text-brand-600" aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {guide.sections.length > 1 && (
-                <nav
-                  aria-label="In this guide"
-                  className="hidden rounded-2xl border border-line bg-surface p-6 lg:block"
-                >
-                  <p className="text-xs font-bold tracking-[0.16em] text-neutral-500 uppercase">
-                    In this guide
-                  </p>
-                  <ol className="mt-4 space-y-2.5 text-sm text-neutral-700">
-                    {guide.sections.map((section, i) => (
-                      <li key={section.heading}>
-                        <a
-                          href={`#section-${i + 1}`}
-                          className="group flex gap-3 rounded-lg transition hover:text-brand-700"
-                        >
-                          <span className="font-serif font-bold text-brand-600 num">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="leading-snug group-hover:underline">{section.heading}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              )}
-            </div>
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12">
+          {/* Section index: sticky on desktop, hidden on phones */}
+          <aside className="hidden lg:col-span-3 lg:block">
+            <nav aria-label="In this guide" className="sticky top-28">
+              <p className="text-xs font-bold tracking-[0.16em] text-neutral-500 uppercase">In this guide</p>
+              <ol className="mt-4 space-y-1 border-l border-line">
+                {guide.sections.map((section, i) => (
+                  <li key={i}>
+                    <a
+                      href={`#section-${i + 1}`}
+                      className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                    >
+                      <span className="mr-2 font-semibold text-brand-700 tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {section.heading}
+                    </a>
+                  </li>
+                ))}
+                {guide.labelChecklist.length > 0 && (
+                  <li>
+                    <a
+                      href="#label-checklist"
+                      className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                    >
+                      Bottle label checklist
+                    </a>
+                  </li>
+                )}
+              </ol>
+            </nav>
           </aside>
 
-          <article className="min-w-0 lg:order-1 lg:col-span-8">
+          <article className="min-w-0 lg:col-span-9">
+            {/* At a glance: the takeaways, above the body */}
+            <div className="rounded-2xl border border-brand-200/80 bg-brand-50/60 p-6 sm:p-8">
+              <h2 className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">At a glance</h2>
+              <ul className="mt-4 grid gap-x-8 gap-y-4 text-[15px] leading-relaxed text-neutral-800 sm:grid-cols-2">
+                {guide.keyTakeaways.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-brand-600" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {guide.sections.map((section, i) => (
-              <section
-                key={section.heading}
-                id={`section-${i + 1}`}
-                className={`scroll-mt-28 ${i > 0 ? "mt-14 border-t border-line pt-14" : ""}`}
-              >
+              <section key={i} id={`section-${i + 1}`} className="scroll-mt-28 mt-14 border-t border-line pt-12 first:mt-12">
                 <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">
                   Section {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-2 font-serif text-3xl leading-tight font-bold text-neutral-900 sm:text-[2rem]">
+                <h2 className="mt-2 font-serif text-3xl leading-tight font-bold text-neutral-900 sm:text-[2.1rem]">
                   {section.heading}
                 </h2>
-                <div className="mt-6 max-w-prose space-y-5 text-[17px] leading-[1.75] text-neutral-700">
-                  {section.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
+
+                {section.paragraphs.length > 0 && (
+                  <div className="mt-5 max-w-[68ch] space-y-5 text-[17px] leading-[1.8] text-neutral-700">
+                    {section.paragraphs.map((p, pi) => (
+                      <p key={pi}>{p}</p>
+                    ))}
+                  </div>
+                )}
 
                 {section.table && (
-                  <div className="mt-7 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+                  <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
                     <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                       <thead>
                         <tr className="border-b border-line bg-neutral-50 text-xs font-bold tracking-wider text-neutral-600 uppercase">
-                          {section.table.headers.map((h) => (
-                            <th key={h} className="px-4 py-3.5 font-bold">
+                          {section.table.headers.map((h, hi) => (
+                            <th key={hi} className="px-4 py-3.5 font-bold">
                               {h}
                             </th>
                           ))}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line">
-                        {section.table.rows.map((row) => (
-                          <tr key={row.join("|")} className="hover:bg-brand-50/40">
+                        {section.table.rows.map((row, ri) => (
+                          <tr key={ri} className="hover:bg-brand-50/40">
                             {row.map((cell, ci) => (
                               <td
-                                key={`${ci}-${cell}`}
-                                className={`px-4 py-3.5 align-top ${ci === 0 ? "font-semibold text-neutral-900" : "text-neutral-700"}`}
+                                key={ci}
+                                className={`px-4 py-3.5 align-top leading-relaxed ${ci === 0 ? "font-semibold text-neutral-900" : "text-neutral-700"}`}
                               >
                                 {cell}
                               </td>
@@ -158,9 +159,9 @@ function GuideDetailPage() {
                 )}
 
                 {section.bullets && (
-                  <ul className="mt-7 max-w-prose divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-                    {section.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3 px-5 py-4 text-[15px] leading-relaxed text-neutral-700">
+                  <ul className="mt-8 max-w-[68ch] divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+                    {section.bullets.map((b, bi) => (
+                      <li key={bi} className="flex items-start gap-3 px-5 py-4 text-[15px] leading-relaxed text-neutral-700">
                         <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
                         <span>{b}</span>
                       </li>
@@ -171,65 +172,63 @@ function GuideDetailPage() {
             ))}
 
             {/* Label checklist */}
-            <section className="mt-14 overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+            <section
+              id="label-checklist"
+              className="scroll-mt-28 mt-14 overflow-hidden rounded-3xl border border-line bg-surface shadow-sm"
+            >
               <div className="border-b border-line bg-neutral-50/70 px-6 py-5 sm:px-8">
                 <h2 className="font-serif text-2xl font-bold text-neutral-900">Bottle label checklist</h2>
                 <p className="mt-1 text-sm text-neutral-600">
                   Verify these items on the Supplement Facts panel before choosing a product.
                 </p>
               </div>
-              <ul className="divide-y divide-line">
-                {guide.labelChecklist.map((item) => (
-                  <li key={item} className="flex items-start gap-3 px-6 py-4 text-[15px] text-neutral-800 sm:px-8">
-                    <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-brand-600" aria-hidden="true" />
-                    <span>{item}</span>
+              <ol className="divide-y divide-line">
+                {guide.labelChecklist.map((item, ii) => (
+                  <li key={ii} className="flex items-start gap-4 px-6 py-4 text-[15px] text-neutral-800 sm:px-8">
+                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-800 tabular-nums">
+                      {ii + 1}
+                    </span>
+                    <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </section>
 
-            {guide.internalBuy && (
-              <section className="mt-10 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
-                <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
-                  Shop on this site
+            {/* Next steps: on-site catalog and Amazon search, side by side on larger screens */}
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {guide.internalBuy && (
+                <section className="flex flex-col rounded-3xl border border-neutral-200 bg-white p-6 sm:p-7">
+                  <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">Shop on this site</span>
+                  <h2 className="mt-2 font-serif text-xl font-bold text-neutral-900">{guide.internalBuy.title}</h2>
+                  <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">{guide.internalBuy.description}</p>
+                  <div className="mt-auto pt-6">
+                    <Link
+                      to="/"
+                      hash={guide.internalBuy.hash}
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-800 px-6 text-sm font-semibold text-white transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+                    >
+                      {guide.internalBuy.buttonLabel}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </section>
+              )}
+
+              <section className="flex flex-col rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-7">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
+                  <ShoppingBag className="size-3.5" aria-hidden="true" />
+                  Shopping search
                 </span>
-                <h2 className="mt-2 font-serif text-2xl font-bold text-neutral-900">
-                  {guide.internalBuy.title}
-                </h2>
-                <p className="mt-2 max-w-prose text-[15px] leading-relaxed text-neutral-700">
-                  {guide.internalBuy.description}
-                </p>
-                <div className="mt-6">
-                  <Link
-                    to="/"
-                    hash={guide.internalBuy.hash}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-800 px-6 text-sm font-semibold text-white transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
-                  >
-                    {guide.internalBuy.buttonLabel}
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
+                <h2 className="mt-2 font-serif text-xl font-bold text-neutral-900">{guide.amazonPattern.title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">{guide.amazonPattern.description}</p>
+                <div className="mt-auto pt-6">
+                  <AmazonPatternButton
+                    searchQuery={guide.amazonPattern.searchQuery}
+                    label={guide.amazonPattern.buttonLabel}
+                  />
                 </div>
               </section>
-            )}
-
-            {/* Amazon search pattern */}
-            <section className="mt-10 rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-8">
-              <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
-                Shopping search
-              </span>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-neutral-900">
-                {guide.amazonPattern.title}
-              </h2>
-              <p className="mt-2 max-w-prose text-[15px] leading-relaxed text-neutral-700">
-                {guide.amazonPattern.description}
-              </p>
-              <div className="mt-6">
-                <AmazonPatternButton
-                  searchQuery={guide.amazonPattern.searchQuery}
-                  label={guide.amazonPattern.buttonLabel}
-                />
-              </div>
-            </section>
+            </div>
           </article>
         </div>
 
