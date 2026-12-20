@@ -1,4 +1,5 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
+import { cardLinkHandler } from "@/components/editorial/card-link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { RollingNumber } from "@/components/motion/rolling-number";
@@ -229,7 +230,10 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
     <TiltCard>
       <article
         {...spot}
-        className="spotlight group h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
+        onClick={cardLinkHandler(
+          hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p),
+        )}
+        className="relative cursor-pointer spotlight group h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
       >
         <div className="skeleton-host relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
           {p.badge && (
@@ -267,7 +271,14 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
           </div>
 
           <h3 className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-snug font-semibold text-neutral-900">
-            {p.title}
+            <a
+              href={hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="hover:underline"
+            >
+              {p.title}
+            </a>
           </h3>
           <p className="mt-0.5 min-h-[1rem] text-xs text-neutral-500">{p.size || "\u00a0"}</p>
 
@@ -302,7 +313,7 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
               target="_blank"
               rel="sponsored noopener noreferrer"
               aria-label={`View ${p.title} on Amazon (opens in a new tab)`}
-              className="btn-kinetic inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
+              className="relative z-10 btn-kinetic inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
             >
               <span>View on Amazon</span>
               <ExternalLink className="size-3" aria-hidden="true" />

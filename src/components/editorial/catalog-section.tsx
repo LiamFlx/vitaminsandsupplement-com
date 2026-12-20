@@ -1,4 +1,5 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
+import { cardLinkHandler } from "@/components/editorial/card-link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { OriginPanel } from "@/components/motion/origin-panel";
@@ -203,7 +204,8 @@ export function CatalogSection() {
                   <TiltCard>
                     <article
                       {...spot}
-                      className="spotlight h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
+                      onClick={cardLinkHandler(buildAmazonDpUrl(p.id))}
+                      className="relative cursor-pointer spotlight h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
                     >
                       <div className="skeleton-host group relative aspect-[4/3] overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-50/70 to-neutral-50 sm:aspect-square">
                         <RevealImage
@@ -228,7 +230,7 @@ export function CatalogSection() {
                             setQuickOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
                             setQuickViewProduct(p);
                           }}
-                          className="absolute right-3 bottom-3 inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white/95 px-4 text-sm font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                          className="absolute right-3 bottom-3 z-10 inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white/95 px-4 text-sm font-semibold text-neutral-700 opacity-100 shadow-sm transition hover:border-brand-500 hover:text-brand-700 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                         >
                           Quick view
                         </button>
@@ -243,7 +245,14 @@ export function CatalogSection() {
                         </div>
 
                         <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
-                          {p.title}
+                          <a
+                            href={buildAmazonDpUrl(p.id)}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            {p.title}
+                          </a>
                         </h3>
 
                         <div className="mt-2 flex items-center gap-1.5 text-xs">
@@ -265,7 +274,7 @@ export function CatalogSection() {
                             href={buildAmazonDpUrl(p.id)}
                             target="_blank"
                             rel="sponsored noopener noreferrer"
-                            className="btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
+                            className="relative z-10 btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
                           >
                             <span>View on Amazon</span>
                             <ExternalLink className="size-3" aria-hidden="true" />

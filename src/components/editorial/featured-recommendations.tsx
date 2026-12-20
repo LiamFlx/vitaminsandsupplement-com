@@ -1,4 +1,5 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
+import { cardLinkHandler } from "@/components/editorial/card-link";
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { RevealImage } from "./reveal-image";
@@ -277,8 +278,8 @@ export function FeaturedRecommendations() {
               Featured Recommendations
             </h2>
             <p className="mt-1.5 text-sm text-neutral-600">
-              Picked for label transparency. Check the Supplement Facts and third-party seals on
-              the bottle before you buy.
+              Picked for label transparency. Check the Supplement Facts and third-party seals on the
+              bottle before you buy.
             </p>
           </div>
         </div>
@@ -295,7 +296,8 @@ export function FeaturedRecommendations() {
               <article
                 key={item.id}
                 {...spot}
-                className={`group card-hover spotlight flex flex-col overflow-hidden rounded-2xl border bg-white ${
+                onClick={cardLinkHandler(amazonHref)}
+                className={`relative cursor-pointer group card-hover spotlight flex flex-col overflow-hidden rounded-2xl border bg-white ${
                   item.featured
                     ? "border-brand-500 shadow-[0_8px_24px_-6px_rgba(13,148,136,0.20)]"
                     : "border-neutral-200 shadow-sm"
@@ -321,7 +323,14 @@ export function FeaturedRecommendations() {
                     {item.brand}
                   </div>
                   <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-neutral-900">
-                    {item.title}
+                    <a
+                      href={amazonHref}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="hover:underline"
+                    >
+                      {item.title}
+                    </a>
                   </h3>
                   <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
 
@@ -329,7 +338,9 @@ export function FeaturedRecommendations() {
                     {priceText ? (
                       <span className="text-base font-bold text-neutral-900 num">{priceText}</span>
                     ) : (
-                      <span className="text-xs font-semibold text-neutral-500">Currently unavailable</span>
+                      <span className="text-xs font-semibold text-neutral-500">
+                        Currently unavailable
+                      </span>
                     )}
                   </div>
 
@@ -347,7 +358,7 @@ export function FeaturedRecommendations() {
                       href={amazonHref}
                       target="_blank"
                       rel="sponsored noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700"
+                      className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700"
                     >
                       <span>View on Amazon</span>
                       <ExternalLink className="size-3.5" aria-hidden="true" />
