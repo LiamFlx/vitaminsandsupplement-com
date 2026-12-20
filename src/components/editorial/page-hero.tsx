@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/motion/count-up";
 import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 import type { ReactNode } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
@@ -80,9 +81,14 @@ export function PageHero({
               </p>
               <ul className="mt-2 divide-y divide-neutral-200/80">
                 {topPicks.map((pick) => (
-                  <li key={`${pick.brand}-${pick.title}`} className="flex items-center justify-between gap-4 py-3">
+                  <li
+                    key={`${pick.brand}-${pick.title}`}
+                    className="flex items-center justify-between gap-4 py-3"
+                  >
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold tracking-wide text-brand-700 uppercase">{pick.brand}</p>
+                      <p className="text-[11px] font-semibold tracking-wide text-brand-700 uppercase">
+                        {pick.brand}
+                      </p>
                       <p className="truncate text-sm font-semibold">{pick.title}</p>
                       <p className="text-xs text-neutral-500">{pick.rating.toFixed(1)} ★</p>
                     </div>
@@ -115,8 +121,13 @@ export function PageHero({
 
       <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-sm">
-            <dd className="font-serif text-2xl font-bold text-white num">{s.value}</dd>
+          <div
+            key={s.label}
+            className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-sm"
+          >
+            <dd className="font-serif text-2xl font-bold text-white num">
+              <CountUp value={s.value} />
+            </dd>
             <dt className="mt-0.5 text-xs text-white/75">{s.label}</dt>
           </div>
         ))}

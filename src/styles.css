@@ -227,7 +227,6 @@
   /* Spring-physics pointer lean for primary CTAs (mouse only, see MagneticAnchor) */
   .magnetic {
     transition:
-      transform 0.45s var(--ease-spring),
       background-color 0.2s ease,
       box-shadow 0.25s ease;
     will-change: transform;

@@ -1,5 +1,6 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
+import { GlidePill } from "@/components/motion/glide-pill";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
@@ -17,62 +18,77 @@ function GuidesIndexPage() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
 
   const filteredGuides =
-    selectedCategory === "all"
-      ? GUIDES
-      : GUIDES.filter((g) => g.category === selectedCategory);
+    selectedCategory === "all" ? GUIDES : GUIDES.filter((g) => g.category === selectedCategory);
 
   return (
     <SiteShell>
       <InnerPageHero
         eyebrow="Editorial Library"
-        title={<>Supplement & <em>label guides.</em></>}
+        title={
+          <>
+            Supplement & <em>label guides.</em>
+          </>
+        }
         lead={`${GUIDES.length} practical guides covering chemical forms, elemental dosing, Supplement Facts literacy, and independent third-party testing.`}
-        background={{ src: "/images/capsules-botanical.jpg", alt: "Supplement capsules on natural stone", caption: `${GUIDES.length} guides, one habit: read the label` }}
+        background={{
+          src: "/images/capsules-botanical.jpg",
+          alt: "Supplement capsules on natural stone",
+          caption: `${GUIDES.length} guides, one habit: read the label`,
+        }}
       >
         <div className="mt-7 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("all")}
-                aria-pressed={selectedCategory === "all"}
-                className={`inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
-                  selectedCategory === "all"
-                    ? "bg-primary-700 text-white"
-                    : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
-                }`}
-              >
-                All Guides ({GUIDES.length})
-              </button>
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  aria-pressed={selectedCategory === cat.id}
-                  className={`inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
-                    selectedCategory === cat.id
-                      ? "bg-primary-700 text-white"
-                      : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            aria-pressed={selectedCategory === "all"}
+            className={`relative inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
+              selectedCategory === "all"
+                ? "text-white"
+                : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
+            }`}
+          >
+            {selectedCategory === "all" && (
+              <GlidePill layoutId="guides-filter-pill" className="bg-primary-700" />
+            )}
+            <span className="relative">All Guides ({GUIDES.length})</span>
+          </button>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              aria-pressed={selectedCategory === cat.id}
+              className={`relative inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
+                selectedCategory === cat.id
+                  ? "text-white"
+                  : "border border-line bg-bg text-neutral-700 hover:bg-neutral-100"
+              }`}
+            >
+              {selectedCategory === cat.id && (
+                <GlidePill layoutId="guides-filter-pill" className="bg-primary-700" />
+              )}
+              <span className="relative">{cat.name}</span>
+            </button>
+          ))}
+        </div>
       </InnerPageHero>
-
 
       <section className="border-t border-neutral-200 bg-white py-16 lg:py-24">
         <div className="editorial-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
               <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
-                {selectedCategory === "all" ? "All guides" : CATEGORIES.find((c) => c.id === selectedCategory)?.name}
+                {selectedCategory === "all"
+                  ? "All guides"
+                  : CATEGORIES.find((c) => c.id === selectedCategory)?.name}
               </span>
               <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
                 {filteredGuides.length} {filteredGuides.length === 1 ? "guide" : "guides"}
               </h2>
             </div>
-            <p className="text-sm text-neutral-500">Each guide ends with a label checklist and a shopping search.</p>
+            <p className="text-sm text-neutral-500">
+              Each guide ends with a label checklist and a shopping search.
+            </p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
@@ -88,7 +104,9 @@ function GuidesIndexPage() {
                   className={`group card-hover spotlight relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white ${lead ? "sm:col-span-2 lg:col-span-2" : ""}`}
                 >
                   {image && (
-                    <div className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${lead ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
+                    <div
+                      className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${lead ? "aspect-[2/1]" : "aspect-[16/10]"}`}
+                    >
                       <img
                         src={image.src}
                         alt={image.alt}

@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Atom, FlaskConical, ShieldCheck } from "lucide-react";
@@ -76,20 +78,38 @@ function LabelText() {
         animationDelay: "160ms",
       }}
     >
-      <p className="font-semibold tracking-[0.24em] text-[#5b7659] uppercase" style={{ fontSize: "0.85cqw" }}>
+      <p
+        className="font-semibold tracking-[0.24em] text-[#5b7659] uppercase"
+        style={{ fontSize: "0.85cqw" }}
+      >
         Label check
       </p>
-      <p className="mt-[0.8cqw] font-serif leading-[1.02] tracking-[-0.01em]" style={{ fontSize: "3cqw" }}>
+      <p
+        className="mt-[0.8cqw] font-serif leading-[1.02] tracking-[-0.01em]"
+        style={{ fontSize: "3cqw" }}
+      >
         Read the
         <br />
         label.
       </p>
       <span className="mt-[1cqw] block h-px w-[4cqw] bg-[#8ba386]" aria-hidden="true" />
-      <ul className="mt-[1cqw] space-y-[0.5cqw] font-medium text-[#3d5443]" style={{ fontSize: "1cqw" }}>
+      <ul
+        className="mt-[1cqw] space-y-[0.5cqw] font-medium text-[#3d5443]"
+        style={{ fontSize: "1cqw" }}
+      >
         {["Chemical form", "Elemental dose", "Independent test"].map((item) => (
           <li key={item} className="flex items-center justify-center gap-[0.6cqw]">
-            <span className="flex size-[1.3cqw] items-center justify-center rounded-full bg-[#5b7659] text-white" aria-hidden="true">
-              <svg viewBox="0 0 12 12" className="size-[0.75cqw]" fill="none" stroke="currentColor" strokeWidth="2">
+            <span
+              className="flex size-[1.3cqw] items-center justify-center rounded-full bg-[#5b7659] text-white"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 12 12"
+                className="size-[0.75cqw]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M2.5 6.2 5 8.5 9.5 3.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
@@ -104,7 +124,11 @@ function LabelText() {
 /** Leader lines from each callout to the bottle, drawn in photo coordinates (1672 × 941). */
 function Leaders() {
   return (
-    <svg viewBox="0 0 1672 941" className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
+    <svg
+      viewBox="0 0 1672 941"
+      className="pointer-events-none absolute inset-0 size-full"
+      aria-hidden="true"
+    >
       {CARDS.map(({ y }) => {
         const yy = (y / 100) * 941;
         const x1 = (CALLOUT_X / 100) * 1672;
@@ -139,10 +163,17 @@ function Callout({ title, shortBody, Icon, y }: (typeof CARDS)[number]) {
         className="flex shrink-0 items-center justify-center rounded-full bg-[#d6dfcf] text-[#5b7659]"
         style={{ width: "3cqw", height: "3cqw" }}
       >
-        <Icon style={{ width: "1.35cqw", height: "1.35cqw" }} strokeWidth={1.6} aria-hidden="true" />
+        <Icon
+          style={{ width: "1.35cqw", height: "1.35cqw" }}
+          strokeWidth={1.6}
+          aria-hidden="true"
+        />
       </span>
       <div>
-        <p className="font-semibold tracking-[0.02em] text-[#1d2a21] uppercase" style={{ fontSize: "0.95cqw" }}>
+        <p
+          className="font-semibold tracking-[0.02em] text-[#1d2a21] uppercase"
+          style={{ fontSize: "0.95cqw" }}
+        >
           {title}
         </p>
         <p className="mt-[0.4cqw] leading-snug text-[#4f5b52]" style={{ fontSize: "0.9cqw" }}>
@@ -168,8 +199,15 @@ function InfoCard({ title, body, Icon }: (typeof CARDS)[number]) {
 }
 
 export function HomeHero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-[#f4f7ef] lg:block lg:min-h-[640px] xl:min-h-[680px]">
+    <section
+      ref={heroRef}
+      className="relative isolate flex flex-col overflow-hidden bg-[#f4f7ef] lg:block lg:min-h-[640px] xl:min-h-[680px]"
+    >
       {/* Photo band below lg; full-bleed background from lg to xl */}
       <div className="relative h-[min(100vw,540px)] min-h-[300px] w-full sm:h-[min(80vw,520px)] lg:hidden">
         <HeroPhoto className="object-cover object-[72%_50%]" />
@@ -180,14 +218,17 @@ export function HomeHero() {
         className="pointer-events-none absolute inset-y-0 right-0 hidden aspect-[1672/941] h-full overflow-hidden lg:block @container [mask-image:linear-gradient(to_right,transparent,#000_20%)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_20%)]"
         aria-hidden="true"
       >
-        <div className="pointer-events-auto relative size-full">
+        <motion.div
+          style={{ scale: photoScale }}
+          className="pointer-events-auto relative size-full"
+        >
           <HeroPhoto />
           <LabelText />
           <Leaders />
           {CARDS.map((card) => (
             <Callout key={card.title} {...card} />
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <div className="editorial-container relative flex flex-col justify-center py-12 sm:py-16 lg:min-h-[640px] lg:py-20 xl:min-h-[680px]">

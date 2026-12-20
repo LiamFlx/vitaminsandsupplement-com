@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { useSpringTransition } from "@/components/motion/presets";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
@@ -94,7 +96,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     strokeLinejoin="round"
                     d="M12 3c4.5 2.5 7 6.5 7 11a7 7 0 01-14 0c0-4.5 2.5-8.5 7-11z"
                   />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v8m0-5l3-2m-3 4l-3-2" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 10v8m0-5l3-2m-3 4l-3-2"
+                  />
                 </svg>
               </div>
               <span className="block text-sm font-bold tracking-tight text-neutral-900 sm:text-base">
@@ -103,17 +109,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             {/* Zone 2: centered primary links (desktop) */}
-            <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Main navigation">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="inline-flex min-h-12 items-center rounded-full px-3.5 text-sm font-semibold text-neutral-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+            <NavLinks />
 
             {/* Zone 3: utilities + primary CTA */}
             <div className="flex items-center justify-end gap-2 sm:gap-3">
@@ -202,7 +198,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3" aria-label="Mobile navigation">
+            <nav
+              className="flex flex-1 flex-col gap-1 overflow-y-auto p-3"
+              aria-label="Mobile navigation"
+            >
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
@@ -236,12 +235,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 gap-x-7 gap-y-9 min-[561px]:grid-cols-2 min-[901px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
             {/* Brand column */}
             <div className="min-[561px]:col-span-2 min-[901px]:col-span-1">
-              <Link to="/" className="inline-flex min-h-12 items-center text-sm font-bold tracking-wide text-white uppercase">
+              <Link
+                to="/"
+                className="inline-flex min-h-12 items-center text-sm font-bold tracking-wide text-white uppercase"
+              >
                 VitaminsandSupplement.com
               </Link>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#CFE8DA]">
-                A calm, label-first guide to vitamins &amp; supplements. Some product links are affiliate
-                links, so we may earn a commission at no extra cost to you.{" "}
+                A calm, label-first guide to vitamins &amp; supplements. Some product links are
+                affiliate links, so we may earn a commission at no extra cost to you.{" "}
                 <Link
                   to="/affiliate-disclosure"
                   className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-[#7fd6c2]"
@@ -265,10 +267,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             <FooterColumn title="Editorial guides">
               <FooterLink to="/guides/magnesium-forms">Magnesium Forms</FooterLink>
-              <FooterLink to="/guides/glycinate-vs-citrate-vs-threonate">Glycinate vs. Citrate vs. Threonate</FooterLink>
+              <FooterLink to="/guides/glycinate-vs-citrate-vs-threonate">
+                Glycinate vs. Citrate vs. Threonate
+              </FooterLink>
               <FooterLink to="/guides/vitamin-d3">Vitamin D3</FooterLink>
               <FooterLink to="/guides/omega-3-labels">Omega-3 Labels</FooterLink>
-              <FooterLink to="/guides/how-to-read-supplement-facts">Reading a Facts Panel</FooterLink>
+              <FooterLink to="/guides/how-to-read-supplement-facts">
+                Reading a Facts Panel
+              </FooterLink>
               <FooterLink to="/guides">All {GUIDES.length} Guides</FooterLink>
               <FooterLink to="/team">Team</FooterLink>
             </FooterColumn>
@@ -291,11 +297,46 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-[#14503A] pt-5 text-xs text-[#CFE8DA]">
             <span>© {new Date().getFullYear()} VitaminsandSupplement.com</span>
             <span>
-              Last editorial review: {SITE_CONFIG.lastReviewed} · Educational information only, not medical advice.
+              Last editorial review: {SITE_CONFIG.lastReviewed} · Educational information only, not
+              medical advice.
             </span>
           </div>
         </div>
       </footer>
     </div>
+  );
+}
+
+/** Desktop primary links. A pill glides under whichever link the pointer is on. */
+function NavLinks() {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const transition = useSpringTransition();
+  return (
+    <nav
+      className="hidden items-center justify-center gap-1 lg:flex"
+      aria-label="Main navigation"
+      onPointerLeave={() => setHovered(null)}
+    >
+      {NAV_LINKS.map((item) => (
+        <Link
+          key={item.to}
+          to={item.to}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setHovered(item.to);
+          }}
+          className="relative inline-flex min-h-12 items-center rounded-full px-3.5 text-sm font-semibold text-neutral-600 transition-colors duration-200 hover:text-brand-800 [&.active]:bg-brand-50 [&.active]:text-brand-800"
+        >
+          {hovered === item.to && (
+            <motion.span
+              aria-hidden="true"
+              layoutId="nav-hover"
+              transition={transition}
+              className="absolute inset-0 rounded-full bg-brand-50"
+            />
+          )}
+          <span className="relative">{item.label}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }

@@ -1,5 +1,7 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useMemo, useState } from "react";
+import { GlidePill } from "@/components/motion/glide-pill";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { ExternalLink } from "lucide-react";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
 import { bestSellerSearchUrl, type BestSeller } from "@/lib/editorial/best-sellers";
@@ -62,7 +64,11 @@ interface BestSellerExplorerProps {
   sourceLabel: string;
 }
 
-export function BestSellerExplorer({ products, showBrandFilter = false, sourceLabel }: BestSellerExplorerProps) {
+export function BestSellerExplorer({
+  products,
+  showBrandFilter = false,
+  sourceLabel,
+}: BestSellerExplorerProps) {
   const [category, setCategory] = useState<string>("All");
   const [brand, setBrand] = useState<string>("All");
   const [sort, setSort] = useState<SortKey>("best");
@@ -78,12 +84,15 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
 
   const visible = useMemo(() => {
     const list = products.filter(
-      (p) => (category === "All" || p.category === category) && (brand === "All" || p.brand === brand),
+      (p) =>
+        (category === "All" || p.category === category) && (brand === "All" || p.brand === brand),
     );
     const sorted = [...list];
     switch (sort) {
       case "best":
-        sorted.sort((a, b) => parseVolume(b.volume) - parseVolume(a.volume) || b.reviews - a.reviews);
+        sorted.sort(
+          (a, b) => parseVolume(b.volume) - parseVolume(a.volume) || b.reviews - a.reviews,
+        );
         break;
       case "rating":
         sorted.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
@@ -113,7 +122,8 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
               Browse the list
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-neutral-600">
-              Filter by category, then sort by what matters to you. Prices are in USD from Amazon.com.
+              Filter by category, then sort by what matters to you. Prices are in USD from
+              Amazon.com.
             </p>
           </div>
 
@@ -160,13 +170,16 @@ export function BestSellerExplorer({ products, showBrandFilter = false, sourceLa
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(c)}
-                className={`inline-flex min-h-12 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-all duration-200 ${
+                className={`relative inline-flex min-h-12 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors duration-200 ${
                   active
-                    ? "border-brand-900 bg-brand-900 text-white shadow-sm"
+                    ? "border-brand-900 text-white"
                     : "border-neutral-200 bg-white text-neutral-600 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-800"
                 }`}
               >
-                {c === "All" ? "All categories" : c}
+                {active && (
+                  <GlidePill layoutId="best-seller-tabs-pill" className="bg-brand-900 shadow-sm" />
+                )}
+                <span className="relative">{c === "All" ? "All categories" : c}</span>
               </button>
             );
           })}
@@ -195,86 +208,91 @@ function BestSellerCard({ product: p, index }: { product: BestSeller; index: num
   const icon = CATEGORY_ICON[p.category] ?? "🌿";
 
   return (
-    <article
-      style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
-      {...spot}
-      className="animate-stagger card-hover spotlight group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
-        {p.badge && (
-          <span
-            className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-              p.badge === "Best Seller" || p.badge === "Top Rated" || p.badge === "#1 Top Rated"
-                ? "bg-amber-100 text-amber-900"
-                : "bg-brand-600 text-white"
-            }`}
-          >
-            {p.badge}
-          </span>
-        )}
-        {image ? (
-          <RevealImage
-            src={image}
-            alt={p.title}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-contain p-8 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-5xl" aria-hidden="true">
-            {icon}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
-          <span className="truncate">{p.brand}</span>
-          <span className="shrink-0 text-neutral-500 normal-case">{p.category}</span>
-        </div>
-
-        <h3 className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-snug font-semibold text-neutral-900">
-          {p.title}
-        </h3>
-        <p className="mt-0.5 min-h-[1rem] text-xs text-neutral-500">{p.size || "\u00a0"}</p>
-
-        <div className="mt-2.5 flex min-h-[1.5rem] items-start">
-          {p.volume && (
-            <span className="inline-flex w-fit rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
-              {p.volume} bought last month
-            </span>
-          )}
-        </div>
-
-        <div className="mt-2.5 flex items-center gap-1.5 text-xs">
-          <span className="text-sm tracking-tight text-amber-700" aria-hidden="true">
-            {stars(p.rating)}
-          </span>
-          <span className="font-semibold text-neutral-800 num">{p.rating.toFixed(1)}</span>
-          <span className="text-neutral-500 num">({formatReviews(p.reviews)} reviews)</span>
-        </div>
-
-        <div className="mt-auto flex flex-col gap-3 pt-4">
-          {hasListing ? (
+    <TiltCard>
+      <article
+        style={{ animationDelay: `${Math.min(index, 11) * 35}ms` }}
+        {...spot}
+        className="animate-stagger spotlight group h-full flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16),0_4px_12px_-4px_rgba(13,148,136,0.08)]"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden border-b border-neutral-100 sm:aspect-square bg-gradient-to-br from-brand-50/70 to-neutral-50">
+          {p.badge && (
             <span
-              className={`text-lg font-bold num ${price !== null ? "text-neutral-900" : "text-neutral-500"}`}
+              className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                p.badge === "Best Seller" || p.badge === "Top Rated" || p.badge === "#1 Top Rated"
+                  ? "bg-amber-100 text-amber-900"
+                  : "bg-brand-600 text-white"
+              }`}
             >
-              {price !== null ? `$${price.toFixed(2)}` : "Unavailable"}
+              {p.badge}
             </span>
-          ) : (
-            <span className="text-xs font-semibold text-neutral-600">Check price on Amazon</span>
           )}
-          <a
-            href={hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p)}
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            aria-label={`View ${p.title} on Amazon (opens in a new tab)`}
-            className="btn-kinetic inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
-          >
-            <span>View on Amazon</span>
-            <ExternalLink className="size-3" aria-hidden="true" />
-          </a>
+          {image ? (
+            <RevealImage
+              src={image}
+              alt={p.title}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-contain p-8 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <span
+              className="absolute inset-0 flex items-center justify-center text-5xl"
+              aria-hidden="true"
+            >
+              {icon}
+            </span>
+          )}
         </div>
-      </div>
-    </article>
+
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
+            <span className="truncate">{p.brand}</span>
+            <span className="shrink-0 text-neutral-500 normal-case">{p.category}</span>
+          </div>
+
+          <h3 className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-snug font-semibold text-neutral-900">
+            {p.title}
+          </h3>
+          <p className="mt-0.5 min-h-[1rem] text-xs text-neutral-500">{p.size || "\u00a0"}</p>
+
+          <div className="mt-2.5 flex min-h-[1.5rem] items-start">
+            {p.volume && (
+              <span className="inline-flex w-fit rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
+                {p.volume} bought last month
+              </span>
+            )}
+          </div>
+
+          <div className="mt-2.5 flex items-center gap-1.5 text-xs">
+            <span className="text-sm tracking-tight text-amber-700" aria-hidden="true">
+              {stars(p.rating)}
+            </span>
+            <span className="font-semibold text-neutral-800 num">{p.rating.toFixed(1)}</span>
+            <span className="text-neutral-500 num">({formatReviews(p.reviews)} reviews)</span>
+          </div>
+
+          <div className="mt-auto flex flex-col gap-3 pt-4">
+            {hasListing ? (
+              <span
+                className={`text-lg font-bold num ${price !== null ? "text-neutral-900" : "text-neutral-500"}`}
+              >
+                {price !== null ? `$${price.toFixed(2)}` : "Unavailable"}
+              </span>
+            ) : (
+              <span className="text-xs font-semibold text-neutral-600">Check price on Amazon</span>
+            )}
+            <a
+              href={hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              aria-label={`View ${p.title} on Amazon (opens in a new tab)`}
+              className="btn-kinetic inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
+            >
+              <span>View on Amazon</span>
+              <ExternalLink className="size-3" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </article>
+    </TiltCard>
   );
 }
