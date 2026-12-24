@@ -13,6 +13,27 @@ import { getGuideImage } from "@/lib/editorial/guide-images";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { GUIDES, getGuideBySlug, type CategoryId, type Guide } from "@/lib/editorial/guides";
 import { collectGuideFaqs, getWrittenFaqs } from "@/lib/editorial/guide-faqs";
+import { planGuideLinks, type InlineLink } from "@/lib/editorial/guide-links";
+
+const KNOWN_SLUGS = new Set(GUIDES.map((g) => g.slug));
+
+/** A paragraph with at most one contextual link to a related guide. */
+function LinkedParagraph({ text, link }: { text: string; link?: InlineLink }) {
+  if (!link) return <p>{text}</p>;
+  return (
+    <p>
+      {text.slice(0, link.start)}
+      <Link
+        to="/guides/$slug"
+        params={{ slug: link.slug }}
+        className="font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-600"
+      >
+        {text.slice(link.start, link.end)}
+      </Link>
+      {text.slice(link.end)}
+    </p>
+  );
+}
 import { SITE_CONFIG } from "@/lib/site-config";
 import { GUIDE_AUTHOR, GUIDE_EDITOR, personId, personLd } from "@/lib/editorial/team";
 import {
@@ -183,6 +204,7 @@ function GuideDetailPage() {
     ...GUIDES.filter((g) => g.slug !== guide.slug && g.category !== guide.category && g.featured),
   ].slice(0, 3);
   const writtenFaqs = getWrittenFaqs(guide.slug);
+  const inlineLinks = planGuideLinks(guide, KNOWN_SLUGS);
   const products = pickProducts(guide.slug, guide.category);
   const background = getGuideImage(guide.slug);
   // The hero is dark over a photo and light without one, so the meta row follows it.
@@ -320,7 +342,7 @@ function GuideDetailPage() {
                 {section.paragraphs.length > 0 && (
                   <div className="mt-5 max-w-[68ch] space-y-5 text-[17px] leading-[1.8] text-neutral-700">
                     {section.paragraphs.map((p, pi) => (
-                      <p key={pi}>{p}</p>
+                      <LinkedParagraph key={pi} text={p} link={inlineLinks.get(`${i}-${pi}`)} />
                     ))}
                   </div>
                 )}

@@ -58,6 +58,13 @@ function PrivacyPage() {
             our servers or build personal health profiles.
           </p>
 
+          <h2 className="font-serif text-xl font-bold text-neutral-900">Site analytics</h2>
+          <p>
+            We use Vercel Web Analytics and Speed Insights to count page views and measure how fast
+            pages load. They do not use cookies or collect personal information, and visits are
+            aggregated rather than tied to an individual.
+          </p>
+
           <h2 className="font-serif text-xl font-bold text-neutral-900">
             Outbound links & Amazon Associates
           </h2>

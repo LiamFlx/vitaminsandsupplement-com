@@ -1,5 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -52,6 +54,9 @@ export const Route = createRootRoute({
             <Outlet />
           </AuthProvider>
           <Scripts />
+          {/* Cookie-free visitor analytics and real-user Core Web Vitals (no-ops outside Vercel) */}
+          <Analytics />
+          <SpeedInsights />
         </MotionConfig>
       </body>
     </html>

@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
   appNameFromHost,
-  createHeadInjector,
+  createHeadInjector as createHeadInjectorIn,
   grokXCreatorHeadTags,
-  injectGrokPwaHead,
+  injectGrokPwaHead as injectGrokPwaHeadIn,
   isDocumentPath,
   isInstallQuery,
   publicAppHost,
@@ -20,6 +20,13 @@ import {
 import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Hermetic by default: without an explicit cwd the injector reads the host
+// project's src/lib/og/site.json and public/og.jpg, so a customized app
+// (its own title, custom card) would leak into every expectation below.
+const EMPTY_CWD = mkdtempSync(join(tmpdir(), "grok-head-empty-"));
+const injectGrokPwaHead = (html, ctx = {}) => injectGrokPwaHeadIn(html, { cwd: EMPTY_CWD, ...ctx });
+const createHeadInjector = (ctx = {}) => createHeadInjectorIn({ cwd: EMPTY_CWD, ...ctx });
 
 test("injects before </head>", () => {
   const out = injectGrokPwaHead("<html><head><title>x</title></head><body></body></html>");
