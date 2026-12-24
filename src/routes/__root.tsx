@@ -20,7 +20,12 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#0f3d2e" },
     ],
     links: [
+      // Google Search needs a crawlable raster icon sized in multiples of 48px; the .ico also
+      // answers crawlers that request /favicon.ico directly. SVG stays for modern browsers.
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

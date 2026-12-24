@@ -14,7 +14,33 @@ import { getGuideImage } from "@/lib/editorial/guide-images";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 
 
+const SITE_URL = "https://vitaminsandsupplement.com";
+
+/** WebSite + Organization data: gives Google the site name and logo for search results. */
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "VitaminsandSupplement.com",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "VitaminsandSupplement.com",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+    },
+  ],
+};
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(HOME_JSON_LD) }],
+  }),
   component: HomePage,
 });
 
