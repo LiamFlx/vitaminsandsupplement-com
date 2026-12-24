@@ -4,19 +4,34 @@ import { PageHero } from "@/components/editorial/page-hero";
 import { BestSellerExplorer } from "@/components/editorial/best-seller-explorer";
 import { SOLGAR_BEST_SELLERS } from "@/lib/editorial/best-sellers";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
-import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/solgar-best-sellers")({
-  head: () => ({
-    meta: [
-      { title: `Solgar Best Sellers — ${SITE_CONFIG.name}` },
-      {
-        name: "description",
-        content:
-          "A calm, editorial catalog of Solgar best-selling supplements: magnesium, vitamin D3, omega-3, multivitamins and joint formulas. Live USD prices from Amazon, with ratings and monthly purchase volume.",
-      },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: "Solgar Best Sellers: Prices, Ratings & Label Checks",
+      description:
+        "Solgar\u2019s best-selling supplements on Amazon, including magnesium, vitamin D3, omega-3, multivitamins and joint formulas, with USD prices, ratings and the label details to check.",
+      path: "/solgar-best-sellers",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/solgar-best-sellers",
+          name: "Solgar Best Sellers: Prices, Ratings & Label Checks",
+          description:
+            "Solgar\u2019s best-selling supplements on Amazon, including magnesium, vitamin D3, omega-3, multivitamins and joint formulas, with USD prices, ratings and the label details to check.",
+          type: "CollectionPage",
+        }),
+        breadcrumbLd("/solgar-best-sellers", [["Solgar best sellers", "/solgar-best-sellers"]]),
+      ],
+    }),
   component: SolgarBestSellersPage,
 });
 

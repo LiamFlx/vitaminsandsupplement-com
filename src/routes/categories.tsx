@@ -5,8 +5,34 @@ import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { CATEGORIES } from "@/lib/editorial/patterns";
 import { getGuidesByCategory } from "@/lib/editorial/guides";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/categories")({
+  head: () =>
+    seoHead({
+      title: "Supplement Categories: Minerals, Vitamins & Omega-3",
+      description:
+        "Browse supplement guides by category: minerals, fat-soluble vitamins, omega-3 fatty acids, daily foundations and label literacy, grouped by how their labels work.",
+      path: "/categories",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/categories",
+          name: "Supplement Categories: Minerals, Vitamins & Omega-3",
+          description:
+            "Browse supplement guides by category: minerals, fat-soluble vitamins, omega-3 fatty acids, daily foundations and label literacy, grouped by how their labels work.",
+          type: "CollectionPage",
+        }),
+        breadcrumbLd("/categories", [["Categories", "/categories"]]),
+      ],
+    }),
   component: CategoriesPage,
 });
 

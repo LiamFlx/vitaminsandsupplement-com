@@ -7,6 +7,8 @@ export const SITE_CONFIG = {
   associatesTag: "thebest07bf-20",
   contactEmail: "editorial@vitaminsandsupplement.com",
   lastReviewed: "December 2026",
+  /** ISO date of the last editorial pass: sitemap <lastmod> and schema dateModified. */
+  reviewedOn: "2026-12-20",
 } as const;
 
 /**

@@ -8,8 +8,40 @@ import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { GUIDES, type CategoryId } from "@/lib/editorial/guides";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { CATEGORIES } from "@/lib/editorial/patterns";
+import {
+  breadcrumbLd,
+  itemListLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/guides/")({
+  head: () =>
+    seoHead({
+      title: `${GUIDES.length} Supplement Label Guides: Forms, Doses & Testing`,
+      description:
+        "Practical guides to chemical forms, elemental dosing, Supplement Facts panels and third-party testing for magnesium, vitamin D3, omega-3, multivitamins and more.",
+      path: "/guides",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/guides",
+          name: `${GUIDES.length} Supplement Label Guides: Forms, Doses & Testing`,
+          description:
+            "Practical guides to chemical forms, elemental dosing, Supplement Facts panels and third-party testing for magnesium, vitamin D3, omega-3, multivitamins and more.",
+          type: "CollectionPage",
+        }),
+        breadcrumbLd("/guides", [["Guides", "/guides"]]),
+        itemListLd(
+          "/guides",
+          "Supplement and label guides",
+          GUIDES.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })),
+        ),
+      ],
+    }),
   component: GuidesIndexPage,
 });
 

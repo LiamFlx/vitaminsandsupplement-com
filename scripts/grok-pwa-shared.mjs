@@ -388,11 +388,41 @@ function stripGrokExtensionsScript(html) {
   );
 }
 
-export function stripShareMetaTags(html) {
+/**
+ * Share metas a page may set for itself (per-page title, description, type,
+ * URL). The platform keeps owning the card image and twitter:card.
+ */
+export const PAGE_OWNED_SHARE_KEYS = new Set([
+  "og:title",
+  "og:description",
+  "og:type",
+  "og:url",
+  "og:site_name",
+  "twitter:title",
+  "twitter:description",
+]);
+
+function metaKey(tag) {
+  const match = String(tag).match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i);
+  return match ? String(match[1]).toLowerCase() : "";
+}
+
+/** Page-owned share keys the document already declares. */
+export function pageDeclaredShareKeys(html) {
+  const keys = new Set();
+  for (const tag of String(html).match(/<meta\b[^>]*>/gi) ?? []) {
+    const key = metaKey(tag);
+    if (PAGE_OWNED_SHARE_KEYS.has(key)) keys.add(key);
+  }
+  return keys;
+}
+
+export function stripShareMetaTags(html, keep = new Set()) {
   return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
     const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
     for (const match of attrs) {
-      if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
+      const key = String(match[1]).toLowerCase();
+      if (SHARE_META_KEYS.has(key) && !keep.has(key)) return "";
     }
     return tag;
   });
@@ -445,7 +475,9 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
+  // Per-page share metas the app sets itself survive; the platform fills the rest.
+  const pageKeys = pageDeclaredShareKeys(html);
+  let next = stripShareMetaTags(html, pageKeys);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
   const missing = grokPwaHeadTags(appName)
@@ -460,7 +492,9 @@ export function injectGrokPwaHead(html, ctx = {}) {
 
   next = insertAfterHeadOpen(
     next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    grokOgHeadTags({ host, appName, site, documentTitle, cwd })
+      .filter((tag) => !pageKeys.has(metaKey(tag)))
+      .join(""),
   );
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {

@@ -15,6 +15,7 @@ import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disc
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ComparisonsRouteImport } from './routes/comparisons'
 import { Route as IherbBestSellersRouteImport } from './routes/iherb-best-sellers'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -53,6 +54,11 @@ const ComparisonsRoute = ComparisonsRouteImport.update({
 const IherbBestSellersRoute = IherbBestSellersRouteImport.update({
   id: '/iherb-best-sellers',
   path: '/iherb-best-sellers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MedicalDisclaimerRoute = MedicalDisclaimerRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
   '/iherb-best-sellers': typeof IherbBestSellersRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
   '/iherb-best-sellers': typeof IherbBestSellersRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/categories': typeof CategoriesRoute
   '/comparisons': typeof ComparisonsRoute
   '/iherb-best-sellers': typeof IherbBestSellersRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/comparisons'
     | '/iherb-best-sellers'
+    | '/llms.txt'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/comparisons'
     | '/iherb-best-sellers'
+    | '/llms.txt'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/comparisons'
     | '/iherb-best-sellers'
+    | '/llms.txt'
     | '/medical-disclaimer'
     | '/methodology'
     | '/privacy'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   CategoriesRoute: typeof CategoriesRoute
   ComparisonsRoute: typeof ComparisonsRoute
   IherbBestSellersRoute: typeof IherbBestSellersRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/iherb-best-sellers'
       fullPath: '/iherb-best-sellers'
       preLoaderRoute: typeof IherbBestSellersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/medical-disclaimer': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriesRoute: CategoriesRoute,
   ComparisonsRoute: ComparisonsRoute,
   IherbBestSellersRoute: IherbBestSellersRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MedicalDisclaimerRoute: MedicalDisclaimerRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,

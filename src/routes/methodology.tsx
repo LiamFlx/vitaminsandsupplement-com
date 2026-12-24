@@ -1,8 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/methodology")({
+  head: () =>
+    seoHead({
+      title: "How We Evaluate Supplement Labels: Our 4-Part Method",
+      description:
+        "Every guide and product pick runs the same four checks: chemical form, elemental or active dose, blends and fillers, and independent third-party testing.",
+      path: "/methodology",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/methodology",
+          name: "How We Evaluate Supplement Labels: Our 4-Part Method",
+          description:
+            "Every guide and product pick runs the same four checks: chemical form, elemental or active dose, blends and fillers, and independent third-party testing.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/methodology", [["Methodology", "/methodology"]]),
+      ],
+    }),
   component: MethodologyPage,
 });
 

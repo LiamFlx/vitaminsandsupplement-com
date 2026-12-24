@@ -2,8 +2,34 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/medical-disclaimer")({
+  head: () =>
+    seoHead({
+      title: "Medical Disclaimer",
+      description:
+        "VitaminsandSupplement.com provides educational information about supplement labels, not medical advice. Talk to a qualified clinician before starting any supplement.",
+      path: "/medical-disclaimer",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/medical-disclaimer",
+          name: "Medical Disclaimer",
+          description:
+            "VitaminsandSupplement.com provides educational information about supplement labels, not medical advice. Talk to a qualified clinician before starting any supplement.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/medical-disclaimer", [["Medical disclaimer", "/medical-disclaimer"]]),
+      ],
+    }),
   component: MedicalDisclaimerPage,
 });
 

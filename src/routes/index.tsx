@@ -12,35 +12,36 @@ import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { GUIDES, getFeaturedGuides } from "@/lib/editorial/guides";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
+import { HOME_FAQS } from "@/lib/editorial/site-faqs";
+import {
+  breadcrumbLd,
+  faqLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 
-const SITE_URL = "https://vitaminsandsupplement.com";
-
-/** WebSite + Organization data: gives Google the site name and logo for search results. */
-const HOME_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: "VitaminsandSupplement.com",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "VitaminsandSupplement.com",
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/icon-512.png`,
-    },
-  ],
-};
+const HOME_TITLE = "VitaminsandSupplement.com: Read Supplement Labels Before You Buy";
+const HOME_DESCRIPTION =
+  "Independent guides to reading supplement labels: compare magnesium, vitamin D3 and omega-3 forms, elemental doses and Supplement Facts panels. No paid rankings.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(HOME_JSON_LD) }],
-  }),
+  head: () =>
+    seoHead({
+      title: HOME_TITLE,
+      exactTitle: true,
+      description: HOME_DESCRIPTION,
+      path: "/",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({ path: "/", name: HOME_TITLE, description: HOME_DESCRIPTION }),
+        breadcrumbLd("/", []),
+        faqLd("/", HOME_FAQS),
+      ],
+    }),
   component: HomePage,
 });
 
@@ -269,6 +270,7 @@ function HomePage() {
 
           <div className="mt-10 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-[var(--shadow-sm)]">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <caption className="sr-only">Magnesium forms at a glance: elemental magnesium percentage, absorption, digestive tolerance, typical use and what to check on the label</caption>
               <thead>
                 <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider whitespace-nowrap text-brand-900 uppercase">
                   <th className="whitespace-nowrap sticky left-0 z-10 bg-brand-50 px-5 py-3.5">Form</th>
@@ -298,6 +300,51 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Quick answers: answer-first FAQ (also FAQPage JSON-LD) */}
+      <section id="faq" className="border-t border-neutral-200 bg-white section-y" aria-labelledby="home-faq-title">
+        <div className="editorial-container">
+          <div className="max-w-2xl">
+            <span className="eyebrow">Quick answers</span>
+            <h2 id="home-faq-title" className="section-title">
+              Supplement label questions, answered
+            </h2>
+            <p className="section-lede">
+              Short, direct answers to the questions we get most. Each one links to the full guide.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {HOME_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50/60 p-6"
+              >
+                <h3 className="font-serif text-lg leading-snug font-bold text-neutral-900">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-neutral-700">{faq.answer}</p>
+                {faq.guide ? (
+                  <Link
+                    to="/guides/$slug"
+                    params={{ slug: faq.guide.slug }}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+                  >
+                    {faq.guide.label}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <Link
+                    to="/affiliate-disclosure"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800"
+                  >
+                    Read our affiliate disclosure
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </SiteShell>
   );
 }

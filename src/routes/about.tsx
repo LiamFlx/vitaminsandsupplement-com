@@ -2,8 +2,34 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
+  head: () =>
+    seoHead({
+      title: "About: Independent, Label-First Supplement Guides",
+      description:
+        "VitaminsandSupplement.com teaches you to read Supplement Facts panels. Funded by Amazon affiliate links, with no sponsored posts, paid placements or free-product reviews.",
+      path: "/about",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/about",
+          name: "About: Independent, Label-First Supplement Guides",
+          description:
+            "VitaminsandSupplement.com teaches you to read Supplement Facts panels. Funded by Amazon affiliate links, with no sponsored posts, paid placements or free-product reviews.",
+          type: "AboutPage",
+        }),
+        breadcrumbLd("/about", [["About", "/about"]]),
+      ],
+    }),
   component: AboutPage,
 });
 

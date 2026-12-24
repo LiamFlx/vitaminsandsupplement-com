@@ -2,8 +2,34 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/affiliate-disclosure")({
+  head: () =>
+    seoHead({
+      title: "Affiliate Disclosure",
+      description:
+        "How VitaminsandSupplement.com earns money: some product links are Amazon affiliate links that pay a commission at no extra cost to you. Rankings are never sold.",
+      path: "/affiliate-disclosure",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/affiliate-disclosure",
+          name: "Affiliate Disclosure",
+          description:
+            "How VitaminsandSupplement.com earns money: some product links are Amazon affiliate links that pay a commission at no extra cost to you. Rankings are never sold.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/affiliate-disclosure", [["Affiliate disclosure", "/affiliate-disclosure"]]),
+      ],
+    }),
   component: AffiliateDisclosurePage,
 });
 

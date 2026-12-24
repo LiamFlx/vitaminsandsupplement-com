@@ -76,6 +76,8 @@ export function InnerPageHero({
           <img
             src={background.src}
             alt={background.alt}
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 -z-10 size-full object-cover"
             style={{ objectPosition: background.position ?? "center" }}
           />

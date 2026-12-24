@@ -2,8 +2,34 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
+  head: () =>
+    seoHead({
+      title: "Privacy Policy",
+      description:
+        "How VitaminsandSupplement.com handles your data: no accounts or health profiles, label tools that run only in your browser, and how Amazon affiliate links work.",
+      path: "/privacy",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/privacy",
+          name: "Privacy Policy",
+          description:
+            "How VitaminsandSupplement.com handles your data: no accounts or health profiles, label tools that run only in your browser, and how Amazon affiliate links work.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/privacy", [["Privacy policy", "/privacy"]]),
+      ],
+    }),
   component: PrivacyPage,
 });
 

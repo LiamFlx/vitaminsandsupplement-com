@@ -2,8 +2,34 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
+  head: () =>
+    seoHead({
+      title: "Terms of Use",
+      description:
+        "The terms that govern your use of VitaminsandSupplement.com, its editorial guides, comparisons and affiliate product links.",
+      path: "/terms",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/terms",
+          name: "Terms of Use",
+          description:
+            "The terms that govern your use of VitaminsandSupplement.com, its editorial guides, comparisons and affiliate product links.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/terms", [["Terms of use", "/terms"]]),
+      ],
+    }),
   component: TermsPage,
 });
 

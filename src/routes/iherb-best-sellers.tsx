@@ -4,19 +4,34 @@ import { PageHero } from "@/components/editorial/page-hero";
 import { BestSellerExplorer } from "@/components/editorial/best-seller-explorer";
 import { IHERB_BEST_SELLERS } from "@/lib/editorial/best-sellers";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
-import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/iherb-best-sellers")({
-  head: () => ({
-    meta: [
-      { title: `iHerb Best Sellers — ${SITE_CONFIG.name}` },
-      {
-        name: "description",
-        content:
-          "The most-bought supplements from brands popular on iHerb, such as NOW, Carlson and Doctor’s Best: magnesium, omega-3, vitamin D3, probiotics and fiber. Live USD prices from Amazon, with the label details to check first.",
-      },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: "iHerb Best Sellers on Amazon: Prices & Label Checks",
+      description:
+        "The most-bought supplements from brands popular on iHerb, like NOW, Carlson and Doctor\u2019s Best: magnesium, omega-3, D3 and probiotics, with USD prices and label checks.",
+      path: "/iherb-best-sellers",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/iherb-best-sellers",
+          name: "iHerb Best Sellers on Amazon: Prices & Label Checks",
+          description:
+            "The most-bought supplements from brands popular on iHerb, like NOW, Carlson and Doctor\u2019s Best: magnesium, omega-3, D3 and probiotics, with USD prices and label checks.",
+          type: "CollectionPage",
+        }),
+        breadcrumbLd("/iherb-best-sellers", [["iHerb best sellers", "/iherb-best-sellers"]]),
+      ],
+    }),
   component: IHerbBestSellersPage,
 });
 

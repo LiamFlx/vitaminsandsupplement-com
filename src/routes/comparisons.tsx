@@ -4,8 +4,34 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
+import {
+  breadcrumbLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/comparisons")({
+  head: () =>
+    seoHead({
+      title: "Magnesium, Vitamin D3 & Omega-3 Form Comparisons",
+      description:
+        "Side-by-side tables: magnesium glycinate vs. citrate vs. threonate vs. oxide, vitamin D3 alone vs. D3 + K2, and rTG vs. ethyl ester vs. algal omega-3 oil.",
+      path: "/comparisons",
+      jsonLd: [
+        organizationLd(),
+        websiteLd(),
+        webPageLd({
+          path: "/comparisons",
+          name: "Magnesium, Vitamin D3 & Omega-3 Form Comparisons",
+          description:
+            "Side-by-side tables: magnesium glycinate vs. citrate vs. threonate vs. oxide, vitamin D3 alone vs. D3 + K2, and rTG vs. ethyl ester vs. algal omega-3 oil.",
+          type: "WebPage",
+        }),
+        breadcrumbLd("/comparisons", [["Comparisons", "/comparisons"]]),
+      ],
+    }),
   component: ComparisonsPage,
 });
 
@@ -61,6 +87,7 @@ function ComparisonsPage() {
           <p className="mt-5 text-xs font-medium text-neutral-500 md:hidden">Swipe sideways to see every column →</p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <caption className="sr-only">Magnesium forms compared: elemental magnesium percentage, absorption, digestive tolerance, typical use and relative cost per dose</caption>
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
                   <th className="whitespace-nowrap sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Form</th>
@@ -163,6 +190,7 @@ function ComparisonsPage() {
           <p className="mt-5 text-xs font-medium text-neutral-500 md:hidden">Swipe sideways to see every column →</p>
           <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+              <caption className="sr-only">Omega-3 oil forms compared: re-esterified triglyceride, ethyl ester and algal oil by absorption, typical EPA + DHA concentration and the key label check</caption>
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
                   <th className="whitespace-nowrap sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Omega-3 Form</th>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,7 +11,21 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
-import { GUIDES, getGuideBySlug, type CategoryId } from "@/lib/editorial/guides";
+import { GUIDES, getGuideBySlug, type CategoryId, type Guide } from "@/lib/editorial/guides";
+import { collectGuideFaqs, getWrittenFaqs } from "@/lib/editorial/guide-faqs";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { GUIDE_AUTHOR, GUIDE_EDITOR, personId, personLd } from "@/lib/editorial/team";
+import {
+  ORG_ID,
+  SITE_URL,
+  absoluteUrl,
+  breadcrumbLd,
+  faqLd,
+  organizationLd,
+  seoHead,
+  webPageLd,
+  websiteLd,
+} from "@/lib/seo";
 import {
   CATALOG_PRODUCTS,
   type CatalogCategory,
@@ -61,35 +75,114 @@ const EXPLORE_LINKS = [
   },
 ] as const;
 
+/** Article + HowTo (the label checklist) + FAQPage + breadcrumbs for one guide. */
+function guideJsonLd(guide: Guide) {
+  const path = `/guides/${guide.slug}`;
+  const url = absoluteUrl(path);
+  const image = getGuideImage(guide.slug);
+  const faqs = collectGuideFaqs(guide);
+  return [
+    organizationLd(),
+    websiteLd(),
+    personLd(GUIDE_AUTHOR),
+    personLd(GUIDE_EDITOR),
+    webPageLd({ path, name: guide.title, description: guide.summary }),
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: guide.title.slice(0, 110),
+      description: guide.summary,
+      ...(image ? { image: `${SITE_URL}${image.src}` } : {}),
+      dateModified: SITE_CONFIG.reviewedOn,
+      author: { "@id": personId(GUIDE_AUTHOR) },
+      editor: { "@id": personId(GUIDE_EDITOR) },
+      publisher: { "@id": ORG_ID },
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      articleSection: guide.categoryLabel,
+      inLanguage: "en-US",
+      isAccessibleForFree: true,
+      abstract: guide.keyTakeaways.join(" "),
+    },
+    ...(guide.labelChecklist.length > 0
+      ? [
+          {
+            "@type": "HowTo",
+            "@id": `${url}#label-checklist`,
+            name: `How to check a ${guide.shortTitle.toLowerCase()} supplement label`,
+            description:
+              "Verify these items on the Supplement Facts panel before choosing a product.",
+            step: guide.labelChecklist.map((text, i) => ({
+              "@type": "HowToStep",
+              position: i + 1,
+              text,
+              url: `${url}#label-checklist`,
+            })),
+          },
+        ]
+      : []),
+    ...(faqs.length > 0 ? [faqLd(path, faqs)] : []),
+    breadcrumbLd(path, [
+      ["Guides", "/guides"],
+      [guide.shortTitle, path],
+    ]),
+  ];
+}
+
 export const Route = createFileRoute("/guides/$slug")({
+  loader: ({ params }) => {
+    const guide = getGuideBySlug(params.slug);
+    // A real 404 status, not a 200 "soft 404", for unknown guide URLs.
+    if (!guide) throw notFound();
+    return { guide };
+  },
+  head: ({ loaderData, params }) =>
+    loaderData
+      ? seoHead({
+          title: loaderData.guide.title,
+          description: loaderData.guide.summary,
+          path: `/guides/${params.slug}`,
+          ogType: "article",
+          jsonLd: guideJsonLd(loaderData.guide),
+        })
+      : seoHead({
+          title: "Guide not found",
+          description: "We could not find an editorial guide at that address.",
+          path: `/guides/${params.slug}`,
+          noindex: true,
+        }),
+  notFoundComponent: GuideNotFound,
   component: GuideDetailPage,
 });
 
+function GuideNotFound() {
+  return (
+    <SiteShell>
+      <div className="editorial-container py-20 text-center">
+        <h1 className="font-serif text-3xl font-bold text-neutral-900">Guide not found</h1>
+        <p className="mt-3 text-sm text-neutral-600">
+          We could not find an editorial guide at that address.
+        </p>
+        <Link
+          to="/guides"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
+        >
+          <ArrowLeft className="size-4" />
+          Back to all guides
+        </Link>
+      </div>
+    </SiteShell>
+  );
+}
+
 function GuideDetailPage() {
-  const { slug } = Route.useParams();
-  const guide = getGuideBySlug(slug);
+  const { guide } = Route.useLoaderData();
 
-  if (!guide) {
-    return (
-      <SiteShell>
-        <div className="editorial-container py-20 text-center">
-          <h1 className="font-serif text-3xl font-bold text-neutral-900">Guide not found</h1>
-          <p className="mt-3 text-sm text-neutral-600">
-            We could not find an editorial guide at that address.
-          </p>
-          <Link
-            to="/guides"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
-          >
-            <ArrowLeft className="size-4" />
-            Back to all guides
-          </Link>
-        </div>
-      </SiteShell>
-    );
-  }
-
-  const relatedGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  // Same-category guides first (topic cluster), then the featured guides.
+  const relatedGuides = [
+    ...GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category),
+    ...GUIDES.filter((g) => g.slug !== guide.slug && g.category !== guide.category && g.featured),
+  ].slice(0, 3);
+  const writtenFaqs = getWrittenFaqs(guide.slug);
   const products = pickProducts(guide.slug, guide.category);
   const background = getGuideImage(guide.slug);
   // The hero is dark over a photo and light without one, so the meta row follows it.
@@ -125,7 +218,19 @@ function GuideDetailPage() {
               <Clock className="size-3.5" aria-hidden="true" />
               {guide.readTime}
             </span>
-            <span className={`text-xs font-medium ${meta.text}`}>Reviewed {guide.updatedAt}</span>
+            <span className={`text-xs font-medium ${meta.text}`}>
+              By{" "}
+              <Link to="/team" hash={GUIDE_AUTHOR.id} className="font-semibold underline-offset-4 hover:underline">
+                {GUIDE_AUTHOR.name}
+              </Link>
+              {" · "}Edited by{" "}
+              <Link to="/team" hash={GUIDE_EDITOR.id} className="font-semibold underline-offset-4 hover:underline">
+                {GUIDE_EDITOR.name}
+              </Link>
+            </span>
+            <span className={`text-xs font-medium ${meta.text}`}>
+              Reviewed <time dateTime={SITE_CONFIG.reviewedOn}>{guide.updatedAt}</time>
+            </span>
           </div>
         }
       />
@@ -152,6 +257,17 @@ function GuideDetailPage() {
                     </a>
                   </li>
                 ))}
+                {writtenFaqs.length > 0 && (
+                  <li>
+                    <a
+                      href="#faq"
+                      className="-ml-px flex items-baseline gap-2.5 border-l-2 border-transparent py-2 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                    >
+                      <span className="w-5 shrink-0 font-semibold text-brand-700" aria-hidden="true">?</span>
+                      Frequently asked questions
+                    </a>
+                  </li>
+                )}
                 {guide.labelChecklist.length > 0 && (
                   <li>
                     <a
@@ -263,6 +379,37 @@ function GuideDetailPage() {
               </section>
             ))}
 
+            {/* Answer-first FAQ: each answer stands alone (also in FAQPage JSON-LD) */}
+            {writtenFaqs.length > 0 && (
+              <section
+                id="faq"
+                className="scroll-mt-28 mt-14 border-t border-line pt-12"
+                aria-labelledby="faq-heading"
+              >
+                <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">
+                  Quick answers
+                </p>
+                <h2
+                  id="faq-heading"
+                  className="mt-2 font-serif text-3xl leading-tight font-bold text-neutral-900 sm:text-[2.1rem]"
+                >
+                  Frequently asked questions
+                </h2>
+                <div className="mt-6 max-w-[68ch] divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+                  {writtenFaqs.map((faq) => (
+                    <div key={faq.question} className="px-5 py-5 sm:px-6">
+                      <h3 className="font-serif text-lg leading-snug font-bold text-neutral-900">
+                        {faq.question}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Label checklist */}
             <section
               id="label-checklist"
@@ -290,6 +437,54 @@ function GuideDetailPage() {
                 ))}
               </ol>
             </section>
+
+            {/* Who wrote and edited this guide (E-E-A-T; matches Article author/editor) */}
+            <aside
+              aria-label="About the authors"
+              className="mt-14 grid gap-4 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:grid-cols-2 sm:p-8"
+            >
+              {[
+                { label: "Written by", member: GUIDE_AUTHOR },
+                { label: "Edited by", member: GUIDE_EDITOR },
+              ].map(({ label, member }) => (
+                <div key={member.id} className="flex items-start gap-4">
+                  <img
+                    src={member.photo}
+                    alt={member.photoAlt}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-16 shrink-0 rounded-2xl object-cover object-top"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold tracking-wider text-brand-700 uppercase">
+                      {label}
+                    </p>
+                    <p className="mt-0.5 font-serif text-lg leading-snug font-bold text-neutral-900">
+                      <Link to="/team" hash={member.id} className="hover:text-brand-800 hover:underline underline-offset-4">
+                        {member.name}
+                      </Link>
+                    </p>
+                    <p className="text-xs font-medium text-neutral-500">{member.role}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{member.bio}</p>
+                  </div>
+                </div>
+              ))}
+              <p className="text-xs leading-relaxed text-neutral-500 sm:col-span-2">
+                Reviewed{" "}
+                <time dateTime={SITE_CONFIG.reviewedOn}>{guide.updatedAt}</time>. Educational
+                information, not medical advice: see our{" "}
+                <Link to="/methodology" className="font-semibold text-brand-700 hover:underline">
+                  review method
+                </Link>{" "}
+                and{" "}
+                <Link to="/medical-disclaimer" className="font-semibold text-brand-700 hover:underline">
+                  medical disclaimer
+                </Link>
+                .
+              </p>
+            </aside>
 
             {/* Products that match this guide: tagged Amazon links */}
             {products.length > 0 && (
