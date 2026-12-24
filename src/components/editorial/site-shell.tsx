@@ -28,10 +28,22 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
   );
 }
 
-function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+function FooterLink({
+  to,
+  hash,
+  onClick,
+  children,
+}: {
+  to: string;
+  hash?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       to={to}
+      hash={hash}
+      onClick={onClick}
       className="flex min-h-11 items-center text-sm text-on-dark underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-brand-200 pointer-fine:min-h-9"
     >
       {children}
@@ -41,7 +53,7 @@ function FooterLink({ to, children }: { to: string; children: React.ReactNode })
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { searchQuery, setSearchQuery } = useCatalogStore();
+  const { searchQuery, setSearchQuery, setSelectedCategory } = useCatalogStore();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -288,9 +300,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <FooterLink to="/guides/magnesium-forms">Sleep &amp; Calm</FooterLink>
               <FooterLink to="/guides/vitamin-d3">Immune Support</FooterLink>
               <FooterLink to="/guides/omega-3-labels">Heart &amp; Omega-3</FooterLink>
-              <FooterLink to="/categories">Gut Health</FooterLink>
-              <FooterLink to="/categories">Women 40+</FooterLink>
-              <FooterLink to="/categories">Daily Multivitamin</FooterLink>
+              <FooterLink
+                to="/"
+                hash="catalog"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("Digestive & Probiotics");
+                }}
+              >
+                Gut Health
+              </FooterLink>
+              <FooterLink to="/guides/multivitamins-women-over-40">Women 40+</FooterLink>
+              <FooterLink to="/guides/how-to-choose-a-multivitamin-2026">
+                Daily Multivitamin
+              </FooterLink>
             </FooterColumn>
 
             <FooterColumn title="Editorial guides">

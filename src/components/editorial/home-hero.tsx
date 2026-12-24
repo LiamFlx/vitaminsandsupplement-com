@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MagneticAnchor } from "@/components/editorial/magnetic-anchor";
 import { Link } from "@tanstack/react-router";
+import { GUIDES } from "@/lib/editorial/guides";
 import { ArrowRight, Atom, FlaskConical, ShieldCheck } from "lucide-react";
 
 /*
@@ -284,7 +285,7 @@ export function HomeHero() {
               to="/guides"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-sage-line bg-white/90 px-7 text-base font-medium text-sage-900 shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
             >
-              Read More
+              Browse {GUIDES.length} guides
               <ArrowRight className="size-5 text-sage-700" aria-hidden="true" />
             </Link>
           </div>

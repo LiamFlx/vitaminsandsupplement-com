@@ -225,7 +225,6 @@ function GuideDetailPage() {
         title={guide.title}
         lead={guide.summary}
         background={background}
-        maxWidth="max-w-6xl"
         compact
         children={
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -257,7 +256,7 @@ function GuideDetailPage() {
         }
       />
 
-      <div className="editorial-container max-w-6xl py-12 sm:py-16">
+      <div className="editorial-container py-12 sm:py-16">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12">
           {/* Section index: sticky on desktop, hidden on phones */}
           <aside className="hidden lg:col-span-3 lg:block">
@@ -305,7 +304,7 @@ function GuideDetailPage() {
             </nav>
           </aside>
 
-          <article className="min-w-0 lg:col-span-9">
+          <article className="min-w-0 lg:col-span-9 xl:col-span-8">
             {/* At a glance: the takeaways, above the body */}
             {guide.keyTakeaways.length > 0 && (
               <div className="rounded-2xl border border-brand-200/80 bg-brand-50/60 p-6 sm:p-8">
