@@ -18,6 +18,9 @@ export const Route = createRootRoute({
           "A calm, editorial guide to vitamins and supplements. Understand chemical forms, elemental doses, and Supplement Facts labels before choosing a product.",
       },
       { name: "theme-color", content: "#0f3d2e" },
+      // Own home-screen identity; the platform injector adds its defaults only when these are absent.
+      { name: "apple-mobile-web-app-title", content: "Vitamins" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
     ],
     links: [
       // Google Search needs a crawlable raster icon sized in multiples of 48px; the .ico also
@@ -33,8 +36,8 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
   }),
   component: () => (

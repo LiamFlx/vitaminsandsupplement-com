@@ -29,6 +29,16 @@ test("injects before </head>", () => {
   assert.ok(out.indexOf("manifest") < out.indexOf("</head>"));
 });
 
+test("keeps an app's own manifest and touch icon instead of adding the defaults", () => {
+  const out = injectGrokPwaHead(
+    '<html><head><link rel="manifest" href="/site.webmanifest"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/></head></html>',
+  );
+  assert.doesNotMatch(out, /\/__grok\/manifest\.webmanifest/);
+  assert.doesNotMatch(out, /\/__grok\/icon-180\.png/);
+  assert.equal(out.match(/rel="manifest"/g).length, 1);
+  assert.equal(out.match(/rel="apple-touch-icon"/g).length, 1);
+});
+
 test("injects the extensions script without a project id", () => {
   const out = injectGrokPwaHead("<html><head></head></html>", {
     appName: "Demo",
