@@ -44,8 +44,8 @@ function MethodologyPage() {
         aside={
           <ol className="glass-panel divide-y divide-neutral-200/80 rounded-3xl border border-white/70 text-neutral-900 shadow-2xl">
             {METHOD_STEPS.map((step) => (
-              <li key={step.number} className="flex gap-4 p-5">
-                <span className="font-serif text-2xl font-bold text-brand-600">{step.number}</span>
+              <li key={step.number} className="flex items-center gap-4 p-5">
+                <span className="w-9 shrink-0 font-serif text-2xl leading-none font-bold text-brand-600 num">{step.number}</span>
                 <div>
                   <p className="font-serif text-lg font-bold">{step.title}</p>
                 </div>
@@ -63,7 +63,7 @@ function MethodologyPage() {
               className="rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-7"
             >
               <div className="flex items-start gap-4">
-                <span className="font-serif text-2xl font-bold text-primary-600 num">
+                <span className="w-10 shrink-0 pt-0.5 font-serif text-2xl leading-none font-bold text-brand-600 num">
                   {step.number}
                 </span>
                 <div>

@@ -49,7 +49,7 @@ export function InnerPageHero({
   const tone = photo
     ? {
         section:
-          "relative isolate flex min-h-[420px] items-center overflow-hidden bg-[#0b1a13] text-white sm:min-h-[480px]",
+          "relative isolate flex min-h-[420px] items-center overflow-hidden bg-forest text-white sm:min-h-[480px]",
         pill: "border-white/25 bg-white/10 text-white backdrop-blur-sm",
         dot: "bg-brand-200",
         title: "text-white [&_em]:text-brand-200",
@@ -58,7 +58,7 @@ export function InnerPageHero({
       }
     : {
         section:
-          "ambient-mesh relative overflow-hidden border-b border-neutral-200/80 bg-[#fafbf9] text-neutral-900",
+          "ambient-mesh relative overflow-hidden border-b border-neutral-200/80 bg-bg text-neutral-900",
         pill: "border-brand-200/80 bg-brand-50/90 text-brand-800",
         dot: "bg-brand-600",
         title: "text-neutral-900 [&_em]:text-brand-600",
@@ -80,11 +80,13 @@ export function InnerPageHero({
             style={{ objectPosition: background.position ?? "center" }}
           />
           <div
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1a13]/85 via-[#0b1a13]/50 to-[#0b1a13]/10"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-forest/85 via-forest/50 to-forest/10"
             aria-hidden="true"
           />
+          {/* Below lg the copy spans the full width, over the photo's light side: even it out */}
+          <div className="absolute inset-0 -z-10 bg-forest/45 lg:hidden" aria-hidden="true" />
           <div
-            className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-[#0b1a13]/75 to-transparent"
+            className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-forest/75 to-transparent"
             aria-hidden="true"
           />
         </>
@@ -122,8 +124,12 @@ export function InnerPageHero({
       </div>
 
       {background?.caption && !aside && (
-        <div className="glass-panel absolute right-4 bottom-4 max-w-xs rounded-2xl border border-white/60 px-4 py-3 text-xs font-semibold text-neutral-900 shadow-lg sm:right-8 sm:bottom-8">
-          {background.caption}
+        <div className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-8">
+          <div className="editorial-container flex justify-end">
+            <div className="glass-panel max-w-xs rounded-2xl border border-white/60 px-4 py-3 text-xs font-semibold text-neutral-900 shadow-[var(--shadow-md)]">
+              {background.caption}
+            </div>
+          </div>
         </div>
       )}
     </section>

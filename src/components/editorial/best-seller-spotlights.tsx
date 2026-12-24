@@ -32,15 +32,15 @@ const SPOTLIGHTS: SpotlightConfig[] = [
 /** Homepage band linking to the best-seller pages. Leads with each page's top seller. */
 export function BestSellerSpotlights() {
   return (
-    <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
+    <section className="border-t border-neutral-200 bg-white section-y">
       <div className="editorial-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">Best Sellers</span>
-            <h2 className="mt-1 font-serif text-[length:var(--text-fluid-h2)] font-bold tracking-tight text-neutral-900">
+            <span className="eyebrow">Best Sellers</span>
+            <h2 className="section-title">
               What people are buying right now
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600">
+            <p className="section-lede">
               Two curated lists, each with Amazon price snapshots and the label details to check first.
             </p>
           </div>
@@ -76,12 +76,12 @@ export function BestSellerSpotlights() {
                   </div>
                 </div>
                 {topImage && (
-                  <div className="hidden w-40 shrink-0 items-center justify-center border-l border-neutral-100 bg-white/70 p-4 sm:flex">
+                  <div className="hidden w-40 shrink-0 items-center justify-center border-l border-neutral-100 bg-white/70 p-5 sm:flex">
                     <RevealImage
                       src={topImage}
                       alt={top.title}
                       loading="lazy"
-                      className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      className="h-full max-h-52 w-full object-contain mix-blend-multiply transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
                   </div>
                 )}

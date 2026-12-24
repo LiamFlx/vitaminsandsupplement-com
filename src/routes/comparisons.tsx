@@ -25,7 +25,7 @@ function ComparisonsPage() {
               ["Label traps", "Check the parentheses and Other Ingredients before you compare prices."],
             ].map(([title, body]) => (
               <li key={title} className="flex gap-4 p-6">
-                <span className="mt-1 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                <span className="mt-2.5 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
                 <div>
                   <p className="font-serif text-xl font-bold">{title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-600">{body}</p>
@@ -63,12 +63,12 @@ function ComparisonsPage() {
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
-                  <th className="sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Form</th>
-                  <th className="px-4 py-3.5">Elemental %</th>
-                  <th className="px-4 py-3.5">Absorption</th>
-                  <th className="px-4 py-3.5">GI Tolerance</th>
-                  <th className="px-4 py-3.5">Typical Use</th>
-                  <th className="px-4 py-3.5">Cost / Dose</th>
+                  <th className="whitespace-nowrap sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Form</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Elemental %</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Absorption</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">GI Tolerance</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Typical Use</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Cost / Dose</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -165,10 +165,10 @@ function ComparisonsPage() {
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-neutral-50 text-xs font-semibold tracking-wider text-neutral-600 uppercase">
-                  <th className="sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Omega-3 Form</th>
-                  <th className="px-4 py-3.5">Absorption</th>
-                  <th className="px-4 py-3.5">Typical Concentration</th>
-                  <th className="px-4 py-3.5">Key Label Check</th>
+                  <th className="whitespace-nowrap sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Omega-3 Form</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Absorption</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Typical Concentration</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Key Label Check</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

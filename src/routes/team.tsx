@@ -77,19 +77,20 @@ function TeamPage() {
           </>
         }
         lead="A small editorial team that researches, writes and maintains every guide, comparison and label walkthrough on this site."
-        maxWidth="max-w-6xl"
         children={
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center min-h-12 gap-2 rounded-full border border-brand-200 bg-white px-4 text-sm font-semibold text-brand-800 transition hover:border-brand-400"
+            className="inline-flex min-h-12 max-w-full items-center gap-2 rounded-2xl border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-brand-50 sm:rounded-full"
           >
-            <Mail className="size-4" aria-hidden="true" />
-            Contact the team: {CONTACT_EMAIL}
+            <Mail className="size-4 shrink-0" aria-hidden="true" />
+            <span>
+              Contact the team: <span className="break-all sm:break-normal">{CONTACT_EMAIL}</span>
+            </span>
           </a>
         }
       />
 
-      <div className="editorial-container max-w-6xl py-14 sm:py-20">
+      <div className="editorial-container section-y-sm">
         <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {TEAM.map((m) => (
             <li
@@ -119,10 +120,10 @@ function TeamPage() {
                   <p className="mt-1 text-sm text-neutral-800">{m.focus}</p>
                 </div>
 
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 text-sm">
+                <div className="mt-auto flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-6 text-sm">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex min-h-12 items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800"
+                    className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 transition-colors hover:text-brand-800 pointer-fine:min-h-9"
                   >
                     <Mail className="size-3.5" aria-hidden="true" />
                     Email
@@ -133,7 +134,7 @@ function TeamPage() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-12 items-center gap-1 font-semibold text-neutral-600 hover:text-brand-700"
+                      className="inline-flex min-h-11 items-center gap-1 font-semibold text-neutral-600 transition-colors hover:text-brand-700 pointer-fine:min-h-9"
                     >
                       {link.label}
                       <ExternalLink className="size-3" aria-hidden="true" />

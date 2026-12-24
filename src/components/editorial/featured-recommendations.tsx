@@ -267,17 +267,17 @@ function ProductVisual({ item }: { item: RecommendedProduct }) {
 export function FeaturedRecommendations() {
   const spot = useSpotlight();
   return (
-    <section id="recommendations" className="border-t border-neutral-200 bg-white py-20 lg:py-28">
+    <section id="recommendations" className="border-t border-neutral-200 bg-white section-y">
       <div className="editorial-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+            <span className="eyebrow">
               Criteria-Driven Selection
             </span>
-            <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
+            <h2 className="section-title">
               Featured Recommendations
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600">
+            <p className="section-lede">
               Picked for label transparency. Check the Supplement Facts and third-party seals on the
               bottle before you buy.
             </p>
@@ -322,17 +322,17 @@ export function FeaturedRecommendations() {
                   <div className="text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
                     {item.brand}
                   </div>
-                  <h3 className="mt-1 line-clamp-2 text-[15px] leading-snug font-semibold text-neutral-900">
+                  <h3 className="mt-1 line-clamp-2 text-[15px] sm:min-h-[2lh] leading-snug font-semibold text-neutral-900">
                     <a
                       href={amazonHref}
                       target="_blank"
                       rel="sponsored noopener noreferrer"
                       className="hover:underline"
                     >
-                      {item.title}
+                      {item.title.replace(/ — /g, "\u00a0— ")}
                     </a>
                   </h3>
-                  <p className="mt-1.5 text-xs text-neutral-500">{item.meta}</p>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-4 text-neutral-500 sm:min-h-[2lh]">{item.meta}</p>
 
                   <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     {priceText ? (
@@ -358,7 +358,7 @@ export function FeaturedRecommendations() {
                       href={amazonHref}
                       target="_blank"
                       rel="sponsored noopener noreferrer"
-                      className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700"
+                      className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 active:bg-brand-800"
                     >
                       <span>View on Amazon</span>
                       <ExternalLink className="size-3.5" aria-hidden="true" />

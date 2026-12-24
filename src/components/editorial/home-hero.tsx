@@ -43,8 +43,9 @@ const CARDS = [
   },
 ] as const;
 
-const CALLOUT_X = 84;
-const CALLOUT_W = 15.5;
+/* Callouts end at 97.5% so they never touch the viewport edge. */
+const CALLOUT_X = 82.5;
+const CALLOUT_W = 15;
 const CALLOUT_H = 12.5;
 
 function HeroPhoto({ className = "" }: { className?: string }) {
@@ -69,7 +70,7 @@ function HeroPhoto({ className = "" }: { className?: string }) {
 function LabelText() {
   return (
     <div
-      className="animate-fade-up absolute flex flex-col items-center justify-center text-center text-[#23362a]"
+      className="animate-fade-up absolute flex flex-col items-center justify-center text-center text-sage-900"
       style={{
         left: `${LABEL.left}%`,
         top: `${LABEL.top}%`,
@@ -79,7 +80,7 @@ function LabelText() {
       }}
     >
       <p
-        className="font-semibold tracking-[0.24em] text-[#5b7659] uppercase"
+        className="font-semibold tracking-[0.24em] text-sage-500 uppercase"
         style={{ fontSize: "0.85cqw" }}
       >
         Label check
@@ -92,15 +93,15 @@ function LabelText() {
         <br />
         label.
       </p>
-      <span className="mt-[1cqw] block h-px w-[4cqw] bg-[#8ba386]" aria-hidden="true" />
+      <span className="mt-[1cqw] block h-px w-[4cqw] bg-sage-300" aria-hidden="true" />
       <ul
-        className="mt-[1cqw] space-y-[0.5cqw] font-medium text-[#3d5443]"
+        className="mt-[1cqw] space-y-[0.5cqw] font-medium text-sage-600"
         style={{ fontSize: "1cqw" }}
       >
         {["Chemical form", "Elemental dose", "Independent test"].map((item) => (
           <li key={item} className="flex items-center justify-center gap-[0.6cqw]">
             <span
-              className="flex size-[1.3cqw] items-center justify-center rounded-full bg-[#5b7659] text-white"
+              className="flex size-[1.3cqw] items-center justify-center rounded-full bg-sage-500 text-white"
               aria-hidden="true"
             >
               <svg
@@ -134,9 +135,9 @@ function Leaders() {
         const x1 = (CALLOUT_X / 100) * 1672;
         const x2 = (BODY_EDGE_X / 100) * 1672;
         return (
-          <g key={y} stroke="#5b7659" strokeWidth="2.5" fill="none">
+          <g key={y} stroke="var(--color-sage-500)" strokeWidth="2.5" fill="none">
             <line x1={x1} y1={yy} x2={x2} y2={yy} strokeLinecap="round" />
-            <circle cx={x2} cy={yy} r="7" fill="#5b7659" stroke="#f4f7ef" strokeWidth="3" />
+            <circle cx={x2} cy={yy} r="7" fill="var(--color-sage-500)" stroke="var(--color-sage-50)" strokeWidth="3" />
           </g>
         );
       })}
@@ -160,7 +161,7 @@ function Callout({ title, shortBody, Icon, y }: (typeof CARDS)[number]) {
       }}
     >
       <span
-        className="flex shrink-0 items-center justify-center rounded-full bg-[#d6dfcf] text-[#5b7659]"
+        className="flex shrink-0 items-center justify-center rounded-full bg-sage-100 text-sage-500"
         style={{ width: "3cqw", height: "3cqw" }}
       >
         <Icon
@@ -171,12 +172,12 @@ function Callout({ title, shortBody, Icon, y }: (typeof CARDS)[number]) {
       </span>
       <div>
         <p
-          className="font-semibold tracking-[0.02em] text-[#1d2a21] uppercase"
+          className="font-semibold tracking-[0.02em] text-sage-900 uppercase"
           style={{ fontSize: "0.95cqw" }}
         >
           {title}
         </p>
-        <p className="mt-[0.4cqw] leading-snug text-[#4f5b52]" style={{ fontSize: "0.9cqw" }}>
+        <p className="mt-[0.4cqw] leading-snug text-sage-muted" style={{ fontSize: "0.9cqw" }}>
           {shortBody}
         </p>
       </div>
@@ -187,12 +188,12 @@ function Callout({ title, shortBody, Icon, y }: (typeof CARDS)[number]) {
 function InfoCard({ title, body, Icon }: (typeof CARDS)[number]) {
   return (
     <li className="flex items-start gap-3 rounded-2xl bg-white/85 p-4 shadow-[0_10px_24px_-14px_rgba(40,45,35,0.28)] backdrop-blur">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#d6dfcf] text-[#5b7659]">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sage-100 text-sage-500">
         <Icon className="size-5" aria-hidden="true" strokeWidth={1.6} />
       </span>
       <div>
-        <p className="text-sm font-semibold tracking-wide text-[#1d2a21] uppercase">{title}</p>
-        <p className="mt-1 text-xs leading-snug text-[#4f5b52]">{body}</p>
+        <p className="text-sm font-semibold tracking-wide text-sage-900 uppercase">{title}</p>
+        <p className="mt-1 text-xs leading-snug text-sage-muted">{body}</p>
       </div>
     </li>
   );
@@ -206,11 +207,26 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative isolate flex flex-col overflow-hidden bg-[#f4f7ef] lg:block lg:min-h-[640px] xl:min-h-[680px]"
+      className="relative isolate flex flex-col overflow-hidden bg-sage-50 lg:block lg:min-h-[640px] xl:min-h-[680px]"
     >
-      {/* Photo band below lg; full-bleed background from lg to xl */}
-      <div className="relative h-[min(100vw,540px)] min-h-[300px] w-full sm:h-[min(80vw,520px)] lg:hidden">
-        <HeroPhoto className="object-cover object-[72%_50%]" />
+      {/* Photo band below lg. The photo box keeps the photo's ratio and is cropped like
+          object-cover at 72% 50%, so the label text lands on the bottle here too instead of
+          leaving the label blank. */}
+      <div
+        className="relative h-[min(78vw,440px)] min-h-[260px] w-full overflow-hidden [container-type:size] sm:h-[min(64vw,480px)] lg:hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="@container absolute aspect-[1672/941] [--w:max(100cqw,calc(100cqh*1672/941))]"
+          style={{
+            width: "var(--w)",
+            left: "calc((100cqw - var(--w)) * 0.72)",
+            top: "calc((100cqh - var(--w) * 941 / 1672) * 0.5)",
+          }}
+        >
+          <HeroPhoto />
+          <LabelText />
+        </div>
       </div>
 
       {/* xl and up: the photo at its own ratio, anchored right, with the label text and callouts */}
@@ -231,21 +247,21 @@ export function HomeHero() {
         </motion.div>
       </div>
 
-      <div className="editorial-container relative flex flex-col justify-center py-12 sm:py-16 lg:min-h-[640px] lg:py-20 xl:min-h-[680px]">
+      <div className="editorial-container relative flex flex-col justify-center py-10 sm:py-14 lg:min-h-[640px] lg:py-20 xl:min-h-[680px]">
         <div className="max-w-[40rem] lg:max-w-[28rem] xl:max-w-[40rem]">
-          <span className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6d3c9] bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#2e4b38] uppercase shadow-sm backdrop-blur">
-            <span className="size-2 rounded-full bg-[#5b7659]" aria-hidden="true" />
+          <span className="animate-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-sage-line bg-white/80 px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] text-sage-700 uppercase shadow-sm backdrop-blur">
+            <span className="size-2 rounded-full bg-sage-500" aria-hidden="true" />
             Independent label guidance
           </span>
 
-          <h1 className="animate-fade-up font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-normal tracking-[-0.02em] text-balance text-[#1d2a21]">
+          <h1 className="animate-fade-up font-serif text-[length:var(--text-fluid-display)] leading-[1.05] font-normal tracking-[-0.02em] text-balance text-sage-900">
             Know what’s inside
             <br />
             the bottle.
           </h1>
 
           <p
-            className="animate-fade-up mt-6 max-w-[46ch] text-lg leading-relaxed text-[#2f3d33]"
+            className="animate-fade-up mt-6 max-w-[46ch] text-lg leading-relaxed text-sage-ink"
             style={{ animationDelay: "120ms" }}
           >
             Clear label explanations. Independent quality seals.
@@ -259,23 +275,23 @@ export function HomeHero() {
           >
             <MagneticAnchor
               href="#facts-explorer"
-              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#2e4b38] px-7 text-base font-medium text-white shadow-lg shadow-[#2e4b38]/20 hover:bg-[#223a2b] sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-sage-700 px-7 text-base font-medium text-white shadow-lg shadow-sage-700/20 hover:bg-sage-800 sm:w-auto"
             >
               Explore Labels
               <ArrowRight className="size-5" aria-hidden="true" />
             </MagneticAnchor>
             <Link
               to="/guides"
-              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-[#d6d3c9] bg-white/90 px-7 text-base font-medium text-[#1d2a21] shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-sage-line bg-white/90 px-7 text-base font-medium text-sage-900 shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
             >
               Read More
-              <ArrowRight className="size-5 text-[#2e4b38]" aria-hidden="true" />
+              <ArrowRight className="size-5 text-sage-700" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
         {/* Below xl the insight cards sit under the copy; at xl they are callouts around the bottle */}
-        <ul className="mt-10 grid max-w-[40rem] gap-3 sm:grid-cols-3 lg:hidden">
+        <ul className="mt-10 grid max-w-[40rem] gap-3 sm:grid-cols-3 md:max-w-none lg:hidden">
           {CARDS.map((card) => (
             <InfoCard key={card.title} {...card} />
           ))}

@@ -32,7 +32,7 @@ function FooterLink({ to, children }: { to: string; children: React.ReactNode })
   return (
     <Link
       to={to}
-      className="flex min-h-12 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+      className="flex min-h-11 items-center text-sm text-on-dark underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-brand-200 pointer-fine:min-h-9"
     >
       {children}
     </Link>
@@ -71,17 +71,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-neutral-50 text-neutral-900">
       {/* Top Announcement Bar */}
       <div className="bg-brand-900 text-xs font-medium text-emerald-50">
-        <div className="editorial-container flex items-center justify-end gap-2 py-2">
-          <div className="hidden shrink-0 items-center gap-4 text-emerald-200 sm:flex">
-            <span>Direct Amazon links</span>
-            <span>•</span>
+        <div className="editorial-container flex items-center justify-center gap-2 py-2 sm:justify-end">
+          <div className="flex shrink-0 items-center gap-3 text-emerald-200 sm:gap-4">
+            <span className="hidden sm:inline">Direct Amazon links</span>
+            <span className="hidden sm:inline" aria-hidden="true">•</span>
             <span>Independent label guidance</span>
+            <span className="sm:hidden" aria-hidden="true">•</span>
+            <span className="sm:hidden">No paid rankings</span>
           </div>
         </div>
       </div>
 
       {/* Sticky glass header: logo | centered links | search + primary CTA */}
-      <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/80 shadow-[0_1px_12px_-4px_rgba(15,61,46,0.06)] backdrop-blur-[12px] supports-[backdrop-filter]:bg-white/70">
+      <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 shadow-[0_1px_12px_-4px_rgba(15,61,46,0.06)] supports-[backdrop-filter]:bg-white/75 supports-[backdrop-filter]:backdrop-blur-[14px] supports-[backdrop-filter]:backdrop-saturate-150">
         <div className="editorial-container">
           <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto]">
             {/* Zone 1: brand */}
@@ -131,7 +133,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 lg:hidden"
+                className="inline-flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-100 active:bg-neutral-200 lg:hidden"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
@@ -245,23 +247,34 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Footer: production version (dark botanical band, live links only) */}
-      <footer className="mt-16 bg-[#0A3D2C] text-[#CFE8DA] pb-[env(safe-area-inset-bottom)]">
-        <div className="editorial-container pt-12 pb-7">
-          <div className="grid grid-cols-1 gap-x-7 gap-y-9 min-[561px]:grid-cols-2 min-[901px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <footer className="bg-brand-900 pb-[env(safe-area-inset-bottom)] text-on-dark">
+        <div className="editorial-container pt-14 pb-7 lg:pt-16">
+          <div className="grid grid-cols-2 gap-x-7 gap-y-9 min-[901px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
             {/* Brand column */}
-            <div className="min-[561px]:col-span-2 min-[901px]:col-span-1">
+            <div className="col-span-2 min-[901px]:col-span-1">
               <Link
                 to="/"
-                className="inline-flex min-h-12 items-center text-sm font-bold tracking-wide text-white uppercase"
+                className="inline-flex min-h-12 items-center gap-2.5 text-base font-bold tracking-tight text-white"
               >
-                VitaminsandSupplement.com
+                <span
+                  className="flex size-8 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15"
+                  aria-hidden="true"
+                >
+                  <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c4.5 2.5 7 6.5 7 11a7 7 0 01-14 0c0-4.5 2.5-8.5 7-11z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v8m0-5l3-2m-3 4l-3-2" />
+                  </svg>
+                </span>
+                <span>
+                  Vitamins<span className="text-brand-200">&amp;</span>Supplements
+                </span>
               </Link>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#CFE8DA]">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-on-dark">
                 A calm, label-first guide to vitamins &amp; supplements. Some product links are
                 affiliate links, so we may earn a commission at no extra cost to you.{" "}
                 <Link
                   to="/affiliate-disclosure"
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-[#7fd6c2]"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-brand-200"
                 >
                   Affiliate Disclosure
                 </Link>
@@ -291,25 +304,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 Reading a Facts Panel
               </FooterLink>
               <FooterLink to="/guides">All {GUIDES.length} Guides</FooterLink>
-              <FooterLink to="/team">Team</FooterLink>
             </FooterColumn>
 
-            <FooterColumn title="Disclosures &amp; legal">
+            <FooterColumn title="Company &amp; legal">
               <FooterLink to="/affiliate-disclosure">Affiliate Disclosure</FooterLink>
               <FooterLink to="/medical-disclaimer">Medical Disclaimer</FooterLink>
               <FooterLink to="/privacy">Privacy Policy</FooterLink>
               <FooterLink to="/terms">Terms of Use</FooterLink>
               <FooterLink to="/about">About</FooterLink>
+              <FooterLink to="/team">Team</FooterLink>
               <a
                 href="mailto:editorial@vitaminsandsupplement.com"
-                className="flex min-h-12 items-center text-sm text-[#CFE8DA] underline-offset-4 hover:text-white hover:underline focus-visible:outline-[#7fd6c2]"
+                className="flex min-h-11 items-center text-sm text-on-dark underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-brand-200 pointer-fine:min-h-9"
               >
                 Contact
               </a>
             </FooterColumn>
           </div>
 
-          <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-[#14503A] pt-5 text-xs text-[#CFE8DA]">
+          <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-white/10 pt-5 text-xs text-on-dark">
             <span>© {new Date().getFullYear()} VitaminsandSupplement.com</span>
             <span>
               Last editorial review: {SITE_CONFIG.lastReviewed} · Educational information only, not
@@ -365,7 +378,7 @@ function CartButton() {
       type="button"
       onClick={() => setCartOpen(true)}
       aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
-      className="relative inline-flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
+      className="relative inline-flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-100 active:bg-neutral-200"
     >
       <ShoppingBag className="size-5" aria-hidden="true" />
       {count > 0 && (

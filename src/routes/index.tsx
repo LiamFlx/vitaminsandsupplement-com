@@ -54,14 +54,14 @@ function HomePage() {
       <TrustStrip />
 
       {/* 5. Featured Label & Form Guides */}
-      <section className="border-t border-neutral-200 bg-white py-20 lg:py-28">
+      <section className="border-t border-neutral-200 bg-white section-y">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              <span className="eyebrow">
                 Editorial Library
               </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+              <h2 className="section-title">
                 Featured Label &amp; Form Guides
               </h2>
             </div>
@@ -74,17 +74,17 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featuredGuides.map((guide, index) => (
               <Link
                 key={guide.slug}
                 to="/guides/$slug"
                 params={{ slug: guide.slug }}
                 {...spot}
-                className={`group card-hover spotlight relative overflow-hidden flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white${index === 0 ? " sm:col-span-2 lg:col-span-2" : ""}`}
+                className={`group card-hover spotlight relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4 shadow-[var(--shadow-xs)] hover:border-brand-200 hover:bg-white sm:p-5 lg:p-6${index === 0 ? " sm:col-span-2 lg:col-span-2" : ""}`}
               >
                 {getGuideImage(guide.slug) && (
-                  <div className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${index === 0 ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
+                  <div className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${index === 0 ? "aspect-[16/10] sm:aspect-[2/1]" : index === 1 ? "aspect-[16/10] lg:aspect-auto lg:min-h-[13rem] lg:flex-1" : "aspect-[16/10]"}`}>
                     <img
                       src={getGuideImage(guide.slug)?.src}
                       alt={getGuideImage(guide.slug)?.alt ?? ""}
@@ -105,7 +105,7 @@ function HomePage() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
                 </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                <div className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-bold text-brand-600">
                   Read guide
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -122,7 +122,7 @@ function HomePage() {
       <BestSellerSpotlights />
 
       {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
-      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 section-y">
         <img
           src="/images/sage-waves-bg.jpg"
           alt=""
@@ -130,14 +130,14 @@ function HomePage() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="editorial-container relative z-10">
-          <div className="mb-6 max-w-2xl">
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+          <div className="mb-8 max-w-2xl">
+            <span className="eyebrow">
               Interactive Helper
             </span>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+            <h2 className="section-title">
               Two-Question Pattern Helper
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600">
+            <p className="section-lede">
               Pick your focus and label priority to see which form to look for first.
             </p>
           </div>
@@ -149,16 +149,16 @@ function HomePage() {
       <CatalogSection />
 
       {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
-      <section id="facts-explorer" className="border-t border-neutral-200 bg-white py-20 lg:py-28">
+      <section id="facts-explorer" className="border-t border-neutral-200 bg-white section-y">
         <div className="editorial-container">
-          <div className="mb-8 max-w-2xl">
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+          <div className="mb-10 max-w-2xl">
+            <span className="eyebrow">
               Label walkthrough
             </span>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900 sm:text-4xl">
+            <h2 className="section-title">
               How to read a Supplement Facts label
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
+            <p className="section-lede">
               Five checks, in the order that matters. Pick a step or click any line on the sample
               label to see what it tells you.
             </p>
@@ -168,7 +168,7 @@ function HomePage() {
       </section>
 
       {/* 6. The Four-Part Method with Botanical Herbs Accent */}
-      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 py-20 lg:py-28">
+      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 section-y">
         <img
           src="/images/botanical-herbs.jpg"
           alt=""
@@ -178,13 +178,13 @@ function HomePage() {
         <div className="editorial-container relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              <span className="eyebrow">
                 How We Evaluate Labels
               </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+              <h2 className="section-title">
                 The Four-Part Method
               </h2>
-              <p className="mt-1.5 text-sm text-neutral-600">
+              <p className="section-lede">
                 Run any bottle through these four checks in under a minute before comparing price.
               </p>
             </div>
@@ -197,11 +197,11 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {FOUR_PART_METHOD.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-neutral-200/90 bg-white/90 p-6 shadow-[var(--shadow-sm)] backdrop-blur-sm"
               >
                 <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-900 text-xs font-extrabold text-white num">
                   {item.step}
@@ -217,17 +217,17 @@ function HomePage() {
       </section>
 
       {/* 7. Magnesium Comparison Table */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white section-y">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              <span className="eyebrow">
                 Quick Reference
               </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+              <h2 className="section-title">
                 Magnesium Forms at a Glance
               </h2>
-              <p className="mt-1.5 text-sm text-neutral-600">
+              <p className="section-lede">
                 How the five common magnesium forms compare on elemental density, gut tolerance, and
                 what to check on the bottle.
               </p>
@@ -241,21 +241,21 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-[var(--shadow-sm)]">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider text-brand-900 uppercase">
-                  <th className="sticky left-0 z-10 bg-neutral-50 px-5 py-3.5">Form</th>
-                  <th className="px-4 py-3.5">Elemental %</th>
-                  <th className="px-4 py-3.5">Absorption</th>
-                  <th className="px-4 py-3.5">GI Tolerance</th>
-                  <th className="px-4 py-3.5">Typical Use</th>
-                  <th className="px-4 py-3.5">Label Note</th>
+                <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider whitespace-nowrap text-brand-900 uppercase">
+                  <th className="whitespace-nowrap sticky left-0 z-10 bg-brand-50 px-5 py-3.5">Form</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Elemental %</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Absorption</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">GI Tolerance</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Typical Use</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Label Note</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200">
                 {MAGNESIUM_COMPARISON.map((row) => (
-                  <tr key={row.form} className="hover:bg-brand-50/40">
+                  <tr key={row.form} className="transition-colors hover:bg-brand-50/40">
                     <td className="sticky left-0 z-10 bg-surface px-5 py-3.5 font-bold text-neutral-900">{row.form}</td>
                     <td className="px-4 py-3.5 text-neutral-700 num">{row.elementalPct}</td>
                     <td className="px-4 py-3.5 text-neutral-700">{row.absorption}</td>

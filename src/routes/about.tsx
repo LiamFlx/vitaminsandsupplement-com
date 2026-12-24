@@ -23,7 +23,7 @@ function AboutPage() {
               ["Label-first", "Read the bottle before you compare the price."],
             ].map(([title, body]) => (
               <li key={title} className="flex gap-4 p-6">
-                <span className="mt-1 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                <span className="mt-2.5 size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
                 <div>
                   <p className="font-serif text-xl font-bold">{title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-600">{body}</p>
@@ -62,11 +62,11 @@ function AboutPage() {
               exchanges. When you click an outbound shopping button, it opens an Amazon search
               filtered to the product pattern described in the guide, using our Amazon Associates
               tag (
-              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-neutral-800">
+              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm whitespace-nowrap text-neutral-800">
                 {SITE_CONFIG.associatesTag}
               </code>
               ). Read full details in our{" "}
-              <Link to="/affiliate-disclosure" className="inline-flex min-h-12 items-center font-semibold text-primary-700 underline">
+              <Link to="/affiliate-disclosure" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-600">
                 Affiliate Disclosure
               </Link>
               .
@@ -80,7 +80,7 @@ function AboutPage() {
               write to{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="inline-flex min-h-12 items-center font-semibold text-primary-700 underline"
+                className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-600"
               >
                 {SITE_CONFIG.contactEmail}
               </a>

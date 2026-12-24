@@ -119,10 +119,10 @@ export function BestSellerExplorer({
       <div className="editorial-container">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+            <span className="eyebrow">
               Best sellers · {sourceLabel}
             </span>
-            <h2 className="mt-1 font-serif text-[length:var(--text-fluid-h2)] font-bold tracking-tight text-neutral-900">
+            <h2 className="section-title">
               Browse the list
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-neutral-600">
@@ -131,13 +131,13 @@ export function BestSellerExplorer({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
             {showBrandFilter && (
               <select
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 aria-label="Filter by brand"
-                className="min-h-12 rounded-xl border border-neutral-200 bg-white px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+                className="min-h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-white cursor-pointer px-3 sm:w-auto text-base text-neutral-700 transition-colors hover:border-neutral-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none md:text-sm"
               >
                 {brands.map((b) => (
                   <option key={b} value={b}>
@@ -150,7 +150,7 @@ export function BestSellerExplorer({
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
               aria-label="Sort products"
-              className="min-h-12 rounded-xl border border-neutral-200 bg-white px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+              className={`min-h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-white cursor-pointer px-3 sm:w-auto ${showBrandFilter ? "" : "col-span-2"} text-base text-neutral-700 transition-colors hover:border-neutral-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none md:text-sm`}
             >
               {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
                 <option key={k} value={k}>

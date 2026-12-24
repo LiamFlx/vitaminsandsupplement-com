@@ -92,7 +92,7 @@ export function PageHero({
                       <p className="truncate text-sm font-semibold">{pick.title}</p>
                       <p className="text-xs text-neutral-500">{pick.rating.toFixed(1)} ★</p>
                     </div>
-                    <span className="shrink-0 font-serif text-lg font-bold">
+                    <span className="shrink-0 font-serif text-lg font-bold num">
                       {typeof pick.price === "number" ? `$${pick.price.toFixed(2)}` : "–"}
                     </span>
                   </li>
@@ -123,12 +123,13 @@ export function PageHero({
         {stats.map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-sm"
+            className="flex flex-col-reverse rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-sm"
           >
+            {/* Term before value in the DOM, value shown on top */}
+            <dt className="mt-0.5 text-xs text-white/80">{s.label}</dt>
             <dd className="font-serif text-2xl font-bold text-white num">
               <CountUp value={s.value} />
             </dd>
-            <dt className="mt-0.5 text-xs text-white/75">{s.label}</dt>
           </div>
         ))}
       </dl>

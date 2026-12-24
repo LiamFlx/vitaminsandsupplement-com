@@ -73,11 +73,12 @@ export function CatalogSection() {
   const hasFilters = Boolean(q || selectedCategory !== "All" || selectedBrand !== "All");
 
   return (
-    <section id="catalog" className="border-t border-neutral-200 bg-neutral-50 py-20 lg:py-28">
+    <section id="catalog" className="border-t border-neutral-200 bg-neutral-50 section-y">
       <div className="editorial-container">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-neutral-900">
+            <span className="eyebrow">Shop the catalog</span>
+            <h2 className="section-title">
               Verified Supplement Catalog
             </h2>
           </div>
@@ -139,13 +140,15 @@ export function CatalogSection() {
             </AnimatePresence>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <SquashSwitch checked={inStockOnly} onChange={setInStockOnly} label="In stock only" />
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+            <div className="col-span-2 sm:col-span-1">
+              <SquashSwitch checked={inStockOnly} onChange={setInStockOnly} label="In stock only" />
+            </div>
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
               aria-label="Filter by brand"
-              className="min-h-12 rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+              className="min-h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 cursor-pointer px-3 sm:w-auto text-base text-neutral-700 transition-colors hover:border-neutral-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none md:text-sm"
             >
               <option value="All">All Brands</option>
               {ALL_BRANDS.map((brand) => (
@@ -159,7 +162,7 @@ export function CatalogSection() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               aria-label="Sort products"
-              className="min-h-12 rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-base text-neutral-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+              className="min-h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 cursor-pointer px-3 sm:w-auto text-base text-neutral-700 transition-colors hover:border-neutral-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none md:text-sm"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>

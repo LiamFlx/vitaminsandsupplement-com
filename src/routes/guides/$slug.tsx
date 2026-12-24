@@ -143,9 +143,9 @@ function GuideDetailPage() {
                   <li key={i}>
                     <a
                       href={`#section-${i + 1}`}
-                      className="-ml-px flex min-h-12 items-center border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                      className="-ml-px flex items-baseline gap-2.5 border-l-2 border-transparent py-2 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
                     >
-                      <span className="mr-2 font-semibold text-brand-700 tabular-nums">
+                      <span className="w-5 shrink-0 font-semibold text-brand-700 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {section.heading}
@@ -156,8 +156,9 @@ function GuideDetailPage() {
                   <li>
                     <a
                       href="#label-checklist"
-                      className="-ml-px flex min-h-12 items-center border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
+                      className="-ml-px flex items-baseline gap-2.5 border-l-2 border-transparent py-2 pl-4 text-sm leading-snug text-neutral-600 transition hover:border-brand-600 hover:text-brand-800"
                     >
+                      <span className="w-5 shrink-0 font-semibold text-brand-700" aria-hidden="true">✓</span>
                       Bottle label checklist
                     </a>
                   </li>
@@ -218,7 +219,7 @@ function GuideDetailPage() {
                         <thead>
                           <tr className="border-b border-line bg-neutral-50 text-xs font-bold tracking-wider text-neutral-600 uppercase">
                             {section.table.headers.map((h, hi) => (
-                              <th key={hi} className="px-4 py-3.5 font-bold">
+                              <th key={hi} className="whitespace-nowrap px-4 py-3.5 font-bold">
                                 {h}
                               </th>
                             ))}

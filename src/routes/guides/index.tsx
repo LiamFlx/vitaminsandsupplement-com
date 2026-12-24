@@ -73,16 +73,16 @@ function GuidesIndexPage() {
         </div>
       </InnerPageHero>
 
-      <section className="border-t border-neutral-200 bg-white py-16 lg:py-24">
+      <section className="border-t border-neutral-200 bg-white section-y-sm">
         <div className="editorial-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-bold tracking-wider text-brand-600 uppercase">
+              <span className="eyebrow">
                 {selectedCategory === "all"
                   ? "All guides"
                   : CATEGORIES.find((c) => c.id === selectedCategory)?.name}
               </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-neutral-900">
+              <h2 className="section-title">
                 {filteredGuides.length} {filteredGuides.length === 1 ? "guide" : "guides"}
               </h2>
             </div>
@@ -91,7 +91,7 @@ function GuidesIndexPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredGuides.map((guide, index) => {
               const image = getGuideImage(guide.slug);
               const lead = index === 0 && filteredGuides.length > 2;
@@ -101,11 +101,11 @@ function GuidesIndexPage() {
                   to="/guides/$slug"
                   params={{ slug: guide.slug }}
                   {...spot}
-                  className={`group card-hover spotlight relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/50 p-6 hover:bg-white ${lead ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                  className={`group card-hover spotlight relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4 shadow-[var(--shadow-xs)] hover:border-brand-200 hover:bg-white sm:p-5 lg:p-6 ${lead ? "sm:col-span-2 lg:col-span-2" : ""}`}
                 >
                   {image && (
                     <div
-                      className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${lead ? "aspect-[2/1]" : "aspect-[16/10]"}`}
+                      className={`mb-5 overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 ${lead ? "aspect-[16/10] sm:aspect-[2/1]" : index === 1 && filteredGuides.length > 2 ? "aspect-[16/10] lg:aspect-auto lg:min-h-[13rem] lg:flex-1" : "aspect-[16/10]"}`}
                     >
                       <img
                         src={image.src}
@@ -122,12 +122,12 @@ function GuidesIndexPage() {
                       </span>
                       <span className="text-neutral-500">{guide.readTime}</span>
                     </div>
-                    <h2 className="mt-3 font-serif text-xl font-bold text-neutral-900 group-hover:text-brand-600">
+                    <h3 className="mt-3 font-serif text-xl font-bold text-neutral-900 transition-colors group-hover:text-brand-700">
                       {guide.shortTitle}
-                    </h2>
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-neutral-600">{guide.summary}</p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                  <div className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-bold text-brand-600">
                     Read guide
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
