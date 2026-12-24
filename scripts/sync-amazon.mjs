@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // Syncs catalog data from the Amazon Creators API into a generated snapshot the site reads at build time.
 //
-// Credentials come from .env.local (gitignored), never from source:
+// Credentials come from the environment (Vercel project env vars on deploy) or from
+// .env.local (gitignored) locally, never from source:
 //   CREATORS_API_CLIENT_ID, CREATORS_API_CLIENT_SECRET
-// Run:  node scripts/sync-amazon.mjs
+// Run:  node scripts/sync-amazon.mjs          (fails loudly on any error)
+//       node scripts/sync-amazon.mjs --soft   (build step: on any error, warns and keeps the
+//                                              committed snapshot so a deploy never breaks)
 // Output: src/lib/editorial/amazon-snapshot.generated.ts
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -103,7 +106,12 @@ async function getItems(token, ids) {
 }
 
 async function main() {
-  const env = loadEnv(join(ROOT, ".env.local"));
+  const fileEnv = loadEnv(join(ROOT, ".env.local"));
+  const env = {
+    CREATORS_API_CLIENT_ID: process.env.CREATORS_API_CLIENT_ID || fileEnv.CREATORS_API_CLIENT_ID,
+    CREATORS_API_CLIENT_SECRET:
+      process.env.CREATORS_API_CLIENT_SECRET || fileEnv.CREATORS_API_CLIENT_SECRET,
+  };
   if (!env.CREATORS_API_CLIENT_ID || !env.CREATORS_API_CLIENT_SECRET) {
     throw new Error("Missing CREATORS_API_CLIENT_ID / CREATORS_API_CLIENT_SECRET in .env.local");
   }
@@ -131,6 +139,12 @@ async function main() {
   }
 
   const missing = asins.filter((a) => !snapshot[a]);
+  // A partial response would blank out products on the site; keep the last good snapshot instead.
+  if (Object.keys(snapshot).length < asins.length * 0.8) {
+    throw new Error(
+      `API returned only ${Object.keys(snapshot).length}/${asins.length} ASINs; snapshot not replaced`,
+    );
+  }
   const syncedAt = new Date().toISOString().slice(0, 10);
   const body = Object.keys(snapshot)
     .sort()
@@ -148,7 +162,13 @@ async function main() {
   if (missing.length) console.warn(`[sync] not returned by API: ${missing.join(", ")}`);
 }
 
+const SOFT = process.argv.includes("--soft");
+
 main().catch((err) => {
+  if (SOFT) {
+    console.warn(`[sync] skipped, keeping the committed snapshot: ${err.message}`);
+    return;
+  }
   console.error(`[sync] ${err.message}`);
   process.exit(1);
 });
