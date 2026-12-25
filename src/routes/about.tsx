@@ -85,9 +85,9 @@ function AboutPage() {
             </h2>
             <p className="mt-3">
               We do not accept sponsored posts, paid brand placements, or free-product review
-              exchanges. When you click an outbound shopping button, it opens an Amazon search
-              filtered to the product pattern described in the guide, using our Amazon Associates
-              tag (
+              exchanges. When you click an outbound shopping button, it opens the
+              product&apos;s Amazon page, or an Amazon search where no single product fits, using our
+              Amazon Associates tag (
               <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm whitespace-nowrap text-neutral-800">
                 {SITE_CONFIG.associatesTag}
               </code>

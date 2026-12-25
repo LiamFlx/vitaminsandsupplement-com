@@ -271,14 +271,7 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
           </div>
 
           <h3 className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-snug font-semibold text-neutral-900">
-            <a
-              href={hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p)}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              className="hover:underline"
-            >
-              {p.title}
-            </a>
+            {p.title}
           </h3>
           <p className="mt-0.5 min-h-[1rem] text-xs text-neutral-500">{p.size || "\u00a0"}</p>
 
@@ -301,9 +294,9 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
           <div className="mt-auto flex flex-col gap-3 pt-4">
             {hasListing ? (
               <span
-                className={`text-lg font-bold num ${price !== null ? "text-neutral-900" : "text-neutral-500"}`}
+                className={`font-bold num ${price !== null ? "text-lg text-neutral-900" : "text-xs text-neutral-500"}`}
               >
-                {price !== null ? `$${price.toFixed(2)}` : "Unavailable"}
+                {price !== null ? `$${price.toFixed(2)}` : "No current price"}
               </span>
             ) : (
               <span className="text-xs font-semibold text-neutral-600">Check price on Amazon</span>
@@ -312,10 +305,10 @@ function BestSellerCard({ product: p }: { product: BestSeller }) {
               href={hasListing && p.asin ? buildAmazonDpUrl(p.asin) : bestSellerSearchUrl(p)}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              aria-label={`View ${p.title} on Amazon (opens in a new tab)`}
+              aria-label={`${price !== null ? "View" : "Check availability of"} ${p.title} on Amazon (opens in a new tab)`}
               className="relative z-10 btn-kinetic inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
             >
-              <span>View on Amazon</span>
+              <span>{price !== null ? "View on Amazon" : "Check availability"}</span>
               <ExternalLink className="size-3" aria-hidden="true" />
             </a>
           </div>

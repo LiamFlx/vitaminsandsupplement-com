@@ -59,9 +59,9 @@ function AffiliateDisclosurePage() {
             How our shopping links work
           </h2>
           <p>
-            Unlike traditional review sites that rank specific brands for commission, shopping
-            buttons on {SITE_CONFIG.name} link to Amazon search queries built around chemical
-            forms, dosing patterns, and third-party testing criteria (using the Associates tag{" "}
+            Shopping buttons on {SITE_CONFIG.name} open a specific product page on Amazon, chosen
+            to match the topic you are reading. A few open an Amazon search instead, where no
+            single product fits. Both use our Associates tag (
             <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm text-neutral-800">
               {SITE_CONFIG.associatesTag}
             </code>

@@ -24,16 +24,16 @@ interface PageHeroProps {
   stats: HeroStat[];
   primaryHref: string;
   primaryLabel: string;
-  /** Title of the live-price panel. */
+  /** Title of the price panel. */
   cardTitle: string;
   cardSubtitle: string;
-  /** Most-bought products shown under the live-price line. */
+  /** Most-bought products shown under the price line. */
   topPicks?: TopPick[];
 }
 
 /**
  * Best-seller landing hero: full-screen botanical cover, copy and CTAs on the left,
- * a live-price panel with the top picks on the right (stacked under the copy on phones).
+ * a price panel with the top picks on the right (stacked under the copy on phones).
  */
 export function PageHero({
   eyebrow,
@@ -64,10 +64,6 @@ export function PageHero({
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="relative flex size-2 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-brand-600" />
-                </span>
                 <span className="truncate text-sm font-bold">{cardTitle}</span>
               </div>
               <div className="mt-0.5 text-xs text-neutral-600">{cardSubtitle}</div>

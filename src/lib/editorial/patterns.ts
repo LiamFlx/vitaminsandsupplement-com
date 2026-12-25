@@ -5,7 +5,6 @@ export interface CategoryInfo {
   name: string;
   description: string;
   focusLabel: string;
-  defaultSearchQuery: string;
 }
 
 export const CATEGORIES: CategoryInfo[] = [
@@ -15,7 +14,6 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Elemental yield, chelated vs. salt forms, and digestive tolerance for magnesium and core minerals.",
     focusLabel: "Check parenthetical form & elemental mg",
-    defaultSearchQuery: "magnesium glycinate unbuffered third party tested",
   },
   {
     id: "fat-soluble-vitamins",
@@ -23,7 +21,6 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Vitamin D3 conversions (mcg to IU), carrier oils, and when pairing with Vitamin K2 (MK-7) makes sense.",
     focusLabel: "Verify mcg/IU & oil carrier",
-    defaultSearchQuery: "vitamin D3 2000 IU softgels USP verified",
   },
   {
     id: "omega-fatty-acids",
@@ -31,7 +28,6 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Reading past 'Total Fish Oil' to compare real EPA + DHA, triglyceride vs. ethyl ester forms, and freshness.",
     focusLabel: "Add EPA + DHA, check IFOS",
-    defaultSearchQuery: "omega 3 fish oil triglyceride IFOS certified",
   },
   {
     id: "daily-foundations",
@@ -39,7 +35,6 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Thoughtful multivitamin patterns for women over 40—balancing iron status, B12, and realistic dosing.",
     focusLabel: "Skip megadoses & proprietary blends",
-    defaultSearchQuery: "womens multivitamin 40 plus third party tested",
   },
   {
     id: "label-literacy",
@@ -47,7 +42,6 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       "Step-by-step Supplement Facts reading, proprietary blend traps, and what USP/NSF seals actually verify.",
     focusLabel: "Read panels before buying",
-    defaultSearchQuery: "USP verified supplements",
   },
 ];
 
@@ -239,7 +233,6 @@ export interface DecisionOutcome {
   formToLookFor: string;
   doseNote: string;
   guideSlug: string;
-  searchQuery: string;
 }
 
 export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
@@ -252,7 +245,6 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     formToLookFor: "Magnesium (as magnesium bisglycinate), unbuffered",
     doseNote: "Start around 100–200 mg elemental magnesium 1–2 hours before bed. Check with a clinician first if you have kidney disease or take medication.",
     guideSlug: "glycinate-vs-citrate-vs-threonate",
-    searchQuery: "magnesium glycinate unbuffered third party tested",
   },
   "sleep-budget": {
     id: "sleep-budget",
@@ -263,7 +255,6 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     formToLookFor: "Magnesium (as magnesium citrate)",
     doseNote: "150–250 mg elemental magnesium with dinner or in the evening.",
     guideSlug: "magnesium-forms",
-    searchQuery: "magnesium citrate third party tested",
   },
   "energy-d3": {
     id: "energy-d3",
@@ -274,7 +265,6 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     formToLookFor: "Cholecalciferol (D3) in olive or MCT oil",
     doseNote: "25–50 mcg (1,000–2,000 IU) daily with a meal; confirm via lab work.",
     guideSlug: "vitamin-d3",
-    searchQuery: "vitamin D3 2000 IU softgels USP verified olive oil",
   },
   "cardio-omega": {
     id: "cardio-omega",
@@ -285,7 +275,6 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     formToLookFor: "rTG Fish Oil or Algal Oil with >= 600 mg EPA + DHA",
     doseNote: "Take with your largest meal to support absorption and minimize reflux.",
     guideSlug: "omega-3-labels",
-    searchQuery: "omega 3 fish oil triglyceride IFOS certified EPA DHA",
   },
   "women40-multi": {
     id: "women40-multi",
@@ -296,6 +285,5 @@ export const DECISION_OUTCOMES: Record<string, DecisionOutcome> = {
     formToLookFor: "USP/NSF tested multi with clear iron & B12 forms",
     doseNote: "Take with breakfast; keep magnesium and omega-3s in separate bottles if needed.",
     guideSlug: "multivitamins-women-over-40",
-    searchQuery: "womens multivitamin 40 plus third party tested USP NSF",
   },
 };

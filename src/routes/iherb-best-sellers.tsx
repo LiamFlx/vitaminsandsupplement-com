@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { PageHero } from "@/components/editorial/page-hero";
 import { BestSellerExplorer } from "@/components/editorial/best-seller-explorer";
 import { IHERB_BEST_SELLERS } from "@/lib/editorial/best-sellers";
+import { PRICES_AS_OF } from "@/lib/editorial/guide-products";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
 import {
   breadcrumbLd,
@@ -61,7 +62,7 @@ function IHerbBestSellersPage() {
             iHerb-style best sellers, <em>read the label first.</em>
           </>
         }
-        lead="The most-bought supplements from brands popular on iHerb, such as NOW, Carlson and Doctor’s Best, with live prices and monthly purchase volume. Check the form, elemental dose and Supplement Facts on each bottle before ordering."
+        lead="The most-bought supplements from brands popular on iHerb, such as NOW, Carlson and Doctor’s Best, with dated Amazon prices and monthly purchase volume. Check the form, elemental dose and Supplement Facts on each bottle before ordering."
         stats={[
           { value: String(IHERB_BEST_SELLERS.length), label: "Products" },
           { value: "40K+", label: "Top monthly buyers" },
@@ -69,8 +70,8 @@ function IHerbBestSellersPage() {
         ]}
         primaryHref="#products"
         primaryLabel="Browse the best sellers"
-        cardTitle="Live Amazon prices · USD"
-        cardSubtitle="Prices from Amazon.com · Read the label first"
+        cardTitle="Amazon prices · USD"
+        cardSubtitle={`As of ${PRICES_AS_OF} · Confirm the current price on Amazon`}
         topPicks={topPicks}
       />
 

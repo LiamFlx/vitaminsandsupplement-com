@@ -69,7 +69,7 @@ function PrivacyPage() {
             Outbound links & Amazon Associates
           </h2>
           <p>
-            When you click a paid Amazon search link, you leave {SITE_CONFIG.name} and enter
+            When you click a paid Amazon link, you leave {SITE_CONFIG.name} and enter
             Amazon.com, which sets its own cookies and operates under Amazon&apos;s Privacy Notice.
           </p>
 

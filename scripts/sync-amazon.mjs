@@ -39,6 +39,7 @@ function collectAsins() {
     "src/components/editorial/featured-recommendations.tsx",
     "src/routes/index.tsx",
     "src/lib/editorial/best-sellers.ts",
+    "src/lib/editorial/guide-products.ts",
   ];
   const found = new Set();
   for (const rel of sources) {

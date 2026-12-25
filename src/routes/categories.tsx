@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
-import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
+import { AmazonProductLinks } from "@/components/editorial/amazon-product-links";
+import { CATEGORY_PRODUCTS } from "@/lib/editorial/guide-products";
 import { CATEGORIES } from "@/lib/editorial/patterns";
 import { getGuidesByCategory } from "@/lib/editorial/guides";
 import {
@@ -67,10 +68,9 @@ function CategoriesPage() {
                       {category.description}
                     </p>
                     <div className="mt-5">
-                      <AmazonPatternButton
-                        searchQuery={category.defaultSearchQuery}
-                        label={`Search ${category.name} on Amazon`}
-                        variant="secondary"
+                      <AmazonProductLinks
+                        asins={CATEGORY_PRODUCTS[category.id]}
+                        heading={`${category.name}: labels to compare`}
                       />
                     </div>
                   </div>

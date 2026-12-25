@@ -2,6 +2,7 @@ import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { cardLinkHandler } from "@/components/editorial/card-link";
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
+import { PRICES_AS_OF } from "@/lib/editorial/guide-products";
 import { RevealImage } from "./reveal-image";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
 import { buildAmazonDpUrl, buildAmazonSearchUrl } from "@/lib/site-config";
@@ -323,14 +324,7 @@ export function FeaturedRecommendations() {
                     {item.brand}
                   </div>
                   <h3 className="mt-1 line-clamp-2 text-[15px] sm:min-h-[2lh] leading-snug font-semibold text-neutral-900">
-                    <a
-                      href={amazonHref}
-                      target="_blank"
-                      rel="sponsored noopener noreferrer"
-                      className="hover:underline"
-                    >
-                      {item.title.replace(/ — /g, "\u00a0— ")}
-                    </a>
+                    {item.title.replace(/ — /g, "\u00a0— ")}
                   </h3>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-4 text-neutral-500 sm:min-h-[2lh]">{item.meta}</p>
 
@@ -339,7 +333,7 @@ export function FeaturedRecommendations() {
                       <span className="text-base font-bold text-neutral-900 num">{priceText}</span>
                     ) : (
                       <span className="text-xs font-semibold text-neutral-500">
-                        Currently unavailable
+                        No current price
                       </span>
                     )}
                   </div>
@@ -358,9 +352,10 @@ export function FeaturedRecommendations() {
                       href={amazonHref}
                       target="_blank"
                       rel="sponsored noopener noreferrer"
+                      aria-label={`${priceText ? "View" : "Check availability of"} ${item.title} on Amazon (opens in a new tab)`}
                       className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 active:bg-brand-800"
                     >
-                      <span>View on Amazon</span>
+                      <span>{priceText ? "View on Amazon" : "Check availability"}</span>
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -374,7 +369,7 @@ export function FeaturedRecommendations() {
           <strong className="text-brand-800">Transparency note:</strong> &ldquo;Overall Pick&rdquo;
           and quality badges reflect label transparency, third-party certification (such as USP or
           NSF), and consistent buyer feedback—not paid brand placements. Links open the product on
-          Amazon; some are affiliate links. Educational information only, not medical advice.
+          Amazon; some are affiliate links. Prices as of {PRICES_AS_OF}; they can change. Educational information only, not medical advice.
         </div>
       </div>
     </section>

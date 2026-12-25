@@ -707,11 +707,11 @@ export const GUIDES: Guide[] = [
       "Prefer USP, NSF, or ConsumerLab-reviewed brands over proprietary herbal blends.",
     ],
     internalBuy: {
-      title: "Compare women's multivitamins in our catalog",
+      title: "Compare women's multivitamins in our picks",
       description:
-        "Our product catalog lists multivitamin options with their Amazon links. Compare the iron line, B12 form, and testing seal before you buy.",
+        "Our featured recommendations include multivitamins with their Amazon links. Compare the iron line, B12 form, and testing seal before you buy.",
       buttonLabel: "Browse multivitamin products",
-      hash: "catalog",
+      hash: "recommendations",
     },
     amazonPattern: {
       title: "Balanced women's 40+ multivitamin pattern",
@@ -1489,13 +1489,6 @@ export const GUIDES: Guide[] = [
       "Compare the cost per gram of creatine, not the price per container.",
       "Be cautious of proprietary blends that promise faster results without listing amounts.",
     ],
-    internalBuy: {
-      title: "Compare creatine products in our catalog",
-      description:
-        "Our product catalog lists sports and daily supplements with their Amazon links. Compare the grams of creatine per serving before you compare prices.",
-      buttonLabel: "Browse the product catalog",
-      hash: "catalog",
-    },
     amazonPattern: {
       title: "Creatine monohydrate on Amazon",
       description:
@@ -1609,11 +1602,11 @@ export const GUIDES: Guide[] = [
       "Add up overlapping nutrients from your other supplements.",
     ],
     internalBuy: {
-      title: "Compare multivitamins in our catalog",
+      title: "Compare multivitamins in our picks",
       description:
-        "Our product catalog lists multivitamin options with their Amazon links. Use the checklist above to compare iron, format, and testing before you buy.",
+        "Our featured recommendations include multivitamins with their Amazon links. Use the checklist above to compare iron, format, and testing before you buy.",
       buttonLabel: "Browse multivitamin products",
-      hash: "catalog",
+      hash: "recommendations",
     },
     amazonPattern: {
       title: "Third-party tested multivitamins on Amazon",
@@ -1985,11 +1978,11 @@ export const GUIDES: Guide[] = [
       "Look for an independent testing seal such as USP or NSF.",
     ],
     internalBuy: {
-      title: "Compare multivitamins in our catalog",
+      title: "Compare multivitamins in our picks",
       description:
-        "Our product catalog lists multivitamin options with their Amazon links. Compare each vitamin's amount per serving against the Daily Value before you buy.",
+        "Our featured recommendations include multivitamins with their Amazon links. Compare each vitamin's amount per serving against the Daily Value before you buy.",
       buttonLabel: "Browse multivitamin products",
-      hash: "catalog",
+      hash: "recommendations",
     },
     amazonPattern: {
       title: "Multivitamins covering the 13 essential vitamins on Amazon",
@@ -2242,7 +2235,7 @@ export const GUIDES: Guide[] = [
       "Use the same serving size when comparing two foods.",
     ],
     internalBuy: {
-      title: "Compare packaged foods in our catalog",
+      title: "Practice label reading in our supplement catalog",
       description:
         "Our catalog focuses on supplements, but the Nutrition Facts routine applies to any product you compare. Start with the serving size before you buy.",
       buttonLabel: "Browse the product catalog",
@@ -2998,7 +2991,7 @@ export const GUIDES: Guide[] = [
       "Use the 5/20 rule to compare two products.",
     ],
     internalBuy: {
-      title: "Compare packaged foods in our catalog",
+      title: "Practice label reading in our supplement catalog",
       description:
         "Our catalog focuses on supplements, but the same label routine applies to any product you compare. Start with the serving size and the added sugars line before you buy.",
       buttonLabel: "Browse the product catalog",

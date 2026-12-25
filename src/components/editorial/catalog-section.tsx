@@ -1,3 +1,4 @@
+import { PRICES_AS_OF } from "@/lib/editorial/guide-products";
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { cardLinkHandler } from "@/components/editorial/card-link";
 import { useState } from "react";
@@ -248,14 +249,7 @@ export function CatalogSection() {
                         </div>
 
                         <h3 className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-neutral-900">
-                          <a
-                            href={buildAmazonDpUrl(p.id)}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                            className="hover:underline"
-                          >
-                            {p.title}
-                          </a>
+                          {p.title}
                         </h3>
 
                         <div className="mt-2 flex items-center gap-1.5 text-xs">
@@ -269,17 +263,18 @@ export function CatalogSection() {
 
                         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
                           <span
-                            className={`text-lg font-bold num ${p.available ? "text-neutral-900" : "text-neutral-500"}`}
+                            className={`font-bold num ${p.available ? "text-lg text-neutral-900" : "text-xs text-neutral-500"}`}
                           >
-                            {p.price !== null ? `$${p.price.toFixed(2)}` : "Unavailable"}
+                            {p.price !== null ? `$${p.price.toFixed(2)}` : "No current price"}
                           </span>
                           <a
                             href={buildAmazonDpUrl(p.id)}
                             target="_blank"
                             rel="sponsored noopener noreferrer"
+                            aria-label={`${p.available ? "View" : "Check availability of"} ${p.title} on Amazon (opens in a new tab)`}
                             className="relative z-10 btn-kinetic inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white hover:bg-brand-700"
                           >
-                            <span>View on Amazon</span>
+                            <span>{p.available ? "View on Amazon" : "Check availability"}</span>
                             <ExternalLink className="size-3" aria-hidden="true" />
                           </a>
                         </div>
@@ -291,6 +286,10 @@ export function CatalogSection() {
             </AnimatePresence>
           </div>
         )}
+
+        <p className="mt-5 text-xs text-neutral-500">
+          Prices as of {PRICES_AS_OF}; they can change. Confirm the current price on Amazon.
+        </p>
 
         {/* Quick View Modal */}
         <AnimatePresence>
@@ -362,7 +361,7 @@ export function CatalogSection() {
                     >
                       {quickViewProduct.price !== null
                         ? `$${quickViewProduct.price.toFixed(2)}`
-                        : "Currently unavailable"}
+                        : "No current price"}
                     </p>
 
                     <p className="mt-2 text-xs leading-relaxed text-neutral-500">
@@ -398,7 +397,9 @@ export function CatalogSection() {
                       rel="sponsored noopener noreferrer"
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-brand-700"
                     >
-                      <span>View on Amazon</span>
+                      <span>
+                        {quickViewProduct.available ? "View on Amazon" : "Check availability on Amazon"}
+                      </span>
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                   </div>

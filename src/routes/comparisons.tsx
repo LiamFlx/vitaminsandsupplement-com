@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
-import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
+import { AmazonProductLinks } from "@/components/editorial/amazon-product-links";
+import { MAGNESIUM_COMPARISON_PRODUCTS } from "@/lib/editorial/guide-products";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 import {
   breadcrumbLd,
@@ -112,13 +113,11 @@ function ComparisonsPage() {
               </tbody>
             </table>
           </div>
-          <div className="mt-4">
-            <AmazonPatternButton
-              searchQuery="magnesium glycinate unbuffered third party tested"
-              label="Search unbuffered Magnesium Glycinate on Amazon"
-              variant="secondary"
-            />
-          </div>
+          <AmazonProductLinks
+            asins={MAGNESIUM_COMPARISON_PRODUCTS}
+            heading="One glycinate, one citrate and one L-threonate label to compare"
+            className="mt-5 max-w-2xl"
+          />
         </section>
 
         {/* 2. Vitamin D3 vs D3 + K2 */}

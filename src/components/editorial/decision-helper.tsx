@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { DECISION_OUTCOMES } from "@/lib/editorial/patterns";
-import { AmazonPatternButton } from "./amazon-pattern-button";
+import { OUTCOME_PRODUCTS } from "@/lib/editorial/guide-products";
+import { AmazonProductLinks } from "./amazon-product-links";
 
 type GoalOption = "sleep" | "d3" | "omega" | "women40";
 type PriorityOption = "gentle" | "budget";
@@ -136,9 +137,9 @@ export function DecisionHelper() {
           </div>
 
           <div className="mt-6 flex flex-col gap-3">
-            <AmazonPatternButton
-              searchQuery={outcome.searchQuery}
-              label="Search this pattern on Amazon"
+            <AmazonProductLinks
+              asins={OUTCOME_PRODUCTS[outcome.id] ?? []}
+              heading="A label to check against this pattern"
             />
             <Link
               to="/guides/$slug"

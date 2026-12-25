@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { PageHero } from "@/components/editorial/page-hero";
 import { BestSellerExplorer } from "@/components/editorial/best-seller-explorer";
 import { SOLGAR_BEST_SELLERS } from "@/lib/editorial/best-sellers";
+import { PRICES_AS_OF } from "@/lib/editorial/guide-products";
 import { AMAZON_SNAPSHOT } from "@/lib/editorial/amazon-snapshot.generated";
 import {
   breadcrumbLd,
@@ -70,8 +71,8 @@ function SolgarBestSellersPage() {
         ]}
         primaryHref="#products"
         primaryLabel="Browse Solgar best sellers"
-        cardTitle="Live Amazon prices · USD"
-        cardSubtitle="Prices from Amazon.com · Read the label first"
+        cardTitle="Amazon prices · USD"
+        cardSubtitle={`As of ${PRICES_AS_OF} · Confirm the current price on Amazon`}
         topPicks={topPicks}
       />
 

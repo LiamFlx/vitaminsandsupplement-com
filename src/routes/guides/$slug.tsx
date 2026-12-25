@@ -11,7 +11,7 @@ import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-button";
-import { GUIDES, getGuideBySlug, type CategoryId, type Guide } from "@/lib/editorial/guides";
+import { GUIDES, getGuideBySlug, type Guide } from "@/lib/editorial/guides";
 import { collectGuideFaqs, getWrittenFaqs } from "@/lib/editorial/guide-faqs";
 import { planGuideLinks, type InlineLink } from "@/lib/editorial/guide-links";
 
@@ -47,30 +47,7 @@ import {
   webPageLd,
   websiteLd,
 } from "@/lib/seo";
-import {
-  CATALOG_PRODUCTS,
-  type CatalogCategory,
-  type CatalogProduct,
-} from "@/lib/editorial/catalog";
-
-/** Catalog category shown for each guide category. */
-const CATALOG_FOR_GUIDE: Record<CategoryId, CatalogCategory> = {
-  minerals: "Magnesium",
-  "omega-fatty-acids": "Omega-3 & Fish Oil",
-  "fat-soluble-vitamins": "Vitamins",
-  "daily-foundations": "Vitamins",
-  "label-literacy": "Vitamins",
-};
-
-/** Up to three in-stock products: the ones tied to this guide first, then the same catalog category. */
-function pickProducts(slug: string, category: CategoryId): CatalogProduct[] {
-  const live = CATALOG_PRODUCTS.filter((p) => p.available && p.title);
-  const tied = live.filter((p) => p.guideSlug === slug);
-  const sameCategory = live.filter(
-    (p) => p.category === CATALOG_FOR_GUIDE[category] && !tied.includes(p),
-  );
-  return [...tied, ...sameCategory].slice(0, 3);
-}
+import { GUIDE_PRODUCTS, PRICES_AS_OF, getLinkedProducts } from "@/lib/editorial/guide-products";
 
 const EXPLORE_LINKS = [
   {
@@ -205,7 +182,7 @@ function GuideDetailPage() {
   ].slice(0, 3);
   const writtenFaqs = getWrittenFaqs(guide.slug);
   const inlineLinks = planGuideLinks(guide, KNOWN_SLUGS);
-  const products = pickProducts(guide.slug, guide.category);
+  const products = getLinkedProducts(GUIDE_PRODUCTS[guide.slug] ?? []);
   const background = getGuideImage(guide.slug);
   // The hero is dark over a photo and light without one, so the meta row follows it.
   const meta = background
@@ -526,12 +503,12 @@ function GuideDetailPage() {
                       key={p.id}
                       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                     >
-                      <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-brand-50/70 to-neutral-50 p-6">
+                      <div className="relative aspect-[4/3] bg-gradient-to-br from-brand-50/70 to-neutral-50">
                         <img
                           src={p.image}
                           alt={p.title}
                           loading="lazy"
-                          className="size-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                          className="absolute inset-0 size-full object-contain p-6 mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-5">
@@ -560,14 +537,14 @@ function GuideDetailPage() {
                   ))}
                 </ul>
                 <p className="mt-4 text-xs text-neutral-500">
-                  As an Amazon Associate we earn from qualifying purchases. Check the label on each
-                  product before you buy.
+                  Prices as of {PRICES_AS_OF}; they can change. As an Amazon Associate we earn from
+                  qualifying purchases. Check the label on each product before you buy.
                 </p>
               </section>
             )}
 
-            {/* Next steps: on-site catalog and Amazon search, side by side on larger screens */}
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {/* Next steps: on-site catalog, plus an Amazon search only when no product card fits */}
+            <div className="mt-10 grid gap-5 md:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))]">
               {guide.internalBuy && (
                 <section className="flex flex-col rounded-3xl border border-neutral-200 bg-white p-6 sm:p-7">
                   <span className="text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
@@ -592,24 +569,26 @@ function GuideDetailPage() {
                 </section>
               )}
 
-              <section className="flex flex-col rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-7">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
-                  <ShoppingBag className="size-3.5" aria-hidden="true" />
-                  Shopping search
-                </span>
-                <h2 className="mt-2 font-serif text-xl font-bold text-neutral-900">
-                  {guide.amazonPattern.title}
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">
-                  {guide.amazonPattern.description}
-                </p>
-                <div className="mt-auto pt-6">
-                  <AmazonPatternButton
-                    searchQuery={guide.amazonPattern.searchQuery}
-                    label={guide.amazonPattern.buttonLabel}
-                  />
-                </div>
-              </section>
+              {products.length === 0 && (
+                <section className="flex flex-col rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-7">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-brand-800 uppercase">
+                    <ShoppingBag className="size-3.5" aria-hidden="true" />
+                    Shopping search
+                  </span>
+                  <h2 className="mt-2 font-serif text-xl font-bold text-neutral-900">
+                    {guide.amazonPattern.title}
+                  </h2>
+                  <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">
+                    {guide.amazonPattern.description}
+                  </p>
+                  <div className="mt-auto pt-6">
+                    <AmazonPatternButton
+                      searchQuery={guide.amazonPattern.searchQuery}
+                      label={guide.amazonPattern.buttonLabel}
+                    />
+                  </div>
+                </section>
+              )}
             </div>
             {/* Keep exploring: internal links to the rest of the site */}
             <section className="mt-16 border-t border-line pt-12">
