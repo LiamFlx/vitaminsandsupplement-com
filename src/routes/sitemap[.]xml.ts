@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GUIDES } from "@/lib/editorial/guides";
+import { GUIDE_REVIEWED_ON } from "@/lib/editorial/guide-sources";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 
@@ -12,6 +13,7 @@ const STATIC_PAGES: Array<{ path: string; priority: string }> = [
   { path: "/guides", priority: "0.9" },
   { path: "/categories", priority: "0.8" },
   { path: "/comparisons", priority: "0.8" },
+  { path: "/tools", priority: "0.8" },
   { path: "/methodology", priority: "0.8" },
   { path: "/iherb-best-sellers", priority: "0.7" },
   { path: "/solgar-best-sellers", priority: "0.7" },
@@ -33,22 +35,23 @@ function escapeXml(value: string): string {
 }
 
 function buildSitemapXml(): string {
-  const entries: Array<{ loc: string; priority: string; image?: { src: string; alt: string } }> = [
-    ...STATIC_PAGES.map(({ path, priority }) => ({ loc: `${ORIGIN}${path}`, priority })),
+  const entries: Array<{ loc: string; priority: string; lastmod: string; image?: { src: string; alt: string } }> = [
+    ...STATIC_PAGES.map(({ path, priority }) => ({ loc: `${ORIGIN}${path}`, priority, lastmod: LASTMOD })),
     ...GUIDES.map((guide) => ({
       loc: `${ORIGIN}/guides/${guide.slug}`,
       priority: guide.featured ? "0.8" : "0.7",
+      lastmod: GUIDE_REVIEWED_ON[guide.slug] ?? LASTMOD,
       image: getGuideImage(guide.slug),
     })),
   ];
 
   const urls = entries
-    .map(({ loc, priority, image }) => {
+    .map(({ loc, priority, lastmod, image }) => {
       // Image sitemap entry: lets Google Images index each guide's hero photo.
       const imageXml = image
         ? `\n    <image:image>\n      <image:loc>${escapeXml(`${ORIGIN}${image.src}`)}</image:loc>\n    </image:image>`
         : "";
-      return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <priority>${priority}</priority>${imageXml}\n  </url>`;
+      return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>${imageXml}\n  </url>`;
     })
     .join("\n");
 

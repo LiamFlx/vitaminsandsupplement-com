@@ -42,6 +42,7 @@ export function CatalogSection() {
   const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
   const [quickOrigin, setQuickOrigin] = useState<{ x: number; y: number } | null>(null);
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [testedOnly, setTestedOnly] = useState(false);
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = CATALOG_PRODUCTS.filter((p) => {
@@ -53,7 +54,10 @@ export function CatalogSection() {
     const matchCategory = selectedCategory === "All" || p.category === selectedCategory;
     const matchBrand = selectedBrand === "All" || p.brand === selectedBrand;
     const matchStock = !inStockOnly || p.available;
-    return matchSearch && matchCategory && matchBrand && matchStock;
+    const matchTested =
+      !testedOnly ||
+      Boolean(p.thirdPartySeal && p.thirdPartySeal !== "Check bottle");
+    return matchSearch && matchCategory && matchBrand && matchStock && matchTested;
   });
 
   const sorted = [...filtered].sort((a, b) => {
@@ -142,8 +146,9 @@ export function CatalogSection() {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
-            <div className="col-span-2 sm:col-span-1">
+            <div className="col-span-2 flex flex-wrap gap-3 sm:col-span-1">
               <SquashSwitch checked={inStockOnly} onChange={setInStockOnly} label="In stock only" />
+              <SquashSwitch checked={testedOnly} onChange={setTestedOnly} label="Named seal / GMP" />
             </div>
             <select
               value={selectedBrand}
@@ -252,7 +257,27 @@ export function CatalogSection() {
                           {p.title}
                         </h3>
 
-                        <div className="mt-2 flex items-center gap-1.5 text-xs">
+                        {(p.chemicalForm || p.activeDose || p.thirdPartySeal) && (
+                          <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
+                            {p.chemicalForm && (
+                              <span className="rounded-md bg-brand-50 px-2 py-0.5 font-medium text-brand-800">
+                                {p.chemicalForm}
+                              </span>
+                            )}
+                            {p.activeDose && (
+                              <span className="rounded-md bg-neutral-100 px-2 py-0.5 font-medium text-neutral-700">
+                                {p.activeDose}
+                              </span>
+                            )}
+                            {p.thirdPartySeal && p.thirdPartySeal !== "Check bottle" && (
+                              <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                                {p.thirdPartySeal}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="mt-2.5 flex items-center gap-1.5 text-xs">
                           <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
                             ★ {p.rating.toFixed(1)}
                           </span>

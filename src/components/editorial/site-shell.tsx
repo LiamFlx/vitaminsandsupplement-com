@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { SPRING_SOFT, useSpringTransition } from "@/components/motion/presets";
-import { DesktopSearch } from "@/components/motion/expand-search";
 import { FocusRing } from "@/components/motion/focus-ring";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Menu, Search, Bookmark, X } from "lucide-react";
 import { CartDrawer } from "@/components/editorial/cart-drawer";
+import { GlobalSearchModal, GlobalSearchTrigger } from "@/components/editorial/global-search";
 import { RollingNumber } from "@/components/motion/rolling-number";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { GUIDES } from "@/lib/editorial/guides";
@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { to: "/guides", label: "Guides" },
   { to: "/categories", label: "Categories" },
   { to: "/comparisons", label: "Comparisons" },
+  { to: "/tools", label: "Tools" },
   { to: "/methodology", label: "Method" },
   { to: "/about", label: "About" },
 ] as const;
@@ -53,9 +54,19 @@ function FooterLink({
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { searchQuery, setSearchQuery, setSelectedCategory } = useCatalogStore();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { setSearchQuery, setSelectedCategory } = useCatalogStore();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Close the drawer on Escape and lock page scroll while it is open.
   useEffect(() => {
@@ -71,13 +82,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       document.body.style.overflow = previousOverflow;
     };
   }, [mobileMenuOpen]);
-
-  function handleSearchChange(value: string) {
-    setSearchQuery(value);
-    if (location.pathname !== "/" && value.trim().length > 0) {
-      void navigate({ to: "/" });
-    }
-  }
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-neutral-50 text-neutral-900">
@@ -131,7 +135,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             {/* Zone 3: utilities + primary CTA */}
             <div className="flex items-center justify-end gap-2 sm:gap-3">
-              <DesktopSearch value={searchQuery} onChange={handleSearchChange} />
+              <GlobalSearchTrigger open={searchOpen} onOpen={() => setSearchOpen(true)} />
 
               <Link
                 to="/guides"
@@ -157,25 +161,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
           {/* Mobile search */}
           <div className="pb-3 md:hidden">
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-500"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search supplements or brands..."
-                aria-label="Search supplements or brands"
-                className="w-full rounded-full border border-transparent bg-neutral-100 py-3 pr-4 pl-10 text-base md:text-sm transition outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
-              />
-            </div>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex w-full items-center gap-2.5 rounded-full border border-neutral-200/80 bg-neutral-100 px-4 py-2.5 text-left text-sm text-neutral-500 transition hover:border-brand-300 hover:bg-white"
+            >
+              <Search className="size-4 shrink-0 text-neutral-500" aria-hidden="true" />
+              <span>Search guides, forms, or brands…</span>
+            </button>
           </div>
         </div>
       </header>
 
       <FocusRing />
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer />
 
       {/* Mobile slide-over drawer. Rendered outside the header: the header's
@@ -392,7 +391,7 @@ function NavLinks() {
   );
 }
 
-/** Header cart: opens the cart drawer and shows the item count, rolling on change. */
+/** Header shortlist: opens the saved bottles drawer and shows the item count. */
 function CartButton() {
   const { cart, setCartOpen } = useCatalogStore();
   const count = cart.reduce((sum, entry) => sum + entry.qty, 0);
@@ -400,10 +399,10 @@ function CartButton() {
     <button
       type="button"
       onClick={() => setCartOpen(true)}
-      aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
+      aria-label={`Open label shortlist, ${count} ${count === 1 ? "item" : "items"}`}
       className="relative inline-flex size-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-100 active:bg-neutral-200"
     >
-      <ShoppingBag className="size-5" aria-hidden="true" />
+      <Bookmark className="size-5" aria-hidden="true" />
       {count > 0 && (
         <span className="absolute -top-1 -right-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
           <RollingNumber value={count} />

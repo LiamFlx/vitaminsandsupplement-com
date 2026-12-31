@@ -90,9 +90,12 @@ export const MAGNESIUM_COMPARISON_PRODUCTS = ["B000BD0RT0", "B0768GTHT5", "B0B33
 export const OUTCOME_PRODUCTS: Record<string, string[]> = {
   "sleep-gentle": ["B000BD0RT0"],
   "sleep-budget": ["B0768GTHT5"],
-  "energy-d3": ["B0019LVGPC"],
+  "energy-d3": ["B0019QT9LA"],
+  "energy-d3-budget": ["B004GJYTF8"],
   "cardio-omega": ["B001LF39RE"],
+  "cardio-omega-budget": ["B000SE5SY6"],
   "women40-multi": ["B00K5NEPHG"],
+  "women40-multi-budget": ["B09KCCVL9V"],
 };
 
 /** Resolves ASINs to synced listings, dropping any that Amazon has no current offer for. */

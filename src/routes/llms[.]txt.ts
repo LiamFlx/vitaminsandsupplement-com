@@ -32,6 +32,7 @@ Key facts the guides use:
 ${sections.join("\n")}
 ## Reference pages
 
+- [Supplement label math calculators](${SITE_URL}/tools): elemental mineral yield, IU-to-mcg converter, and fish oil EPA + DHA purity.
 - [Form and label comparisons](${SITE_URL}/comparisons): magnesium forms, vitamin D3 vs. D3 + K2, and omega-3 oil forms side by side.
 - [Review methodology](${SITE_URL}/methodology): the four checks every guide and product pick uses.
 - [All guides](${SITE_URL}/guides)

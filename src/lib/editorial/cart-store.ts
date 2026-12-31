@@ -18,12 +18,42 @@ interface CatalogState {
   toastMessage: string | null;
 }
 
+const STORAGE_KEY = "vns_shortlist_v1";
+
+function loadPersistedCart(): CartItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is CartItem =>
+        Boolean(item) &&
+        typeof item.id === "string" &&
+        typeof item.qty === "number" &&
+        item.qty > 0,
+    );
+  } catch {
+    return [];
+  }
+}
+
+function savePersistedCart(cart: CartItem[]) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch {
+    // Ignore storage quota or private browsing errors.
+  }
+}
+
 let state: CatalogState = {
   searchQuery: "",
   selectedCategory: "All",
   selectedBrand: "All",
   sortBy: "featured",
-  cart: [],
+  cart: loadPersistedCart(),
   cartOpen: false,
   toastMessage: null,
 };
@@ -37,6 +67,9 @@ function emit() {
 
 function setState(partial: Partial<CatalogState>) {
   state = { ...state, ...partial };
+  if ("cart" in partial && partial.cart) {
+    savePersistedCart(partial.cart);
+  }
   emit();
 }
 
@@ -67,7 +100,7 @@ export const catalogActions = {
       ? state.cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
       : [...state.cart, { id, qty: 1 }];
     setState({ cart: nextCart });
-    catalogActions.showToast("Added to cart");
+    catalogActions.showToast("Saved to label shortlist");
   },
   updateQty: (id: string, delta: number) => {
     const nextCart = state.cart

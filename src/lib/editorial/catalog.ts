@@ -9,7 +9,7 @@ export type CatalogCategory =
   | "Digestive & Probiotics"
   | "Specialty & Herbs";
 
-/** Store-owned fields (curation, badges, guide links, stored social proof). */
+/** Store-owned fields (curation, badges, guide links, label-audit metadata, stored social proof). */
 interface CatalogMeta {
   id: string; // ASIN
   category: Exclude<CatalogCategory, "All">;
@@ -18,6 +18,9 @@ interface CatalogMeta {
   bought: string;
   badge: string;
   guideSlug?: string;
+  chemicalForm?: string;
+  activeDose?: string;
+  thirdPartySeal?: string;
 }
 
 /** Full product as rendered. Title, brand, price, image and availability come from the Amazon sync. */
@@ -52,6 +55,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "300+ bought/mo",
     badge: "",
     guideSlug: "vitamin-d3-with-k2",
+    chemicalForm: "Cholecalciferol + MK-7",
+    activeDose: "1,000 IU D3 + 45 mcg K2",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B0768GTHT5",
@@ -61,6 +67,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "7K+ bought/mo",
     badge: "Popular",
     guideSlug: "glycinate-vs-citrate-vs-threonate",
+    chemicalForm: "Magnesium Citrate",
+    activeDose: "400 mg elemental / 3 caps",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B000BD0RT0",
@@ -70,6 +79,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "30K+ bought/mo",
     badge: "Top Rated",
     guideSlug: "magnesium-forms",
+    chemicalForm: "Glycinate Lysinate Chelate",
+    activeDose: "200 mg elemental / 2 tabs",
+    thirdPartySeal: "Check bottle",
   },
   {
     id: "B000SE5SY6",
@@ -79,6 +91,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "8K+ bought/mo",
     badge: "",
     guideSlug: "omega-3-labels",
+    chemicalForm: "Molecularly Distilled",
+    activeDose: "500 EPA / 250 DHA",
+    thirdPartySeal: "GOED / GMP",
   },
   {
     id: "B00L1GHMN0",
@@ -87,6 +102,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 15476,
     bought: "10K+ bought/mo",
     badge: "",
+    chemicalForm: "10-Strain Blend",
+    activeDose: "25 Billion CFU",
+    thirdPartySeal: "Strain-verified",
   },
   {
     id: "B000N7DP6G",
@@ -95,6 +113,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 14310,
     bought: "20K+ bought/mo",
     badge: "Value Pick",
+    chemicalForm: "Whole Psyllium Husks",
+    activeDose: "9 g / 2 tbsp",
+    thirdPartySeal: "Non-GMO",
   },
   {
     id: "B0019LVGPC",
@@ -104,6 +125,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "1K+ bought/mo",
     badge: "",
     guideSlug: "vitamin-d3",
+    chemicalForm: "Cholecalciferol (D3)",
+    activeDose: "50 mcg (2,000 IU)",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B001LF39RE",
@@ -113,6 +137,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "3K+ bought/mo",
     badge: "",
     guideSlug: "omega-3-labels",
+    chemicalForm: "Natural Triglyceride",
+    activeDose: "1,600 mg Omega-3 / tsp",
+    thirdPartySeal: "IFOS 5-Star",
   },
   {
     id: "B0028J6NRU",
@@ -121,6 +148,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 5123,
     bought: "3K+ bought/mo",
     badge: "",
+    chemicalForm: "Undenatured Type II (UC-II)",
+    activeDose: "40 mg standardized",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B0019LWV92",
@@ -129,6 +159,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 10805,
     bought: "9K+ bought/mo",
     badge: "",
+    chemicalForm: "Reduced Glutathione",
+    activeDose: "500 mg / cap",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B07LC4VQTH",
@@ -137,6 +170,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 7837,
     bought: "10K+ bought/mo",
     badge: "",
+    chemicalForm: "Ubiquinone + Coconut Oil",
+    activeDose: "100 mg / softgel",
+    thirdPartySeal: "IGEN / Vegan",
   },
   {
     id: "B0D3VPJTMJ",
@@ -146,6 +182,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "20K+ bought/mo",
     badge: "Best Seller",
     guideSlug: "magnesium-forms",
+    chemicalForm: "Magnesium Glycinate",
+    activeDose: "Check elemental line",
+    thirdPartySeal: "USP / Check",
   },
   {
     id: "B003BHZ71G",
@@ -154,6 +193,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 19857,
     bought: "7K+ bought/mo",
     badge: "Best Seller",
+    chemicalForm: "Sunflower Lecithin",
+    activeDose: "1,200 mg / softgel",
+    thirdPartySeal: "Non-GMO",
   },
   {
     id: "B005P0XUAM",
@@ -162,6 +204,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 34084,
     bought: "40K+ bought/mo",
     badge: "Best Seller",
+    chemicalForm: "Psyllium Husk Powder",
+    activeDose: "1,500 mg / 3 caps",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B0055OUOQQ",
@@ -170,6 +215,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 60512,
     bought: "30K+ bought/mo",
     badge: "Top Rated",
+    chemicalForm: "Water- & Fat-Soluble CoQ10",
+    activeDose: "100 mg / softgel",
+    thirdPartySeal: "Check bottle",
   },
   {
     id: "B004H4A2PS",
@@ -178,6 +226,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 4722,
     bought: "1K+ bought/mo",
     badge: "",
+    chemicalForm: "Multi-Strain Probiotic",
+    activeDose: "85 Billion CFU",
+    thirdPartySeal: "Check bottle",
   },
   {
     id: "B0019QT9LA",
@@ -187,6 +238,9 @@ const CATALOG_META: CatalogMeta[] = [
     bought: "30K+ bought/mo",
     badge: "Value Pick",
     guideSlug: "vitamin-d3-with-k2",
+    chemicalForm: "D3 + K2 (MK-4)",
+    activeDose: "1,000 IU D3 / 45 mcg K2",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B0CVNPVWNQ",
@@ -195,6 +249,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 2462,
     bought: "9K+ bought/mo",
     badge: "",
+    chemicalForm: "D3 + K2",
+    activeDose: "Check IU / mcg line",
+    thirdPartySeal: "Check bottle",
   },
   {
     id: "B07PSMZ3J1",
@@ -203,6 +260,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 6197,
     bought: "10K+ bought/mo",
     badge: "",
+    chemicalForm: "Berberine HCl + MCT",
+    activeDose: "400 mg / softgel",
+    thirdPartySeal: "UL / GMP",
   },
   {
     id: "B0001VKDDM",
@@ -211,6 +271,9 @@ const CATALOG_META: CatalogMeta[] = [
     reviews: 9171,
     bought: "6K+ bought/mo",
     badge: "",
+    chemicalForm: "Zinc L-Methionine + Copper",
+    activeDose: "15 mg Zinc / 1 mg Cu",
+    thirdPartySeal: "Vegan / GF",
   },
 ];
 

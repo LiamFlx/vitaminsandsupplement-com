@@ -24,9 +24,13 @@ function resolveOutcomeKey(goal: GoalOption, priority: PriorityOption): string {
   if (goal === "sleep") {
     return priority === "gentle" ? "sleep-gentle" : "sleep-budget";
   }
-  if (goal === "d3") return "energy-d3";
-  if (goal === "omega") return "cardio-omega";
-  return "women40-multi";
+  if (goal === "d3") {
+    return priority === "gentle" ? "energy-d3" : "energy-d3-budget";
+  }
+  if (goal === "omega") {
+    return priority === "gentle" ? "cardio-omega" : "cardio-omega-budget";
+  }
+  return priority === "gentle" ? "women40-multi" : "women40-multi-budget";
 }
 
 export function DecisionHelper() {

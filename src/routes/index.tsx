@@ -80,8 +80,76 @@ function HomePage() {
       {/* 1b. Trust strip: site-derived figures, no invented testimonials */}
       <TrustStrip />
 
-      {/* 5. Featured Label & Form Guides */}
-      <section className="border-t border-neutral-200 bg-white section-y">
+      {/* 2. Interactive Sample Supplement Facts Panel: education before commerce */}
+      <section id="facts-explorer" className="border-t border-neutral-200 bg-white section-y">
+        <div className="editorial-container">
+          <div className="mb-10 max-w-2xl">
+            <span className="eyebrow">
+              Label walkthrough
+            </span>
+            <h2 className="section-title">
+              How to read a Supplement Facts label
+            </h2>
+            <p className="section-lede">
+              Five checks, in the order that matters. Pick a step or click any line on the sample
+              label to see what it tells you.
+            </p>
+          </div>
+          <SupplementFactsExplorer />
+        </div>
+      </section>
+
+      {/* 3. The Four-Part Method with Botanical Herbs Accent */}
+      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 section-y">
+        <img
+          src="/images/botanical-herbs.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+        />
+        <div className="editorial-container relative z-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <span className="eyebrow">
+                How We Evaluate Labels
+              </span>
+              <h2 className="section-title">
+                The Four-Part Method
+              </h2>
+              <p className="section-lede">
+                Run any bottle through these four checks in under a minute before comparing price.
+              </p>
+            </div>
+            <Link
+              to="/methodology"
+              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+            >
+              Read full methodology
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FOUR_PART_METHOD.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-neutral-200/90 bg-white/90 p-6 shadow-[var(--shadow-sm)] backdrop-blur-sm"
+              >
+                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-900 text-xs font-extrabold text-white num">
+                  {item.step}
+                </span>
+                <h3 className="mt-3 font-serif text-lg font-bold text-neutral-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Featured Label & Form Guides */}
+      <section className="bg-white section-y">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -142,13 +210,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 2. Featured Recommendations (8 curated cards) */}
-      <FeaturedRecommendations />
-
-      {/* 2b. Best-seller spotlights: links to the iHerb and Solgar best-seller pages */}
-      <BestSellerSpotlights />
-
-      {/* 8. Two-Question Decision Helper with Luminous Sage Waves */}
+      {/* 5. Two-Question Decision Helper with Luminous Sage Waves */}
       <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 section-y">
         <img
           src="/images/sage-waves-bg.jpg"
@@ -172,76 +234,14 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3. Interactive Amazon Product Catalog */}
+      {/* 6. Featured Recommendations (8 curated cards) */}
+      <FeaturedRecommendations />
+
+      {/* 7. Best-seller spotlights: links to the iHerb and Solgar best-seller pages */}
+      <BestSellerSpotlights />
+
+      {/* 8. Interactive Amazon Product Catalog */}
       <CatalogSection />
-
-      {/* 4. Interactive Sample Supplement Facts Panel with Capsules Botanical Backdrop */}
-      <section id="facts-explorer" className="border-t border-neutral-200 bg-white section-y">
-        <div className="editorial-container">
-          <div className="mb-10 max-w-2xl">
-            <span className="eyebrow">
-              Label walkthrough
-            </span>
-            <h2 className="section-title">
-              How to read a Supplement Facts label
-            </h2>
-            <p className="section-lede">
-              Five checks, in the order that matters. Pick a step or click any line on the sample
-              label to see what it tells you.
-            </p>
-          </div>
-          <SupplementFactsExplorer />
-        </div>
-      </section>
-
-      {/* 6. The Four-Part Method with Botanical Herbs Accent */}
-      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 section-y">
-        <img
-          src="/images/botanical-herbs.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div className="editorial-container relative z-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <span className="eyebrow">
-                How We Evaluate Labels
-              </span>
-              <h2 className="section-title">
-                The Four-Part Method
-              </h2>
-              <p className="section-lede">
-                Run any bottle through these four checks in under a minute before comparing price.
-              </p>
-            </div>
-            <Link
-              to="/methodology"
-              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
-            >
-              Read full methodology
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FOUR_PART_METHOD.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-neutral-200/90 bg-white/90 p-6 shadow-[var(--shadow-sm)] backdrop-blur-sm"
-              >
-                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-900 text-xs font-extrabold text-white num">
-                  {item.step}
-                </span>
-                <h3 className="mt-3 font-serif text-lg font-bold text-neutral-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 7. Magnesium Comparison Table */}
       <section className="bg-white section-y">

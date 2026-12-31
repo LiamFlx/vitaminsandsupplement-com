@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Loader2, ShoppingBag } from "lucide-react";
+import { Bookmark, Check, Loader2 } from "lucide-react";
 import { catalogActions } from "@/lib/editorial/cart-store";
 
 type Phase = "idle" | "loading" | "done";
@@ -63,20 +63,20 @@ export function AddToCartButton({
           {disabled && "Unavailable"}
           {!disabled && phase === "idle" && (
             <>
-              <ShoppingBag className="size-4" aria-hidden="true" />
-              Add to cart
+              <Bookmark className="size-4" aria-hidden="true" />
+              Save to shortlist
             </>
           )}
           {!disabled && phase === "loading" && (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Adding…
+              Saving…
             </>
           )}
           {!disabled && phase === "done" && (
             <>
               <Check className="size-4" aria-hidden="true" />
-              Added to cart
+              Saved to shortlist
             </>
           )}
         </motion.span>

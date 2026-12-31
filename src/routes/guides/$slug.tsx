@@ -14,6 +14,7 @@ import { AmazonPatternButton } from "@/components/editorial/amazon-pattern-butto
 import { GUIDES, getGuideBySlug, type Guide } from "@/lib/editorial/guides";
 import { collectGuideFaqs, getWrittenFaqs } from "@/lib/editorial/guide-faqs";
 import { planGuideLinks, type InlineLink } from "@/lib/editorial/guide-links";
+import { GUIDE_REVIEWED_ON, GUIDE_SOURCES } from "@/lib/editorial/guide-sources";
 
 const KNOWN_SLUGS = new Set(GUIDES.map((g) => g.slug));
 
@@ -91,7 +92,7 @@ function guideJsonLd(guide: Guide) {
       headline: guide.title.slice(0, 110),
       description: guide.summary,
       ...(image ? { image: `${SITE_URL}${image.src}` } : {}),
-      dateModified: SITE_CONFIG.reviewedOn,
+      dateModified: GUIDE_REVIEWED_ON[guide.slug] ?? SITE_CONFIG.reviewedOn,
       author: { "@id": personId(GUIDE_AUTHOR) },
       editor: { "@id": personId(GUIDE_EDITOR) },
       publisher: { "@id": ORG_ID },
@@ -183,6 +184,8 @@ function GuideDetailPage() {
   const writtenFaqs = getWrittenFaqs(guide.slug);
   const inlineLinks = planGuideLinks(guide, KNOWN_SLUGS);
   const products = getLinkedProducts(GUIDE_PRODUCTS[guide.slug] ?? []);
+  const sources = GUIDE_SOURCES[guide.slug] ?? [];
+  const reviewedOnIso = GUIDE_REVIEWED_ON[guide.slug] ?? SITE_CONFIG.reviewedOn;
   const background = getGuideImage(guide.slug);
   // The hero is dark over a photo and light without one, so the meta row follows it.
   const meta = background
@@ -227,7 +230,7 @@ function GuideDetailPage() {
               </Link>
             </span>
             <span className={`text-xs font-medium ${meta.text}`}>
-              Reviewed <time dateTime={SITE_CONFIG.reviewedOn}>{guide.updatedAt}</time>
+              Reviewed <time dateTime={reviewedOnIso}>{guide.updatedAt}</time>
             </span>
           </div>
         }
@@ -435,6 +438,33 @@ function GuideDetailPage() {
                 ))}
               </ol>
             </section>
+
+            {/* Sources & References (YMYL E-E-A-T) */}
+            {sources.length > 0 && (
+              <section
+                aria-labelledby="sources-heading"
+                className="mt-12 rounded-2xl border border-line bg-neutral-50/70 p-6 sm:p-7"
+              >
+                <h2 id="sources-heading" className="text-xs font-bold tracking-[0.16em] text-neutral-700 uppercase">
+                  Sources &amp; Primary References
+                </h2>
+                <ul className="mt-3 space-y-2.5 text-sm">
+                  {sources.map((src) => (
+                    <li key={src.url} className="flex items-start justify-between gap-3">
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-600"
+                      >
+                        {src.label}
+                      </a>
+                      <span className="shrink-0 text-xs text-neutral-500">{src.publisher}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Who wrote and edited this guide (E-E-A-T; matches Article author/editor) */}
             <aside

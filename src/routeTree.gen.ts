@@ -23,6 +23,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolgarBestSellersRouteImport } from './routes/solgar-best-sellers'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
 
@@ -96,6 +97,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides': typeof GuidesIndexRoute
 }
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/solgar-best-sellers': typeof SolgarBestSellersRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
+    | '/tools'
     | '/guides/$slug'
     | '/guides/'
   fileRoutesByTo: FileRoutesByTo
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
+    | '/tools'
     | '/guides/$slug'
     | '/guides'
   id:
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/solgar-best-sellers'
     | '/team'
     | '/terms'
+    | '/tools'
     | '/guides/$slug'
     | '/guides/'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   SolgarBestSellersRoute: typeof SolgarBestSellersRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
+  ToolsRoute: typeof ToolsRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/': {
       id: '/guides/'
       path: '/guides'
@@ -370,6 +390,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolgarBestSellersRoute: SolgarBestSellersRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
+  ToolsRoute: ToolsRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }
