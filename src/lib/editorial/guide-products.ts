@@ -88,14 +88,14 @@ export const MAGNESIUM_COMPARISON_PRODUCTS = ["B000BD0RT0", "B0768GTHT5", "B0B33
 
 /** Keyed by DECISION_OUTCOMES id. */
 export const OUTCOME_PRODUCTS: Record<string, string[]> = {
-  "sleep-gentle": ["B000BD0RT0"],
-  "sleep-budget": ["B0768GTHT5"],
-  "energy-d3": ["B0019QT9LA"],
-  "energy-d3-budget": ["B004GJYTF8"],
-  "cardio-omega": ["B001LF39RE"],
-  "cardio-omega-budget": ["B000SE5SY6"],
-  "women40-multi": ["B00K5NEPHG"],
-  "women40-multi-budget": ["B09KCCVL9V"],
+  "sleep-gentle": ["B000BD0RT0", "B0B336FCWC"],
+  "sleep-budget": ["B0768GTHT5", "B012T97SDQ"],
+  "energy-d3": ["B0019QT9LA", "B072MKTGFK"],
+  "energy-d3-budget": ["B004GJYTF8", "B0019LVGPC"],
+  "cardio-omega": ["B001LF39RE", "B000NI6WHY"],
+  "cardio-omega-budget": ["B000SE5SY6", "B001GCU6KA"],
+  "women40-multi": ["B00K5NEPHG", "B00FOTMGTU"],
+  "women40-multi-budget": ["B09KCCVL9V", "B0CHZDJXBV"],
 };
 
 /** Resolves ASINs to synced listings, dropping any that Amazon has no current offer for. */

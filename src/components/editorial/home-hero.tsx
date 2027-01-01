@@ -275,18 +275,24 @@ export function HomeHero() {
             style={{ animationDelay: "200ms" }}
           >
             <MagneticAnchor
-              href="#facts-explorer"
+              href="#recommendations"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-sage-700 px-7 text-base font-medium text-white shadow-lg shadow-sage-700/20 hover:bg-sage-800 sm:w-auto"
             >
-              Explore Labels
+              Compare Verified Bottles
               <ArrowRight className="size-5" aria-hidden="true" />
             </MagneticAnchor>
-            <Link
-              to="/guides"
+            <a
+              href="#facts-explorer"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-sage-line bg-white/90 px-7 text-base font-medium text-sage-900 shadow-sm backdrop-blur transition hover:bg-white sm:w-auto"
             >
-              Browse {GUIDES.length} guides
+              Explore Labels
               <ArrowRight className="size-5 text-sage-700" aria-hidden="true" />
+            </a>
+            <Link
+              to="/guides"
+              className="inline-flex min-h-14 items-center justify-center gap-1.5 px-3 text-sm font-semibold text-sage-800 underline-offset-4 hover:underline sm:w-auto"
+            >
+              Browse {GUIDES.length} guides
             </Link>
           </div>
         </div>

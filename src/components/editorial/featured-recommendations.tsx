@@ -28,6 +28,8 @@ interface RecommendedProduct {
   why: string;
   featured?: boolean;
   badges: { label: string; variant: BadgeVariant }[];
+  formTag: string;
+  sealTag?: string;
   searchQuery: string;
 }
 
@@ -52,6 +54,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
       { label: "Overall Pick", variant: "pick" },
       { label: "60K+ bought", variant: "popular" },
     ],
+    formTag: "Daily Tablet Multi",
     searchQuery: "One A Day Men's Multivitamin 200 Count",
   },
   {
@@ -70,6 +73,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.8 · 37.4K reviews",
     why: "Popular age-specific formula with strong consumer trust and high monthly sales volume.",
     badges: [{ label: "USP Verified", variant: "tested" }],
+    formTag: "50+ Tablet Multi",
+    sealTag: "USP Verified",
     searchQuery: "Centrum Silver Women's Multivitamin 50+ 200 Tablets",
   },
   {
@@ -88,6 +93,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.7 · 56.9K reviews",
     why: "Well-known formula based on the AREDS 2 study. Frequently recommended by eye care professionals.",
     badges: [{ label: "Eye Health", variant: "pick" }],
+    formTag: "Lutein + Zeaxanthin",
     searchQuery: "PreserVision AREDS 2 Eye Vitamins 120 Softgels",
   },
   {
@@ -109,6 +115,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
       { label: "NSF Certified", variant: "tested" },
       { label: "Quality Focus", variant: "pick" },
     ],
+    formTag: "Chelated 2-Cap Multi",
+    sealTag: "NSF Certified",
     searchQuery: "Thorne Basic Nutrients 2/Day 60 Capsules",
   },
   {
@@ -127,6 +135,7 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.8 · 115.4K reviews",
     why: "Extremely popular immune-support gummy with very high review volume and repeat purchases.",
     badges: [{ label: "Best Seller", variant: "popular" }],
+    formTag: "Elderberry + C/D3/Zinc",
     searchQuery: "Nature's Way Sambucus Elderberry Gummies 60",
   },
   {
@@ -145,6 +154,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.7 · 12.3K reviews",
     why: "Convenient combined D3 + K2 option from a widely trusted brand with strong monthly sales.",
     badges: [{ label: "D3 + K2", variant: "pick" }],
+    formTag: "Cholecalciferol + K2",
+    sealTag: "USP Verified",
     searchQuery: "Nature Made Vitamin D3 K2 5000 IU Softgels",
   },
   {
@@ -162,6 +173,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.7 · 7.8K reviews",
     why: "Organic whole-food oriented multi positioned specifically for women 40+. Strong brand recognition in the clean category.",
     badges: [{ label: "Organic", variant: "tested" }],
+    formTag: "Whole-Food Tablet",
+    sealTag: "USDA Organic",
     searchQuery: "Garden of Life Organics Women 40+ Multivitamin 120 658010117784",
   },
   {
@@ -180,6 +193,8 @@ const RECOMMENDED_PRODUCTS: RecommendedProduct[] = [
     reviewsText: "4.8 · 40.9K reviews",
     why: "Straightforward, high-value D3 option with excellent review volume and long supply size.",
     badges: [{ label: "High Volume", variant: "popular" }],
+    formTag: "Cholecalciferol 50 mcg",
+    sealTag: "USP Verified",
     searchQuery: "Nature Made Vitamin D3 2000 IU 250 Softgels",
   },
 ];
@@ -328,6 +343,17 @@ export function FeaturedRecommendations() {
                   </h3>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-4 text-neutral-500 sm:min-h-[2lh]">{item.meta}</p>
 
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                    <span className="rounded-md bg-brand-50 px-2 py-0.5 font-medium text-brand-800">
+                      {item.formTag}
+                    </span>
+                    {item.sealTag && (
+                      <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                        {item.sealTag}
+                      </span>
+                    )}
+                  </div>
+
                   <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     {priceText ? (
                       <span className="text-base font-bold text-neutral-900 num">{priceText}</span>
@@ -355,7 +381,7 @@ export function FeaturedRecommendations() {
                       aria-label={`${priceText ? "View" : "Check availability of"} ${item.title} on Amazon (opens in a new tab)`}
                       className="relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 active:bg-brand-800"
                     >
-                      <span>{priceText ? "View on Amazon" : "Check availability"}</span>
+                      <span>{priceText ? "Check price on Amazon" : "Check availability"}</span>
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                   </div>

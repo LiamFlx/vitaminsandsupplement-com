@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertCircle, Check, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { FACTS_PANEL_STEPS } from "@/lib/editorial/patterns";
 
 const TOTAL = FACTS_PANEL_STEPS.length;
@@ -192,14 +192,23 @@ export function SupplementFactsExplorer() {
           </button>
 
           {isLast ? (
-            <button
-              type="button"
-              onClick={() => setStepIndex(0)}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-primary-600 px-4 py-2.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50"
-            >
-              <RotateCcw className="size-4" aria-hidden="true" />
-              Start over
-            </button>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setStepIndex(0)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50"
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+                Start over
+              </button>
+              <a
+                href="#catalog"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
+              >
+                Compare verified bottles
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           ) : (
             <button
               type="button"

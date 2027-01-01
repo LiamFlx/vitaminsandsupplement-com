@@ -9,6 +9,8 @@ import { FeaturedRecommendations } from "@/components/editorial/featured-recomme
 import { BestSellerSpotlights } from "@/components/editorial/best-seller-spotlights";
 import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts-explorer";
 import { DecisionHelper } from "@/components/editorial/decision-helper";
+import { AmazonProductLinks } from "@/components/editorial/amazon-product-links";
+import { MAGNESIUM_COMPARISON_PRODUCTS } from "@/lib/editorial/guide-products";
 import { GUIDES, getFeaturedGuides } from "@/lib/editorial/guides";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
@@ -25,11 +27,11 @@ import {
 
 const HOME_TITLE = "VitaminsandSupplement.com: Read Supplement Labels Before You Buy";
 const HOME_DESCRIPTION =
-  "Independent guides to reading supplement labels: compare magnesium, vitamin D3 and omega-3 forms, elemental doses and Supplement Facts panels. No paid rankings.";
+  "Independent guides to reading supplement labels: compare magnesium, D3, and omega-3 forms, elemental doses, and Supplement Facts panels. No paid rankings.";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    seoHead({
+  head: () => {
+    const seo = seoHead({
       title: HOME_TITLE,
       exactTitle: true,
       description: HOME_DESCRIPTION,
@@ -41,7 +43,22 @@ export const Route = createFileRoute("/")({
         breadcrumbLd("/", []),
         faqLd("/", HOME_FAQS),
       ],
-    }),
+    });
+    return {
+      ...seo,
+      links: [
+        ...seo.links,
+        {
+          rel: "preload",
+          as: "image",
+          href: "/images/hero-amber-display.jpg",
+          imageSrcSet:
+            "/images/hero-amber-display-1024.jpg 1024w, /images/hero-amber-display.jpg 1672w",
+          imageSizes: "100vw",
+        },
+      ],
+    };
+  },
   component: HomePage,
 });
 
@@ -80,7 +97,34 @@ function HomePage() {
       {/* 1b. Trust strip: site-derived figures, no invented testimonials */}
       <TrustStrip />
 
-      {/* 2. Interactive Sample Supplement Facts Panel: education before commerce */}
+      {/* 2. Two-Question Pattern Helper: fast interactive match to Amazon bottles */}
+      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 section-y">
+        <img
+          src="/images/sage-waves-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="editorial-container relative z-10">
+          <div className="mb-8 max-w-2xl">
+            <span className="eyebrow">
+              Interactive Helper
+            </span>
+            <h2 className="section-title">
+              Two-Question Pattern Helper
+            </h2>
+            <p className="section-lede">
+              Pick your focus and label priority to see which form to look for first.
+            </p>
+          </div>
+          <DecisionHelper />
+        </div>
+      </section>
+
+      {/* 3. Featured Recommendations (8 curated cards) */}
+      <FeaturedRecommendations />
+
+      {/* 4. Interactive Sample Supplement Facts Panel */}
       <section id="facts-explorer" className="border-t border-neutral-200 bg-white section-y">
         <div className="editorial-container">
           <div className="mb-10 max-w-2xl">
@@ -99,57 +143,83 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3. The Four-Part Method with Botanical Herbs Accent */}
-      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 section-y">
-        <img
-          src="/images/botanical-herbs.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div className="editorial-container relative z-10">
+      {/* 5. Magnesium Comparison Table + direct Amazon comparison links */}
+      <section className="border-t border-neutral-200 bg-neutral-50 section-y">
+        <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="eyebrow">
-                How We Evaluate Labels
+                Quick Reference
               </span>
               <h2 className="section-title">
-                The Four-Part Method
+                Magnesium Forms at a Glance
               </h2>
               <p className="section-lede">
-                Run any bottle through these four checks in under a minute before comparing price.
+                How the five common magnesium forms compare on elemental density, gut tolerance, and
+                what to check on the bottle.
               </p>
             </div>
-            <Link
-              to="/methodology"
-              className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
-            >
-              Read full methodology
-              <ArrowRight className="size-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/tools"
+                className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-700 hover:text-brand-800"
+              >
+                Elemental dose calculator
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                to="/comparisons"
+                className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+              >
+                All comparisons
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FOUR_PART_METHOD.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-neutral-200/90 bg-white/90 p-6 shadow-[var(--shadow-sm)] backdrop-blur-sm"
-              >
-                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-900 text-xs font-extrabold text-white num">
-                  {item.step}
-                </span>
-                <h3 className="mt-3 font-serif text-lg font-bold text-neutral-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.body}</p>
-              </div>
-            ))}
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-[var(--shadow-sm)]">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <caption className="sr-only">Magnesium forms at a glance: elemental magnesium percentage, absorption, digestive tolerance, typical use and what to check on the label</caption>
+              <thead>
+                <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider whitespace-nowrap text-brand-900 uppercase">
+                  <th className="whitespace-nowrap sticky left-0 z-10 bg-brand-50 px-5 py-3.5">Form</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Elemental %</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Absorption</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">GI Tolerance</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Typical Use</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Label Note</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-200">
+                {MAGNESIUM_COMPARISON.map((row) => (
+                  <tr key={row.form} className="transition-colors hover:bg-brand-50/40">
+                    <td className="sticky left-0 z-10 bg-surface px-5 py-3.5 font-bold text-neutral-900">{row.form}</td>
+                    <td className="px-4 py-3.5 text-neutral-700 num">{row.elementalPct}</td>
+                    <td className="px-4 py-3.5 text-neutral-700">{row.absorption}</td>
+                    <td className="px-4 py-3.5 text-neutral-700">{row.giTolerance}</td>
+                    <td className="px-4 py-3.5 text-neutral-600">{row.typicalUse}</td>
+                    <td className="px-4 py-3.5 text-xs font-semibold text-brand-700">
+                      {row.labelNote}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <AmazonProductLinks
+            asins={MAGNESIUM_COMPARISON_PRODUCTS}
+            heading="Compare glycinate, citrate, and L-threonate bottles on Amazon"
+            className="mt-6 max-w-2xl"
+          />
         </div>
       </section>
 
-      {/* 4. Featured Label & Form Guides */}
-      <section className="bg-white section-y">
+      {/* 6. Interactive Amazon Product Catalog */}
+      <CatalogSection />
+
+      {/* 7. Featured Label & Form Guides */}
+      <section className="border-t border-neutral-200 bg-white section-y">
         <div className="editorial-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -210,92 +280,54 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 5. Two-Question Decision Helper with Luminous Sage Waves */}
-      <section className="relative overflow-hidden border-t border-neutral-200 bg-neutral-50 section-y">
-        <img
-          src="/images/sage-waves-bg.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
-        />
-        <div className="editorial-container relative z-10">
-          <div className="mb-8 max-w-2xl">
-            <span className="eyebrow">
-              Interactive Helper
-            </span>
-            <h2 className="section-title">
-              Two-Question Pattern Helper
-            </h2>
-            <p className="section-lede">
-              Pick your focus and label priority to see which form to look for first.
-            </p>
-          </div>
-          <DecisionHelper />
-        </div>
-      </section>
-
-      {/* 6. Featured Recommendations (8 curated cards) */}
-      <FeaturedRecommendations />
-
-      {/* 7. Best-seller spotlights: links to the iHerb and Solgar best-seller pages */}
+      {/* 8. Best-seller spotlights: links to the iHerb and Solgar best-seller pages */}
       <BestSellerSpotlights />
 
-      {/* 8. Interactive Amazon Product Catalog */}
-      <CatalogSection />
-
-      {/* 7. Magnesium Comparison Table */}
-      <section className="bg-white section-y">
-        <div className="editorial-container">
+      {/* 9. The Four-Part Method with Botanical Herbs Accent */}
+      <section className="relative overflow-hidden border-y border-neutral-200 bg-neutral-50 section-y">
+        <img
+          src="/images/botanical-herbs.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+        />
+        <div className="editorial-container relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="eyebrow">
-                Quick Reference
+                How We Evaluate Labels
               </span>
               <h2 className="section-title">
-                Magnesium Forms at a Glance
+                The Four-Part Method
               </h2>
               <p className="section-lede">
-                How the five common magnesium forms compare on elemental density, gut tolerance, and
-                what to check on the bottle.
+                Run any bottle through these four checks in under a minute before comparing price.
               </p>
             </div>
             <Link
-              to="/comparisons"
+              to="/methodology"
               className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
-              All comparisons
+              Read full methodology
               <ArrowRight className="size-4" />
             </Link>
           </div>
 
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-[var(--shadow-sm)]">
-            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
-              <caption className="sr-only">Magnesium forms at a glance: elemental magnesium percentage, absorption, digestive tolerance, typical use and what to check on the label</caption>
-              <thead>
-                <tr className="border-b border-neutral-200 bg-brand-50 text-xs font-bold tracking-wider whitespace-nowrap text-brand-900 uppercase">
-                  <th className="whitespace-nowrap sticky left-0 z-10 bg-brand-50 px-5 py-3.5">Form</th>
-                  <th className="whitespace-nowrap px-4 py-3.5">Elemental %</th>
-                  <th className="whitespace-nowrap px-4 py-3.5">Absorption</th>
-                  <th className="whitespace-nowrap px-4 py-3.5">GI Tolerance</th>
-                  <th className="whitespace-nowrap px-4 py-3.5">Typical Use</th>
-                  <th className="whitespace-nowrap px-4 py-3.5">Label Note</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-200">
-                {MAGNESIUM_COMPARISON.map((row) => (
-                  <tr key={row.form} className="transition-colors hover:bg-brand-50/40">
-                    <td className="sticky left-0 z-10 bg-surface px-5 py-3.5 font-bold text-neutral-900">{row.form}</td>
-                    <td className="px-4 py-3.5 text-neutral-700 num">{row.elementalPct}</td>
-                    <td className="px-4 py-3.5 text-neutral-700">{row.absorption}</td>
-                    <td className="px-4 py-3.5 text-neutral-700">{row.giTolerance}</td>
-                    <td className="px-4 py-3.5 text-neutral-600">{row.typicalUse}</td>
-                    <td className="px-4 py-3.5 text-xs font-semibold text-brand-700">
-                      {row.labelNote}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FOUR_PART_METHOD.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-neutral-200/90 bg-white/90 p-6 shadow-[var(--shadow-sm)] backdrop-blur-sm"
+              >
+                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-900 text-xs font-extrabold text-white num">
+                  {item.step}
+                </span>
+                <h3 className="mt-3 font-serif text-lg font-bold text-neutral-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -310,6 +342,13 @@ function HomePage() {
             </h2>
             <p className="section-lede">
               Short, direct answers to the questions we get most. Each one links to the full guide.
+            </p>
+            <p className="mt-4 rounded-xl border border-brand-100 bg-brand-50/60 p-4 text-sm leading-relaxed text-neutral-700">
+              <strong className="text-brand-900">About this reference:</strong>{" "}
+              VitaminsandSupplement.com is an independent, non-sponsored supplement label guide
+              built for everyday buyers. It compares chemical forms, elemental mineral yields, IU-to-mcg
+              conversions, and third-party testing seals (USP, NSF, IFOS) so you can verify any
+              Supplement Facts panel before buying.
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -342,6 +381,36 @@ function HomePage() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final Conversion & Tools CTA */}
+      <section className="border-t border-neutral-200 bg-brand-900 py-14 text-white">
+        <div className="editorial-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <h2 className="font-serif text-2xl font-bold sm:text-3xl">
+              Ready to check a bottle?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-emerald-100">
+              Run your own Supplement Facts math with our free calculators, or compare our vetted
+              Amazon picks by chemical form and third-party testing seal.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#recommendations"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-brand-900 shadow-sm transition hover:bg-brand-50"
+            >
+              Compare Verified Bottles
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <Link
+              to="/tools"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+              Open Label Math Tools
+            </Link>
           </div>
         </div>
       </section>
