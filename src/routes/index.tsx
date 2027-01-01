@@ -106,15 +106,15 @@ function HomePage() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="editorial-container relative z-10">
-          <div className="mb-8 max-w-2xl">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
             <span className="eyebrow">
-              Interactive Helper
+              30-Second Finder
             </span>
             <h2 className="section-title">
-              Two-Question Pattern Helper
+              Find the right form in 2 taps
             </h2>
             <p className="section-lede">
-              Pick your focus and label priority to see which form to look for first.
+              Pick your goal and what matters most—we&apos;ll show you what to look for on the label.
             </p>
           </div>
           <DecisionHelper />
@@ -135,8 +135,8 @@ function HomePage() {
               How to read a Supplement Facts label
             </h2>
             <p className="section-lede">
-              Five checks, in the order that matters. Pick a step or click any line on the sample
-              label to see what it tells you.
+              Three quick checks on every bottle. Tap a step or click any highlighted line on the
+              label.
             </p>
           </div>
           <SupplementFactsExplorer />
