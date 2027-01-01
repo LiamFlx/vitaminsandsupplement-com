@@ -1,11 +1,12 @@
 import { useSpotlight } from "@/components/editorial/use-spotlight";
 import { useState } from "react";
 import { GlidePill } from "@/components/motion/glide-pill";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Search, X } from "lucide-react";
 import { SiteShell } from "@/components/editorial/site-shell";
 import { InnerPageHero } from "@/components/editorial/inner-page-hero";
-import { GUIDES, type CategoryId } from "@/lib/editorial/guides";
+import { type CategoryId } from "@/lib/editorial/guides";
+import { GUIDE_INDEX } from "@/lib/editorial/guide-index";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { CATEGORIES } from "@/lib/editorial/patterns";
 import {
@@ -18,9 +19,11 @@ import {
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/guides/")({
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search.q === "string" && search.q ? { q: search.q } : {},
   head: () =>
     seoHead({
-      title: `${GUIDES.length} Supplement Label Guides: Forms, Doses & Testing`,
+      title: `${GUIDE_INDEX.length} Supplement Label Guides: Forms, Doses & Testing`,
       description:
         "Practical guides to chemical forms, elemental dosing, Supplement Facts panels and third-party testing for magnesium, vitamin D3, omega-3, multivitamins and more.",
       path: "/guides",
@@ -29,7 +32,7 @@ export const Route = createFileRoute("/guides/")({
         websiteLd(),
         webPageLd({
           path: "/guides",
-          name: `${GUIDES.length} Supplement Label Guides: Forms, Doses & Testing`,
+          name: `${GUIDE_INDEX.length} Supplement Label Guides: Forms, Doses & Testing`,
           description:
             "Practical guides to chemical forms, elemental dosing, Supplement Facts panels and third-party testing for magnesium, vitamin D3, omega-3, multivitamins and more.",
           type: "CollectionPage",
@@ -38,7 +41,7 @@ export const Route = createFileRoute("/guides/")({
         itemListLd(
           "/guides",
           "Supplement and label guides",
-          GUIDES.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })),
+          GUIDE_INDEX.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })),
         ),
       ],
     }),
@@ -48,9 +51,27 @@ export const Route = createFileRoute("/guides/")({
 function GuidesIndexPage() {
   const spot = useSpotlight();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
+  const { q = "" } = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
 
-  const filteredGuides =
-    selectedCategory === "all" ? GUIDES : GUIDES.filter((g) => g.category === selectedCategory);
+  const trimmedQ = q.trim().toLowerCase();
+  const filteredGuides = GUIDE_INDEX.filter((g) => {
+    const matchCategory = selectedCategory === "all" || g.category === selectedCategory;
+    const matchQuery =
+      !trimmedQ ||
+      g.title.toLowerCase().includes(trimmedQ) ||
+      g.shortTitle.toLowerCase().includes(trimmedQ) ||
+      g.summary.toLowerCase().includes(trimmedQ) ||
+      g.categoryLabel.toLowerCase().includes(trimmedQ);
+    return matchCategory && matchQuery;
+  });
+
+  function updateQuery(next: string) {
+    void navigate({
+      search: next ? { q: next } : {},
+      replace: true,
+    });
+  }
 
   return (
     <SiteShell>
@@ -61,14 +82,41 @@ function GuidesIndexPage() {
             Supplement & <em>label guides.</em>
           </>
         }
-        lead={`${GUIDES.length} practical guides covering chemical forms, elemental dosing, Supplement Facts literacy, and independent third-party testing.`}
+        lead={`${GUIDE_INDEX.length} practical guides covering chemical forms, elemental dosing, Supplement Facts literacy, and independent third-party testing.`}
         background={{
           src: "/images/capsules-botanical.jpg",
           alt: "Supplement capsules on natural stone",
-          caption: `${GUIDES.length} guides, one habit: read the label`,
+          caption: `${GUIDE_INDEX.length} guides, one habit: read the label`,
         }}
       >
-        <div className="mt-7 flex flex-wrap gap-2">
+        <div className="mt-7 max-w-md">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-500"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => updateQuery(e.target.value)}
+              placeholder="Filter guides (e.g. magnesium, D3, USP)…"
+              aria-label="Filter label guides"
+              className="min-h-12 w-full rounded-full border border-line bg-white py-2.5 pr-10 pl-10 text-sm text-neutral-900 shadow-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => updateQuery("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100"
+              >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
@@ -82,7 +130,7 @@ function GuidesIndexPage() {
             {selectedCategory === "all" && (
               <GlidePill layoutId="guides-filter-pill" className="bg-primary-700" />
             )}
-            <span className="relative">All Guides ({GUIDES.length})</span>
+            <span className="relative">All Guides ({GUIDE_INDEX.length})</span>
           </button>
           {CATEGORIES.map((cat) => (
             <button

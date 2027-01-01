@@ -8,7 +8,7 @@ import { CartDrawer } from "@/components/editorial/cart-drawer";
 import { GlobalSearchModal, GlobalSearchTrigger } from "@/components/editorial/global-search";
 import { RollingNumber } from "@/components/motion/rolling-number";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
-import { GUIDES } from "@/lib/editorial/guides";
+import { GUIDE_INDEX } from "@/lib/editorial/guide-index";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const NAV_LINKS = [
@@ -141,7 +141,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 to="/guides"
                 className="btn-kinetic hidden min-h-12 items-center gap-2 rounded-full bg-brand-900 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-sm hover:bg-brand-800 sm:inline-flex"
               >
-                <span>{GUIDES.length} Label Guides</span>
+                <span>{GUIDE_INDEX.length} Label Guides</span>
               </Link>
 
               <CartButton />
@@ -247,7 +247,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex min-h-11 items-center justify-center rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-800"
                 >
-                  {GUIDES.length} Label Guides
+                  {GUIDE_INDEX.length} Label Guides
                 </Link>
               </div>
             </motion.aside>
@@ -291,7 +291,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </Link>
               </p>
               <p className="mt-4 text-xs font-semibold tracking-wide text-white">
-                {GUIDES.length} label guides · No paid rankings
+                {GUIDE_INDEX.length} label guides · No paid rankings
               </p>
             </div>
 
@@ -325,7 +325,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <FooterLink to="/guides/how-to-read-supplement-facts">
                 Reading a Facts Panel
               </FooterLink>
-              <FooterLink to="/guides">All {GUIDES.length} Guides</FooterLink>
+              <FooterLink to="/guides">All {GUIDE_INDEX.length} Guides</FooterLink>
             </FooterColumn>
 
             <FooterColumn title="Company &amp; legal">

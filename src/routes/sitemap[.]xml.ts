@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GUIDES } from "@/lib/editorial/guides";
+import { GUIDE_INDEX } from "@/lib/editorial/guide-index";
 import { GUIDE_REVIEWED_ON } from "@/lib/editorial/guide-sources";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGuideImage } from "@/lib/editorial/guide-images";
@@ -37,7 +37,7 @@ function escapeXml(value: string): string {
 function buildSitemapXml(): string {
   const entries: Array<{ loc: string; priority: string; lastmod: string; image?: { src: string; alt: string } }> = [
     ...STATIC_PAGES.map(({ path, priority }) => ({ loc: `${ORIGIN}${path}`, priority, lastmod: LASTMOD })),
-    ...GUIDES.map((guide) => ({
+    ...GUIDE_INDEX.map((guide) => ({
       loc: `${ORIGIN}/guides/${guide.slug}`,
       priority: guide.featured ? "0.8" : "0.7",
       lastmod: GUIDE_REVIEWED_ON[guide.slug] ?? LASTMOD,

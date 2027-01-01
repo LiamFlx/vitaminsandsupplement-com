@@ -5,7 +5,7 @@ import { InnerPageHero } from "@/components/editorial/inner-page-hero";
 import { AmazonProductLinks } from "@/components/editorial/amazon-product-links";
 import { CATEGORY_PRODUCTS } from "@/lib/editorial/guide-products";
 import { CATEGORIES } from "@/lib/editorial/patterns";
-import { getGuidesByCategory } from "@/lib/editorial/guides";
+import { getGuideSummariesByCategory } from "@/lib/editorial/guide-index";
 import {
   breadcrumbLd,
   organizationLd,
@@ -50,7 +50,7 @@ function CategoriesPage() {
       <section className="py-12">
         <div className="editorial-container space-y-6">
           {CATEGORIES.map((category) => {
-            const guides = getGuidesByCategory(category.id);
+            const guides = getGuideSummariesByCategory(category.id);
             return (
               <div
                 key={category.id}

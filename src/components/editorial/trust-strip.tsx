@@ -1,5 +1,5 @@
 import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
-import { GUIDES } from "@/lib/editorial/guides";
+import { GUIDE_INDEX } from "@/lib/editorial/guide-index";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 /*
@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
  * numbers stay accurate as guides and catalog entries change.
  */
 const STATS = [
-  { value: String(GUIDES.length), label: "label & form guides" },
+  { value: String(GUIDE_INDEX.length), label: "label & form guides" },
   { value: String(CATALOG_PRODUCTS.length), label: "products to compare" },
   { value: "4", label: "checks on every label" },
   { value: SITE_CONFIG.lastReviewed.replace("December", "Dec"), label: "last editorial review" },

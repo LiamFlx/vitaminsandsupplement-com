@@ -11,7 +11,7 @@ import { SupplementFactsExplorer } from "@/components/editorial/supplement-facts
 import { DecisionHelper } from "@/components/editorial/decision-helper";
 import { AmazonProductLinks } from "@/components/editorial/amazon-product-links";
 import { MAGNESIUM_COMPARISON_PRODUCTS } from "@/lib/editorial/guide-products";
-import { GUIDES, getFeaturedGuides } from "@/lib/editorial/guides";
+import { GUIDE_INDEX, getFeaturedGuideSummaries } from "@/lib/editorial/guide-index";
 import { getGuideImage } from "@/lib/editorial/guide-images";
 import { MAGNESIUM_COMPARISON } from "@/lib/editorial/patterns";
 import { HOME_FAQS } from "@/lib/editorial/site-faqs";
@@ -87,7 +87,7 @@ const FOUR_PART_METHOD = [
 
 function HomePage() {
   const spot = useSpotlight();
-  const featuredGuides = getFeaturedGuides();
+  const featuredGuides = getFeaturedGuideSummaries();
 
   return (
     <SiteShell>
@@ -234,7 +234,7 @@ function HomePage() {
               to="/guides"
               className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
             >
-              View all {GUIDES.length} guides
+              View all {GUIDE_INDEX.length} guides
               <ArrowRight className="size-4" />
             </Link>
           </div>

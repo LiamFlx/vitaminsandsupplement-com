@@ -105,6 +105,14 @@ export function websiteLd(): JsonLd {
       "Label-first guides to vitamins and supplements: chemical forms, elemental doses, and how to read a Supplement Facts panel.",
     inLanguage: "en-US",
     publisher: { "@id": ORG_ID },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/guides?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 

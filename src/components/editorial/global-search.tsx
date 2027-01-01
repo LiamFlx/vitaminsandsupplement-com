@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, ExternalLink, FlaskConical, Search, X } from "lucide-react";
-import { GUIDES } from "@/lib/editorial/guides";
+import { GUIDE_INDEX } from "@/lib/editorial/guide-index";
 import { CATALOG_PRODUCTS } from "@/lib/editorial/catalog";
 import { useCatalogStore } from "@/lib/editorial/cart-store";
 import { buildAmazonDpUrl } from "@/lib/site-config";
@@ -116,8 +116,8 @@ export function GlobalSearchModal({
   const q = query.trim().toLowerCase();
 
   const matchedGuides = useMemo(() => {
-    if (!q) return GUIDES.filter((g) => g.featured).slice(0, 4);
-    return GUIDES.filter(
+    if (!q) return GUIDE_INDEX.filter((g) => g.featured).slice(0, 4);
+    return GUIDE_INDEX.filter(
       (g) =>
         g.title.toLowerCase().includes(q) ||
         g.shortTitle.toLowerCase().includes(q) ||

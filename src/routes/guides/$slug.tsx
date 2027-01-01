@@ -439,6 +439,32 @@ function GuideDetailPage() {
               </ol>
             </section>
 
+            {/* Contextual calculator link for mineral, fat-soluble vitamin, and omega-3 guides */}
+            {(guide.category === "minerals" ||
+              guide.category === "fat-soluble-vitamins" ||
+              guide.category === "omega-fatty-acids") && (
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-200 bg-brand-50/70 p-5 sm:p-6">
+                <div>
+                  <p className="text-xs font-bold tracking-wider text-brand-800 uppercase">
+                    Interactive Calculator
+                  </p>
+                  <p className="mt-1 font-serif text-lg font-bold text-neutral-900">
+                    Run the label math on your own bottle
+                  </p>
+                  <p className="mt-0.5 text-sm text-neutral-600">
+                    Convert IU to mcg, calculate elemental mineral yield, or check EPA + DHA purity.
+                  </p>
+                </div>
+                <Link
+                  to="/tools"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white transition hover:bg-brand-800"
+                >
+                  Open Label Math Tools
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+
             {/* Sources & References (YMYL E-E-A-T) */}
             {sources.length > 0 && (
               <section

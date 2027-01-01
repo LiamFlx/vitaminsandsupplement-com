@@ -42,6 +42,12 @@ export const HOME_FAQS: LinkedFaq[] = [
     guide: { slug: "omega-3-labels", label: "How to read an omega-3 label" },
   },
   {
+    question: "What is the difference between USP Verified and GMP Certified?",
+    answer:
+      "GMP (Good Manufacturing Practice) is the baseline FDA manufacturing requirement for all supplement facilities. USP Verified, NSF Certified, and Informed Choice go further by independently testing finished bottles to confirm potency, purity, and absence of contaminants.",
+    guide: { slug: "third-party-testing", label: "Third-party testing seals explained" },
+  },
+  {
     question: "Does VitaminsandSupplement.com accept paid rankings?",
     answer:
       "No. The site accepts no sponsored posts, paid brand placements or free-product review exchanges. Some product links are Amazon affiliate links that earn a commission at no extra cost to you, and picks are based on label transparency and independent testing.",
